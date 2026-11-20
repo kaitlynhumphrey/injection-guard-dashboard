@@ -15,7 +15,7 @@ interface Props {
   eventsLink: { pathname: string; search: string };
 }
 
-/** Details of the bar picked on the RiskChart, shown inside the chart card. */
+/** Details of the event picked on the Overview chart, shown inside the chart card. */
 export function ChartEventPanel({ event, multiDay, userId, onNotice, onClose, eventsLink }: Props) {
   return (
     <section id="chart-detail" aria-label="Selected event" className="chart-detail">

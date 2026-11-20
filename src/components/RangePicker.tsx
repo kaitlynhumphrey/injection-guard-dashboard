@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { useDismiss } from '../hooks/useDismiss';
 import { fromLocalInput, localZoneLabel, localZoneShort, toLocalInput, windowOf } from '../lib/range';
 import { RANGE_LABELS, type PresetKey, type Range } from '../lib/types';
 import { Check, ChevronDown } from './Icons';
@@ -60,25 +61,10 @@ export function RangeSelect({ value, onChange }: { value: Range; onChange: (r: R
     setOpen(true);
   };
 
-  // Close on a click outside, or Escape anywhere.
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (e: PointerEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-    document.addEventListener('pointerdown', onPointer);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onPointer);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
+  useDismiss(rootRef, open, (how) => {
+    setOpen(false);
+    if (how === 'escape') triggerRef.current?.focus();
+  });
 
   const from = fromLocalInput(draft.from);
   const to = fromLocalInput(draft.to);
