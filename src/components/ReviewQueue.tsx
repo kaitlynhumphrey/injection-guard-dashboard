@@ -2,7 +2,7 @@ import { fmtAgo, fmtDateTime } from '../lib/format';
 import { topRule } from '../lib/tiers';
 import type { ScanEvent } from '../lib/types';
 import { DecisionButtons, type Notice } from './DecisionButtons';
-import { EventFacts, ScannedContent, ScoreGauge, SignalBreakdown } from './EventParts';
+import { EventBody, ScoreGauge, SourceUrl } from './EventParts';
 import { ChevronDown } from './Icons';
 import { TierPill } from './TierPill';
 
@@ -67,11 +67,9 @@ export function ReviewQueue({ queue, loading, error, userId, onNotice, expandedI
               {e.ruleDescription && <p className="small muted-dark">{e.ruleDescription}</p>}
               {open && (
                 <div id={bodyId} className="qitem__body">
-                  {e.sourceUrl && e.sourceUrl !== e.sourceLabel && <div className="muted break">{e.sourceUrl}</div>}
+                  <SourceUrl event={e} />
                   <ScoreGauge score={e.score} />
-                  <ScannedContent payload={e.payload} />
-                  <SignalBreakdown event={e} />
-                  <EventFacts event={e} />
+                  <EventBody event={e} layout="stack" />
                 </div>
               )}
               <DecisionButtons event={e} userId={userId} onNotice={onNotice} />

@@ -1,7 +1,7 @@
 import { fmtEventTime } from '../lib/format';
 import type { ScanEvent } from '../lib/types';
 import { DecisionButtons, type Notice } from './DecisionButtons';
-import { EventFacts, ScannedContent, ScoreGauge, SignalBreakdown, StatusNote } from './EventParts';
+import { EventBody, ScoreGauge, SourceUrl, StatusNote } from './EventParts';
 import { StatusLabel, TierPill } from './TierPill';
 
 interface Props {
@@ -25,7 +25,7 @@ export function EventDetail({ event, multiDay, userId, onNotice }: Props) {
       <div className="stack stack--tight">
         <div className="eyebrow">Event detail</div>
         <div className="mono detail__file">{event.sourceLabel}</div>
-        {event.sourceUrl && event.sourceUrl !== event.sourceLabel && <div className="muted break">{event.sourceUrl}</div>}
+        <SourceUrl event={event} />
       </div>
 
       <div className="detail__score">
@@ -46,9 +46,7 @@ export function EventDetail({ event, multiDay, userId, onNotice }: Props) {
         <DecisionButtons event={event} userId={userId} onNotice={onNotice} />
       </div>
 
-      <ScannedContent payload={event.payload} />
-      <SignalBreakdown event={event} />
-      <EventFacts event={event} />
+      <EventBody event={event} layout="stack" />
     </aside>
   );
 }

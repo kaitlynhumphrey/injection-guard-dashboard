@@ -39,19 +39,12 @@
 }
 .chart-type__trigger:hover { background: var(--subtle); }
 .chart-type__menu {
-  position: absolute;
   top: calc(100% + 8px);
   left: -8px;
-  z-index: 20;
-  display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 260px;
   padding: 8px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
   font-size: 14px;
   font-weight: 400;
 }

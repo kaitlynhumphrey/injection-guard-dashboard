@@ -70,7 +70,7 @@ export function RangeSelect({ value, onChange }: { value: Range; onChange: (r: R
       </button>
 
       {open && (
-        <div id={panelId} role="dialog" aria-label="Choose a time range" className="range-pop__panel">
+        <div id={panelId} role="dialog" aria-label="Choose a time range" className="popover range-pop__panel">
           <div className="range-pop__presets" role="group" aria-label="Presets">
             {PRESET_KEYS.map((k) => {
               const on = value.key === k;

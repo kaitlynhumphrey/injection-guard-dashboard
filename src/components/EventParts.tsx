@@ -99,3 +99,34 @@ export function StatusNote({ event }: { event: ScanEvent }) {
   })();
   return text ? <p className="muted">{text}</p> : null;
 }
+
+/** The full source URL, when it says more than the short label above it. */
+export function SourceUrl({ event }: { event: ScanEvent }) {
+  if (!event.sourceUrl || event.sourceUrl === event.sourceLabel) return null;
+  return <div className="muted break">{event.sourceUrl}</div>;
+}
+
+/**
+ * Scanned content, score breakdown and facts. `stack` lists them top to bottom (sidebar, queue);
+ * `columns` puts the breakdown beside content and facts (wide inline panel).
+ */
+export function EventBody({ event, layout }: { event: ScanEvent; layout: 'stack' | 'columns' }) {
+  if (layout === 'columns') {
+    return (
+      <div className="chart-detail__grid">
+        <SignalBreakdown event={event} />
+        <div className="stack stack--sm">
+          <ScannedContent payload={event.payload} />
+          <EventFacts event={event} />
+        </div>
+      </div>
+    );
+  }
+  return (
+    <>
+      <ScannedContent payload={event.payload} />
+      <SignalBreakdown event={event} />
+      <EventFacts event={event} />
+    </>
+  );
+}

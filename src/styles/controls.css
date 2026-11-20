@@ -16,20 +16,23 @@
   cursor: pointer;
 }
 .select--button:hover { background: var(--subtle); }
-.range-pop { position: relative; }
-.range-pop__value { color: var(--text); white-space: nowrap; }
-.range-pop__panel {
+/* Floating panel under a trigger button (range picker, chart-type menu). */
+.popover {
   position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
   z-index: 20;
   display: flex;
-  width: max-content;
-  max-width: calc(100vw - 32px);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
+}
+.range-pop { position: relative; }
+.range-pop__value { color: var(--text); white-space: nowrap; }
+.range-pop__panel {
+  top: calc(100% + 6px);
+  right: 0;
+  width: max-content;
+  max-width: calc(100vw - 32px);
 }
 .range-pop__presets {
   display: flex;

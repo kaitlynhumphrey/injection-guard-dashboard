@@ -14,8 +14,7 @@ import { PageHead } from '../components/PageHead';
 import { RangeSelect } from '../components/RangePicker';
 import { EventsTable } from '../components/EventsTable';
 import { EventDetail } from '../components/EventDetail';
-import { RowLimitNotice } from '../components/RowLimitNotice';
-import { EventsError } from './EventsError';
+import { WindowEventsState } from '../components/WindowEventsState';
 
 export function EventsPage() {
   const [range, setRange] = useRange();
@@ -28,7 +27,8 @@ export function EventsPage() {
 
   const [exporting, setExporting] = useState(false);
 
-  const { data, events, total, isLoading, isError, error } = useWindowEvents(range);
+  const windowEvents = useWindowEvents(range);
+  const { events, total } = windowEvents;
   const summary = useMemo(() => summarize(events), [events]);
   const multiDay = useMemo(() => isMultiDay(events), [events]);
 
@@ -86,12 +86,7 @@ export function EventsPage() {
         }
       />
 
-      {isError && <EventsError error={error} />}
-      {data && <RowLimitNotice shown={events.length} total={total} exportHint />}
-
-      {isLoading ? (
-        <div className="card empty">Loading scan events…</div>
-      ) : (
+      <WindowEventsState state={windowEvents} exportHint>
         <section className="row row--top">
           <div className="row__main">
             <EventsTable
@@ -109,7 +104,7 @@ export function EventsPage() {
             <EventDetail event={selected} multiDay={multiDay} userId={userId} onNotice={onNotice} />
           </div>
         </section>
-      )}
+      </WindowEventsState>
     </>
   );
 }

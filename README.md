@@ -1,6 +1,6 @@
 # Injection Guard dashboard
 
-React + Vite + TypeScript review dashboard for the Injection Guard OpenClaw plugin (v0.4.0). It reads scan events from Supabase and lets reviewers approve or deny calls waiting in the review queue. See [DASHBOARD.md](DASHBOARD.md) for the full contract with the plugin.
+React + Vite + TypeScript review dashboard for the Injection Guard OpenClaw plugin (v0.4.0). It reads scan events from Supabase and lets reviewers approve or deny calls waiting in the review queue. See [docs/DASHBOARD.md](docs/DASHBOARD.md) for the full contract with the plugin.
 
 ## Run it
 

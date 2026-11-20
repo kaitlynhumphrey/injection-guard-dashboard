@@ -59,7 +59,7 @@ function ChartTypeMenu({ type, onType }: { type: ChartType; onType: (t: ChartTyp
         <ChevronDown />
       </button>
       {open && (
-        <div id={panelId} role="menu" aria-label="Chart type" className="chart-type__menu">
+        <div id={panelId} role="menu" aria-label="Chart type" className="popover chart-type__menu">
           {(Object.keys(CHART_TITLES) as ChartType[]).map((t) => (
             <button
               key={t}

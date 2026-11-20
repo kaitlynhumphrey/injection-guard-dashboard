@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { fmtEventTime } from '../lib/format';
 import type { ScanEvent } from '../lib/types';
 import { DecisionButtons, type Notice } from './DecisionButtons';
-import { EventFacts, ScannedContent, ScoreGauge, SignalBreakdown, StatusNote } from './EventParts';
+import { EventBody, ScoreGauge, SourceUrl, StatusNote } from './EventParts';
 import { StatusLabel, TierPill } from './TierPill';
 
 interface Props {
@@ -22,7 +22,7 @@ export function ChartEventPanel({ event, multiDay, userId, onNotice, onClose, ev
       <div className="chart-detail__head">
         <div className="stack stack--tight chart-detail__title">
           <div className="mono medium break">{event.sourceLabel}</div>
-          {event.sourceUrl && event.sourceUrl !== event.sourceLabel && <div className="muted break">{event.sourceUrl}</div>}
+          <SourceUrl event={event} />
           <div className="chart-detail__meta">
             <span className="muted">{fmtEventTime(event.at, multiDay)}</span>
             <TierPill score={event.score} />
@@ -39,13 +39,7 @@ export function ChartEventPanel({ event, multiDay, userId, onNotice, onClose, ev
       <StatusNote event={event} />
       <DecisionButtons event={event} userId={userId} onNotice={onNotice} />
 
-      <div className="chart-detail__grid">
-        <SignalBreakdown event={event} />
-        <div className="stack stack--sm">
-          <ScannedContent payload={event.payload} />
-          <EventFacts event={event} />
-        </div>
-      </div>
+      <EventBody event={event} layout="columns" />
     </section>
   );
 }
