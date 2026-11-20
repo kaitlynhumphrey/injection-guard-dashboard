@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { THRESHOLDS, TIERS, tierOf } from '../lib/tiers';
 import { fmtEventTime, fmtTimeShort } from '../lib/format';
 import type { ScanEvent } from '../lib/types';
@@ -9,9 +10,11 @@ interface Props {
   selectedId: string | null;
   onSelect: (id: string) => void;
   multiDay: boolean;
+  /** Rendered at the bottom of the card, e.g. the selected event's details. */
+  footer?: ReactNode;
 }
 
-export function RiskChart({ events, selectedId, onSelect, multiDay }: Props) {
+export function RiskChart({ events, selectedId, onSelect, multiDay, footer }: Props) {
   const shown = events.slice(-MAX_BARS);
 
   return (
@@ -70,6 +73,7 @@ export function RiskChart({ events, selectedId, onSelect, multiDay }: Props) {
           )}
         </>
       )}
+      {footer && <div className="chart__footer">{footer}</div>}
     </div>
   );
 }

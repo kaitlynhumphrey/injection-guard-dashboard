@@ -70,3 +70,32 @@ export function EventFacts({ event }: { event: ScanEvent }) {
     </div>
   );
 }
+
+/** What the event's queue state means for the reviewer, or nothing. */
+export function StatusNote({ event }: { event: ScanEvent }) {
+  const text = (() => {
+    switch (event.queueState) {
+      case 'prompting':
+        return 'A chat prompt is open in OpenClaw right now, so it can’t be decided here. It moves to the review queue if nobody answers in chat within 10 minutes.';
+      case 'approved':
+        return event.wokenAt
+          ? 'Reviewer approved. The agent has been told and can repeat the call once.'
+          : 'Reviewer approved. The plugin will tell the agent within about 20 seconds.';
+      case 'denied':
+        return event.wokenAt
+          ? 'Reviewer denied. The agent has been told not to retry.'
+          : 'Reviewer denied. The plugin will tell the agent within about 20 seconds.';
+      case 'consumed':
+        return 'Approved by a reviewer, and the call ran.';
+      case 'answered':
+        return 'Answered in the OpenClaw chat prompt.';
+      case null:
+        return event.score >= THRESHOLDS.block
+          ? 'Block tier: blocked outright and never queued.'
+          : null;
+      default:
+        return null;
+    }
+  })();
+  return text ? <p className="muted">{text}</p> : null;
+}

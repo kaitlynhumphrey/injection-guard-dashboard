@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { useReviewQueue, useScanEvents } from '../hooks/useScanEvents';
 import { useRange } from '../hooks/useRange';
 import { isMultiDay, summarize } from '../lib/summary';
@@ -9,20 +9,52 @@ import { JudgeBanner } from '../components/JudgeBanner';
 import { KpiTiles } from '../components/KpiTiles';
 import { RiskChart } from '../components/RiskChart';
 import { SignalsCard, TiersCard } from '../components/SideCards';
+import { ChartEventPanel } from '../components/ChartEventPanel';
+import { useLayout, useViewer } from '../layout/context';
 import { EventsError } from './EventsError';
 
 export function OverviewPage() {
   const [range, setRange] = useRange();
-  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const { userId } = useViewer();
+  const { onNotice } = useLayout();
   const { data: events = [], isLoading, isError, error } = useScanEvents(range, true);
   const queue = useReviewQueue(true).data ?? [];
 
   const summary = useMemo(() => summarize(events), [events]);
   const multiDay = useMemo(() => isMultiDay(events), [events]);
 
-  // A chart point opens that event on the Events tab, keeping the range.
-  const openEvent = (id: string) =>
-    navigate({ pathname: `/events/${encodeURIComponent(id)}`, search: window.location.search });
+  // The picked bar lives in ?event= next to ?range=. It closes if the event leaves the range.
+  const selected = events.find((e) => e.id === params.get('event')) ?? null;
+
+  const setSelected = (id: string | null) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (id) next.set('event', id);
+        else next.delete('event');
+        return next;
+      },
+      { replace: true },
+    );
+
+  const toggle = (id: string) => {
+    const opening = id !== selected?.id;
+    setSelected(opening ? id : null);
+    // On small screens the panel can land below the fold.
+    if (opening) {
+      requestAnimationFrame(() =>
+        document.getElementById('chart-detail')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }),
+      );
+    }
+  };
+
+  const eventsSearch = (() => {
+    const p = new URLSearchParams(params);
+    p.delete('event');
+    const s = p.toString();
+    return s ? `?${s}` : '';
+  })();
 
   return (
     <>
@@ -40,9 +72,28 @@ export function OverviewPage() {
         <>
           <JudgeBanner errors={summary.judgeErrors} judgedReads={summary.judgedReads} detail={summary.latestJudgeError} />
           <KpiTiles s={summary} queue={queue} />
-          <section className="row">
+          <section className="row row--top">
             <div className="row__main">
-              <RiskChart events={events} selectedId={summary.peak?.id ?? null} onSelect={openEvent} multiDay={multiDay} />
+              <RiskChart
+                events={events}
+                selectedId={selected?.id ?? null}
+                onSelect={toggle}
+                multiDay={multiDay}
+                footer={
+                  !selected ? (
+                    events.length > 0 && <p className="muted small chart__hint">Select an event to view details.</p>
+                  ) : (
+                    <ChartEventPanel
+                      event={selected}
+                      multiDay={multiDay}
+                      userId={userId}
+                      onNotice={onNotice}
+                      onClose={() => setSelected(null)}
+                      eventsLink={{ pathname: `/events/${encodeURIComponent(selected.id)}`, search: eventsSearch }}
+                    />
+                  )
+                }
+              />
             </div>
             <div className="row__side">
               <SignalsCard s={summary} />
