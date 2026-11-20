@@ -12,6 +12,12 @@ npm run dev
 
 With `VITE_SUPABASE_PUBLISHABLE_KEY` blank, it runs on in-memory demo data with no sign-in, so you can try the queue offline.
 
+To try big windows in demo mode, scale the demo data up with `VITE_DEMO_DAYS` (default 7, max 90) and `VITE_DEMO_PER_DAY` (default 10, max 2000):
+
+```bash
+VITE_SUPABASE_PUBLISHABLE_KEY= VITE_DEMO_DAYS=30 VITE_DEMO_PER_DAY=150 npm run dev
+```
+
 **Hosting:** the app uses browser routes (`/`, `/events/:id`, `/review/:id`), so the host must serve `index.html` for any unknown path (an SPA fallback). It doesn't use hash routes because Supabase magic links return the session in the URL hash.
 
 ## Access
