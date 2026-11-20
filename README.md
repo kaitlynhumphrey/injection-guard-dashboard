@@ -44,14 +44,14 @@ Only the **publishable** key goes in the dashboard. The app refuses to start if 
 
 | File | What it does |
 | --- | --- |
-| `src/hooks/useAuth.ts` | Supabase Auth session + `reviewers` membership check |
-| `src/hooks/useScanEvents.ts` | Range query, queue query (15 s polling) and the approve/deny mutation |
-| `src/lib/supabase.ts` | Client and `rowToEvent()`, the only place that knows column names |
-| `src/lib/tiers.ts` | Score thresholds (30 / 70 / 90), tier colours, `statusOf()` |
-| `src/App.tsx` | Auth gate and routes: Overview `/`, Events `/events/:eventId?`, Review `/review/:eventId?` |
-| `src/layout/DashboardLayout.tsx` | Header, navbar and notice bar shared by every tab |
-| `src/pages/` | One component per tab. The range lives in `?range=`, the selected event in the path |
-| `src/lib/summary.ts` | Numbers for the overview |
-| `src/components/ReviewQueue.tsx`, `DecisionButtons.tsx` | Queue and Approve/Deny |
-| `src/components/SignIn.tsx` | Sign-in and "not a reviewer" screens |
+| `src/features/auth/useAuth.ts` | Supabase Auth session + `reviewers` membership check |
+| `src/events/data/useScanEvents.ts` | Range query, queue query (15 s polling) and the approve/deny mutation |
+| `src/events/data/supabase.ts` | Client and `rowToEvent()`, the only place that knows column names |
+| `src/events/tiers.ts` | Score thresholds (30 / 70 / 90), tier colours, `statusOf()` |
+| `src/app/App.tsx` | Auth gate and routes: Overview `/`, Events `/events/:eventId?`, Review `/review/:eventId?` |
+| `src/app/DashboardLayout.tsx` | Header, navbar and notice bar shared by every tab |
+| `src/features/` | One folder per tab (overview, events, review) plus auth; each holds its page and the parts only it uses. The range lives in `?range=`, the selected event in the path |
+| `src/events/summary.ts` | Numbers for the overview |
+| `src/features/review/ReviewQueue.tsx`, `src/events/DecisionButtons.tsx` | Queue and Approve/Deny |
+| `src/features/auth/SignIn.tsx` | Sign-in and "not a reviewer" screens |
 | `supabase/schema.sql` | Reference copy of the schema (don't run it; the plugin owns the real one) |
