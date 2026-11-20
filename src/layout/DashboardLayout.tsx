@@ -17,7 +17,7 @@ export function DashboardLayout() {
   // Same query keys as the pages, so React Query shares the requests.
   const eventsQ = useScanEvents(range, true);
   const queueQ = useReviewQueue(true);
-  const agent = useMemo(() => summarize(eventsQ.data ?? []).agent, [eventsQ.data]);
+  const agent = useMemo(() => summarize(eventsQ.data?.events ?? []).agent, [eventsQ.data]);
 
   const ctx: LayoutContext = { onNotice: setNotice };
 

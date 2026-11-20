@@ -770,11 +770,11 @@ button {
   overflow-x: auto;
 }
 .table {
-  min-width: 760px;
+  min-width: 800px;
 }
 .table__row {
   display: grid;
-  grid-template-columns: 96px minmax(160px, 1.6fr) 72px 120px 90px 110px 96px;
+  grid-template-columns: 136px minmax(160px, 1.6fr) 72px 120px 90px 110px 96px;
   gap: 12px;
   align-items: center;
   width: 100%;
@@ -1206,8 +1206,8 @@ button {
   cursor: pointer;
 }
 .table__row {
-  grid-template-columns: 96px minmax(160px, 1.6fr) 90px 110px 90px 90px 150px;
+  grid-template-columns: 136px minmax(160px, 1.6fr) 90px 110px 90px 90px 150px;
 }
 .table {
-  min-width: 860px;
+  min-width: 900px;
 }

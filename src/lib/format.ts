@@ -14,12 +14,13 @@ export const fmtDate = (d: Date) =>
 export const fmtDateTime = (d: Date) =>
   `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${fmtTime(d)}`;
 
-/** Show the date too when events span more than one day. */
+/** Always to the second (for audits); with the date too when events span more than one day. */
 export function fmtEventTime(d: Date, multiDay: boolean) {
-  return multiDay
-    ? `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${fmtTimeShort(d)}`
-    : fmtTime(d);
+  return multiDay ? `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${fmtTime(d)}` : fmtTime(d);
 }
+
+/** Exact UTC timestamp for hover text, e.g. "2026-11-14T21:00:05.123Z (UTC)". */
+export const fmtUtc = (d: Date) => `${d.toISOString()} (UTC)`;
 
 export function fmtAgo(d: Date, now = Date.now()) {
   const s = Math.max(0, Math.round((now - d.getTime()) / 1000));

@@ -1,5 +1,5 @@
 import { tierOf, topRule } from '../lib/tiers';
-import { fmtEventTime } from '../lib/format';
+import { fmtEventTime, fmtUtc } from '../lib/format';
 import type { ScanEvent } from '../lib/types';
 import { Search } from './Icons';
 import { StatusLabel, TierPill } from './TierPill';
@@ -55,7 +55,7 @@ export function EventsTable({ events, query, onQuery, flaggedOnly, onFlaggedOnly
                 onClick={() => onSelect(e.id)}
                 aria-pressed={on}
               >
-                <span className="mono muted-dark">{fmtEventTime(e.at, multiDay)}</span>
+                <span className="mono muted-dark" title={fmtUtc(e.at)}>{fmtEventTime(e.at, multiDay)}</span>
                 <span className={e.sourceUrl ? 'mono medium ellipsis' : 'mono ellipsis muted-dark'} title={e.sourceUrl ?? undefined}>
                   {e.sourceLabel}
                 </span>

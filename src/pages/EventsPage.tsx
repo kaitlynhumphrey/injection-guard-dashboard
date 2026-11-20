@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { useScanEvents } from '../hooks/useScanEvents';
+import { fetchAllEvents, useScanEvents } from '../hooks/useScanEvents';
 import { useRange } from '../hooks/useRange';
 import { isMultiDay, summarize } from '../lib/summary';
-import { topRule } from '../lib/tiers';
+import { filterEvents, type EventFilters } from '../lib/filters';
 import { downloadCsv } from '../lib/format';
 import { rangeSlug } from '../lib/range';
 import { scrollToDetailOnMobile } from '../lib/scroll';
@@ -12,6 +12,7 @@ import { PageHead } from '../components/PageHead';
 import { RangeSelect } from '../components/RangePicker';
 import { EventsTable } from '../components/EventsTable';
 import { EventDetail } from '../components/EventDetail';
+import { RowLimitNotice } from '../components/RowLimitNotice';
 import { EventsError } from './EventsError';
 
 export function EventsPage() {
@@ -23,25 +24,39 @@ export function EventsPage() {
   const [query, setQuery] = useState('');
   const [flaggedOnly, setFlaggedOnly] = useState(false);
 
-  const { data: events = [], isLoading, isError, error } = useScanEvents(range, true);
+  const [exporting, setExporting] = useState(false);
+
+  const { data, isLoading, isError, error } = useScanEvents(range, true);
+  const events = useMemo(() => data?.events ?? [], [data]);
   const summary = useMemo(() => summarize(events), [events]);
   const multiDay = useMemo(() => isMultiDay(events), [events]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = events.filter((e) => {
-      if (flaggedOnly && e.score === 0) return false;
-      if (!q) return true;
-      return (
-        e.sourceLabel.toLowerCase().includes(q) ||
-        (e.sourceUrl ?? '').toLowerCase().includes(q) ||
-        e.tool.toLowerCase().includes(q) ||
-        topRule(e).toLowerCase().includes(q) ||
-        e.signals.some((s) => s.id.toLowerCase().includes(q) || s.category.toLowerCase().includes(q))
-      );
-    });
-    return [...list].reverse(); // newest first
-  }, [events, query, flaggedOnly]);
+  const filters: EventFilters = { q: query, flaggedOnly };
+  // Newest first.
+  const filtered = useMemo(() => filterEvents(events, { q: query, flaggedOnly }).reverse(), [events, query, flaggedOnly]);
+
+  // Fetches every row in the window (not just the loaded ones), then applies the table filters.
+  const exportCsv = async () => {
+    setExporting(true);
+    try {
+      const { events: all, expected } = await fetchAllEvents(range);
+      const rows = filterEvents(all, filters).reverse();
+      downloadCsv(rows, `injection-guard_${rangeSlug(range)}.csv`);
+      if (all.length < expected) {
+        onNotice({
+          tone: 'warn',
+          text: `Export may be incomplete: received ${all.length.toLocaleString()} of ${expected.toLocaleString()} events. Try again or narrow the range.`,
+        });
+      } else {
+        const filteredNote = rows.length < all.length ? ` (filtered from ${all.length.toLocaleString()})` : '';
+        onNotice({ tone: 'ok', text: `Exported ${rows.length.toLocaleString()} events${filteredNote}.` });
+      }
+    } catch (err) {
+      onNotice({ tone: 'error', text: `Export failed: ${(err as Error).message}` });
+    } finally {
+      setExporting(false);
+    }
+  };
 
   const selected = events.find((e) => e.id === eventId) ?? summary.peak ?? events[events.length - 1] ?? null;
 
@@ -61,16 +76,17 @@ export function EventsPage() {
             <button
               type="button"
               className="btn btn--primary"
-              disabled={filtered.length === 0}
-              onClick={() => downloadCsv(filtered, `injection-guard_${rangeSlug(range)}.csv`)}
+              disabled={exporting || !data || data.total === 0}
+              onClick={exportCsv}
             >
-              Export CSV
+              {exporting ? 'Exporting…' : 'Export CSV'}
             </button>
           </>
         }
       />
 
       {isError && <EventsError error={error} />}
+      {data && <RowLimitNotice shown={data.events.length} total={data.total} exportHint />}
 
       {isLoading ? (
         <div className="card empty">Loading scan events…</div>

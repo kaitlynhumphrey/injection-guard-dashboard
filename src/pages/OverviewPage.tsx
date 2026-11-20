@@ -12,6 +12,7 @@ import { RiskChart } from '../components/RiskChart';
 import { SignalsCard, TiersCard } from '../components/SideCards';
 import { ChartEventPanel } from '../components/ChartEventPanel';
 import { useLayout, useViewer } from '../layout/context';
+import { RowLimitNotice } from '../components/RowLimitNotice';
 import { EventsError } from './EventsError';
 
 export function OverviewPage() {
@@ -19,7 +20,8 @@ export function OverviewPage() {
   const [params, setParams] = useSearchParams();
   const { userId } = useViewer();
   const { onNotice } = useLayout();
-  const { data: events = [], isLoading, isError, error } = useScanEvents(range, true);
+  const { data, isLoading, isError, error } = useScanEvents(range, true);
+  const events = useMemo(() => data?.events ?? [], [data]);
   const queue = useReviewQueue(true).data ?? [];
 
   const summary = useMemo(() => summarize(events), [events]);
@@ -71,6 +73,7 @@ export function OverviewPage() {
       />
 
       {isError && <EventsError error={error} />}
+      {data && <RowLimitNotice shown={data.events.length} total={data.total} />}
 
       {isLoading ? (
         <div className="card empty">Loading scan events…</div>

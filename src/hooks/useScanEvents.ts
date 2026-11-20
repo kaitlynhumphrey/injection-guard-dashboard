@@ -7,16 +7,75 @@ import type { Range, ScanEvent } from '../lib/types';
 /** Realtime is not enabled on scan_events, so poll (DASHBOARD.md §8). */
 export const POLL_MS = 15_000;
 
-async function fetchEvents(range: Range): Promise<ScanEvent[]> {
+/** Most rows loaded for on-screen views. Supabase can cap one request lower (max_rows); `total` tells us either way. */
+export const VIEW_LIMIT = 2000;
+/** Page size for complete exports. */
+const EXPORT_PAGE = 1000;
+
+export interface EventsResult {
+  /** The latest rows in the window, oldest first. Fewer than `total` when the window is too big to load. */
+  events: ScanEvent[];
+  /** Every row in the window, loaded or not. */
+  total: number;
+}
+
+function demoInWindow(from: Date, toExclusive: Date | null): ScanEvent[] {
+  return demoEvents().filter((e) => e.at >= from && (!toExclusive || e.at < toExclusive));
+}
+
+async function fetchEvents(range: Range): Promise<EventsResult> {
   const { from, toExclusive } = windowOf(range);
   if (!supabase) {
-    return demoEvents().filter((e) => e.at >= from && (!toExclusive || e.at < toExclusive));
+    const all = demoInWindow(from, toExclusive);
+    return { events: all.slice(-VIEW_LIMIT), total: all.length };
   }
-  let q = supabase.from(SCAN_EVENTS).select('*').gte('event_timestamp', from.toISOString());
+  let q = supabase.from(SCAN_EVENTS).select('*', { count: 'exact' }).gte('event_timestamp', from.toISOString());
   if (toExclusive) q = q.lt('event_timestamp', toExclusive.toISOString());
-  const { data, error } = await q.order('event_timestamp', { ascending: true }).limit(2000);
+  // Newest first, so a window that's too big drops its oldest rows, not the latest ones.
+  const { data, error, count } = await q.order('event_timestamp', { ascending: false }).limit(VIEW_LIMIT);
   if (error) throw new Error(error.message);
-  return (data as ScanEventRow[]).map(rowToEvent);
+  const events = (data as ScanEventRow[]).map(rowToEvent).reverse();
+  return { events, total: count ?? events.length };
+}
+
+export interface ExportResult {
+  /** Every row in the window, oldest first. */
+  events: ScanEvent[];
+  /** Row count Supabase reported up front, to check the export is complete. */
+  expected: number;
+}
+
+/**
+ * Every row in the window, fetched page by page, for complete CSV exports.
+ * Open-ended presets are frozen at "now" so all pages see the same window.
+ */
+export async function fetchAllEvents(range: Range): Promise<ExportResult> {
+  const now = new Date();
+  const { from, toExclusive } = windowOf(range, now);
+  const end = toExclusive ?? now;
+  if (!supabase) {
+    const all = demoInWindow(from, end);
+    return { events: all, expected: all.length };
+  }
+  const events: ScanEvent[] = [];
+  let expected: number | null = null;
+  // Stop on an empty page rather than a short one: Supabase may cap pages below EXPORT_PAGE.
+  for (;;) {
+    const { data, error, count } = await supabase
+      .from(SCAN_EVENTS)
+      .select('*', { count: expected === null ? 'exact' : undefined })
+      .gte('event_timestamp', from.toISOString())
+      .lt('event_timestamp', end.toISOString())
+      .order('event_timestamp', { ascending: true })
+      .order('id', { ascending: true }) // stable order across pages for equal timestamps
+      .range(events.length, events.length + EXPORT_PAGE - 1);
+    if (error) throw new Error(error.message);
+    if (expected === null) expected = count ?? 0;
+    if (data.length === 0) break;
+    events.push(...(data as ScanEventRow[]).map(rowToEvent));
+    if (events.length >= expected) break;
+  }
+  return { events, expected: expected ?? events.length };
 }
 
 /** Pending rows wait with no time limit, so the queue ignores the date range. Oldest first. */
@@ -31,7 +90,7 @@ async function fetchQueue(): Promise<ScanEvent[]> {
   return (data as ScanEventRow[]).map(rowToEvent);
 }
 
-/** Events in the range, oldest first. A custom window in the past stops polling. */
+/** The latest events in the range (see EventsResult). A custom window in the past stops polling. */
 export function useScanEvents(range: Range, enabled: boolean) {
   return useQuery({
     queryKey: rangeQueryKey(range),
