@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useParams } from 'react-router';
+import { useNavigateKeepingSearch } from '../hooks/useSearchState';
+import { eventPath } from '../lib/paths';
 import { fetchAllEvents, useScanEvents } from '../hooks/useScanEvents';
 import { useRange } from '../hooks/useRange';
 import { isMultiDay, summarize } from '../lib/summary';
@@ -18,7 +20,7 @@ import { EventsError } from './EventsError';
 export function EventsPage() {
   const [range, setRange] = useRange();
   const { eventId } = useParams();
-  const navigate = useNavigate();
+  const navigate = useNavigateKeepingSearch();
   const { userId } = useViewer();
   const { onNotice } = useLayout();
   const [query, setQuery] = useState('');
@@ -61,7 +63,7 @@ export function EventsPage() {
   const selected = events.find((e) => e.id === eventId) ?? summary.peak ?? events[events.length - 1] ?? null;
 
   const select = (id: string) => {
-    navigate({ pathname: `/events/${encodeURIComponent(id)}`, search: window.location.search }, { replace: true });
+    navigate(eventPath('events', id));
     scrollToDetailOnMobile();
   };
 

@@ -1,4 +1,5 @@
-import { NavLink, useLocation } from 'react-router';
+import { NavLink } from 'react-router';
+import { useRangeSearch } from '../hooks/useSearchState';
 import { signOut } from '../hooks/useAuth';
 import { ShieldCheck } from './Icons';
 
@@ -17,8 +18,8 @@ export function Header({ live, error, agent, email, pending }: Props) {
       ? { color: 'var(--conn-error)', text: 'Supabase error' }
       : { color: 'var(--conn-ok)', text: 'Connected' };
 
-  // Carry the search string (e.g. ?range=7d) across tabs.
-  const { search } = useLocation();
+  // Carry the time window (e.g. ?range=7d) across tabs.
+  const search = useRangeSearch();
   const nav = [
     { label: 'Overview', to: '/', end: true },
     { label: pending ? `Review queue (${pending})` : 'Review queue', to: '/review', end: false },

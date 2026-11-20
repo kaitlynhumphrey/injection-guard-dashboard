@@ -1,4 +1,6 @@
-import { useNavigate, useParams } from 'react-router';
+import { useParams } from 'react-router';
+import { useNavigateKeepingSearch } from '../hooks/useSearchState';
+import { eventPath } from '../lib/paths';
 import { useReviewQueue } from '../hooks/useScanEvents';
 import { useLayout, useViewer } from '../layout/context';
 import { PageHead } from '../components/PageHead';
@@ -6,7 +8,7 @@ import { ReviewQueue } from '../components/ReviewQueue';
 
 export function ReviewPage() {
   const { eventId } = useParams();
-  const navigate = useNavigate();
+  const navigate = useNavigateKeepingSearch();
   const { userId } = useViewer();
   const { onNotice } = useLayout();
 
@@ -18,8 +20,7 @@ export function ReviewPage() {
   const expandedId = queue.some((e) => e.id === eventId) ? eventId! : null;
 
   const toggle = (id: string) => {
-    const pathname = id === expandedId ? '/review' : `/review/${encodeURIComponent(id)}`;
-    navigate({ pathname, search: window.location.search }, { replace: true });
+    navigate(eventPath('review', id === expandedId ? null : id));
   };
 
   return (

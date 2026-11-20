@@ -1,14 +1,13 @@
-import { useState, type KeyboardEvent } from 'react';
-import { useElementWidth } from '../../hooks/useElementWidth';
-import { chooseStep, fmtTick, isMultiDaySpan, niceMax, ticks, TIER_ORDER, type Bucket } from '../../lib/timeScale';
+import { useChartSize } from '../../hooks/useChartSize';
+import { useRovingIndex } from '../../hooks/useRovingIndex';
+import { isMultiDaySpan, niceMax, timeAxis, TIER_ORDER, type Bucket } from '../../lib/timeScale';
 import { TIERS } from '../../lib/tiers';
+import { ChartFrame } from './ChartFrame';
 import { ChartTooltip } from './ChartTooltip';
 import { fmtBucket } from './bucketFormat';
-import { tierFill } from './chartTheme';
+import { CHART_MARGIN, tierFill, type YTick } from './chartTheme';
 import { NotLoaded } from './NotLoaded';
 
-const H = 240;
-const M = { top: 12, right: 12, bottom: 26, left: 36 };
 const GAP = 2; // surface gap between stacked segments and between columns
 const MAX_BAR = 48;
 
@@ -31,134 +30,107 @@ interface Props {
 
 /** Events per time bucket, stacked by tier. For spotting surges in big windows. */
 export function CountsChart({ buckets, stepMin, from, to, selectedStart, onSelect, loadedFrom }: Props) {
-  const [wrapRef, width] = useElementWidth<HTMLDivElement>();
-  const [active, setActive] = useState<number | null>(null);
-  const plotW = Math.max(0, width - M.left - M.right);
-  const plotH = H - M.top - M.bottom;
+  const size = useChartSize();
+  const { width, plotW, plotH } = size;
   const multiDay = isMultiDaySpan(from, to);
 
-  const yMax = niceMax(Math.max(0, ...buckets.map((b) => b.total)));
-  const yTicks = [0, yMax / 2, yMax].filter((v) => Number.isInteger(v));
+  // The x axis runs over the buckets' aligned edges, which can start a little before `from`.
+  const start = buckets[0]?.start ?? from;
+  const end = buckets[buckets.length - 1]?.end ?? to;
+  const xOf = (d: Date) => ((d.getTime() - start.getTime()) / Math.max(1, end.getTime() - start.getTime())) * plotW;
   const band = buckets.length ? plotW / buckets.length : 0;
   const barW = Math.max(1, Math.min(MAX_BAR, band - GAP));
-  const t0 = buckets[0]?.start.getTime() ?? from.getTime();
-  const tEnd = buckets[buckets.length - 1]?.end.getTime() ?? to.getTime();
-  const xOf = (d: Date) => ((d.getTime() - t0) / Math.max(1, tEnd - t0)) * plotW;
 
-  // Axis labels on boundaries at least as coarse as the buckets.
-  const tickStep = Math.max(stepMin, chooseStep(new Date(t0), new Date(tEnd), Math.max(3, Math.floor(plotW / 64))));
-  const xTicks = ticks(new Date(t0), new Date(tEnd), tickStep);
+  const yMax = niceMax(Math.max(0, ...buckets.map((b) => b.total)));
+  const yOf = (count: number) => plotH - (count / yMax) * plotH;
+  const yTicks: YTick[] = [0, yMax / 2, yMax]
+    .filter((v) => Number.isInteger(v))
+    .map((v) => ({ label: v, pos: yOf(v), kind: v === 0 ? 'baseline' : 'grid' }));
 
-  const onKey = (e: KeyboardEvent<SVGSVGElement>) => {
-    if (!buckets.length) return;
-    const cur = active ?? buckets.length - 1;
-    const moves: Record<string, number> = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: buckets.length - 1 };
-    if (e.key in moves) {
-      e.preventDefault();
-      setActive(Math.min(buckets.length - 1, Math.max(0, moves[e.key])));
-    } else if ((e.key === 'Enter' || e.key === ' ') && active !== null) {
-      e.preventDefault();
-      onSelect(buckets[active]);
-    }
-  };
-
-  const hot = active !== null ? buckets[active] : null;
-  const describe = (b: Bucket) =>
-    `${fmtBucket(b, multiDay)}: ${b.total} events` +
-    TIER_ORDER.filter((k) => b.counts[k]).map((k) => `, ${b.counts[k]} ${TIERS[k].label}`).join('');
+  const nav = useRovingIndex(buckets.length, (i) => onSelect(buckets[i]));
+  const hot = nav.active !== null ? buckets[nav.active] : null;
 
   return (
-    <div ref={wrapRef} className="chart-plot">
-      {width > 0 && (
-        <svg
-          width={width}
-          height={H}
-          className="chart-svg"
-          role="group"
-          tabIndex={0}
-          aria-label={`Events over time, stacked by tier, ${buckets.length} columns. Use the arrow keys to move between columns and Enter to list a column's events.`}
-          onPointerLeave={() => setActive(null)}
-          onKeyDown={onKey}
-          onFocus={() => setActive((a) => a ?? buckets.length - 1)}
-          onBlur={() => setActive(null)}
-        >
-          <g transform={`translate(${M.left},${M.top})`}>
-            {yTicks.map((v) => {
-              const y = plotH - (v / yMax) * plotH;
-              return (
-                <g key={v}>
-                  <line x1={0} x2={plotW} y1={y} y2={y} className={v === 0 ? 'chart-baseline' : 'chart-grid'} />
-                  <text x={-8} y={y} className="chart-label" textAnchor="end" dominantBaseline="middle">{v}</text>
-                </g>
-              );
-            })}
-            {loadedFrom && loadedFrom.getTime() > t0 && <NotLoaded width={xOf(loadedFrom)} height={plotH} />}
-            {xTicks.map((t) => (
-              <text key={t.getTime()} x={xOf(t)} y={plotH + 18} className="chart-label" textAnchor="middle">
-                {fmtTick(t, tickStep, multiDay)}
-              </text>
+    <ChartFrame
+      size={size}
+      label={`Events over time, stacked by tier, ${buckets.length} columns. Use the arrow keys to move between columns and Enter to list a column's events.`}
+      yTicks={yTicks}
+      xTicks={timeAxis(start, end, plotW, multiDay, stepMin)}
+      svgProps={{ ...nav.keyProps, onPointerLeave: () => nav.setActive(null) }}
+      background={loadedFrom && loadedFrom > start && <NotLoaded width={xOf(loadedFrom)} height={plotH} />}
+      overlay={
+        hot && (
+          <ChartTooltip x={CHART_MARGIN.left + (nav.active! + 0.5) * band} y={CHART_MARGIN.top + yOf(hot.total)} width={width}>
+            <div className="chart-tip__value">{hot.total.toLocaleString()} events</div>
+            <div className="chart-tip__meta">{fmtBucket(hot, multiDay)}</div>
+            {loadedFrom && hot.start < loadedFrom && (
+              <div className="chart-tip__meta">{hot.end <= loadedFrom ? 'Not loaded (row limit)' : 'Partly loaded (row limit)'}</div>
+            )}
+            {[...TIER_ORDER].reverse().filter((k) => hot.counts[k]).map((k) => (
+              <div key={k} className="chart-tip__row">
+                <i className="chart-tip__key" style={{ background: tierFill(k) }} />
+                <span>{TIERS[k].label}</span>
+                <strong>{hot.counts[k].toLocaleString()}</strong>
+              </div>
             ))}
-            {buckets.map((b, i) => {
-              const bx = i * band;
-              const x = bx + (band - barW) / 2;
-              const on = b.start.getTime() === selectedStart;
-              // Stack bottom-up; every segment but the top gives up GAP px of surface.
-              const present = TIER_ORDER.filter((k) => b.counts[k] > 0);
-              let y = plotH;
-              return (
-                <g key={b.start.getTime()}>
-                  {(on || i === active) && (
-                    <rect x={bx} y={0} width={band} height={plotH} className={on ? 'chart-band chart-band--on' : 'chart-band'} />
-                  )}
-                  {present.map((k, j) => {
-                    const h = Math.max(1, (b.counts[k] / yMax) * plotH);
-                    y -= h;
-                    const top = j === present.length - 1;
-                    const segH = top ? h : Math.max(1, h - GAP);
-                    return top ? (
-                      <path key={k} d={topRounded(x, y, barW, segH, 4)} style={{ fill: tierFill(k) }} />
-                    ) : (
-                      <rect key={k} x={x} y={y + (h - segH)} width={barW} height={segH} style={{ fill: tierFill(k) }} />
-                    );
-                  })}
-                  {/* Hit target: the whole column band, not just the painted bar. */}
-                  <rect
-                    x={bx}
-                    y={0}
-                    width={band}
-                    height={plotH}
-                    fill="transparent"
-                    style={{ cursor: b.total ? 'pointer' : 'default' }}
-                    onPointerEnter={() => setActive(i)}
-                    onClick={() => b.total && onSelect(b)}
-                  />
-                </g>
-              );
-            })}
-          </g>
-        </svg>
-      )}
-      {hot && (
-        <ChartTooltip
-          x={M.left + (active! + 0.5) * band}
-          y={M.top + plotH - (hot.total / yMax) * plotH}
-          width={width}
-        >
-          <div className="chart-tip__value">{hot.total.toLocaleString()} events</div>
-          <div className="chart-tip__meta">{fmtBucket(hot, multiDay)}</div>
-          {loadedFrom && hot.start < loadedFrom && (
-            <div className="chart-tip__meta">{hot.end <= loadedFrom ? 'Not loaded (row limit)' : 'Partly loaded (row limit)'}</div>
+          </ChartTooltip>
+        )
+      }
+      announce={
+        hot
+          ? `${fmtBucket(hot, multiDay)}: ${hot.total} events` +
+            TIER_ORDER.filter((k) => hot.counts[k]).map((k) => `, ${hot.counts[k]} ${TIERS[k].label}`).join('')
+          : ''
+      }
+    >
+      {buckets.map((b, i) => (
+        <g key={b.start.getTime()}>
+          {(b.start.getTime() === selectedStart || i === nav.active) && (
+            <rect
+              x={i * band}
+              y={0}
+              width={band}
+              height={plotH}
+              className={b.start.getTime() === selectedStart ? 'chart-band chart-band--on' : 'chart-band'}
+            />
           )}
-          {[...TIER_ORDER].reverse().filter((k) => hot.counts[k]).map((k) => (
-            <div key={k} className="chart-tip__row">
-              <i className="chart-tip__key" style={{ background: tierFill(k) }} />
-              <span>{TIERS[k].label}</span>
-              <strong>{hot.counts[k].toLocaleString()}</strong>
-            </div>
-          ))}
-        </ChartTooltip>
-      )}
-      <div className="sr-only" aria-live="polite">{hot ? describe(hot) : ''}</div>
-    </div>
+          <StackedColumn bucket={b} x={i * band + (band - barW) / 2} width={barW} plotH={plotH} yMax={yMax} />
+          {/* Hit target: the whole column band, not just the painted bar. */}
+          <rect
+            x={i * band}
+            y={0}
+            width={band}
+            height={plotH}
+            fill="transparent"
+            style={{ cursor: b.total ? 'pointer' : 'default' }}
+            onPointerEnter={() => nav.setActive(i)}
+            onClick={() => b.total && onSelect(b)}
+          />
+        </g>
+      ))}
+    </ChartFrame>
+  );
+}
+
+/** One column, stacked bottom-up by tier. Every segment but the top gives up GAP px of surface. */
+function StackedColumn({ bucket, x, width, plotH, yMax }: { bucket: Bucket; x: number; width: number; plotH: number; yMax: number }) {
+  const heights = TIER_ORDER.filter((k) => bucket.counts[k] > 0).map((k) => ({
+    k,
+    h: Math.max(1, (bucket.counts[k] / yMax) * plotH),
+  }));
+  // Each segment's top edge: the baseline minus everything stacked up to and including it.
+  const segments = heights.map((s, j) => ({ ...s, y: plotH - heights.slice(0, j + 1).reduce((sum, t) => sum + t.h, 0) }));
+  return (
+    <>
+      {segments.map(({ k, h, y }, j) => {
+        const top = j === segments.length - 1;
+        const segH = top ? h : Math.max(1, h - GAP);
+        return top ? (
+          <path key={k} d={topRounded(x, y, width, segH, 4)} style={{ fill: tierFill(k) }} />
+        ) : (
+          <rect key={k} x={x} y={y + (h - segH)} width={width} height={segH} style={{ fill: tierFill(k) }} />
+        );
+      })}
+    </>
   );
 }

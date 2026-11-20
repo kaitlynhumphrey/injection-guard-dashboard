@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router';
 import { parseUtcParam, toUtcParam } from '../lib/range';
+import { useSetSearch } from './useSearchState';
 import { RANGE_LABELS, type PresetKey, type Range } from '../lib/types';
 
 const isPreset = (v: string | null): v is PresetKey => v !== null && v !== 'custom' && v in RANGE_LABELS;
@@ -22,23 +23,13 @@ export function rangeFromParams(params: URLSearchParams): Range {
  * so it survives refreshes, tab switches and shared links across time zones.
  */
 export function useRange(): [Range, (r: Range) => void] {
-  const [params, setParams] = useSearchParams();
-  const range = rangeFromParams(params);
+  const [params] = useSearchParams();
+  const setSearch = useSetSearch();
   const setRange = (r: Range) =>
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        next.delete('from');
-        next.delete('to');
-        if (r.key === 'today') next.delete('range');
-        else next.set('range', r.key);
-        if (r.key === 'custom') {
-          next.set('from', toUtcParam(r.from));
-          next.set('to', toUtcParam(r.to));
-        }
-        return next;
-      },
-      { replace: true },
-    );
-  return [range, setRange];
+    setSearch({
+      range: r.key === 'today' ? null : r.key,
+      from: r.key === 'custom' ? toUtcParam(r.from) : null,
+      to: r.key === 'custom' ? toUtcParam(r.to) : null,
+    });
+  return [rangeFromParams(params), setRange];
 }

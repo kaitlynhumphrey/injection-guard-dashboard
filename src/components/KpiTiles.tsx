@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router';
+import { Link } from 'react-router';
+import { useRangeSearch } from '../hooks/useSearchState';
 import type { Summary } from '../lib/summary';
 import { fmtAgo } from '../lib/format';
 import type { ScanEvent } from '../lib/types';
@@ -7,7 +8,7 @@ export function KpiTiles({ s, queue }: { s: Summary; queue: ScanEvent[] }) {
   const toolNote =
     s.flaggedTools.length === 1 ? <>All <code>{s.flaggedTools[0]}</code></> : `${s.flaggedTools.length} tools`;
   const oldest = queue[0];
-  const { search } = useLocation(); // keep ?range when switching tabs
+  const search = useRangeSearch(); // keep the time window when switching tabs
 
   return (
     <section aria-label="Key numbers" className="kpis">

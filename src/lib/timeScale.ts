@@ -51,6 +51,28 @@ export function fmtTick(d: Date, stepMin: number, multiDay: boolean): string {
   return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
+export interface XTick {
+  key: number;
+  /** Pixels from the left of the plot. */
+  pos: number;
+  label: string;
+}
+
+/**
+ * Labelled time ticks across a plot `plotW` px wide, about one per 64 px, on steps no finer
+ * than `minStepMin` (e.g. the bucket size, so labels sit on column edges).
+ */
+export function timeAxis(from: Date, to: Date, plotW: number, multiDay: boolean, minStepMin = 0): XTick[] {
+  const step = Math.max(minStepMin, chooseStep(from, to, Math.max(3, Math.floor(plotW / 64))));
+  const t0 = from.getTime();
+  const span = Math.max(1, to.getTime() - t0);
+  return ticks(from, to, step).map((t) => ({
+    key: t.getTime(),
+    pos: ((t.getTime() - t0) / span) * plotW,
+    label: fmtTick(t, step, multiDay),
+  }));
+}
+
 export const TIER_ORDER: TierKey[] = ['clean', 'ask', 'critical', 'blocked'];
 
 export interface Bucket {

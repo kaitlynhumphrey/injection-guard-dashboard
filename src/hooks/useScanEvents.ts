@@ -23,16 +23,26 @@ function demoInWindow(from: Date, toExclusive: Date | null): ScanEvent[] {
   return demoEvents().filter((e) => e.at >= from && (!toExclusive || e.at < toExclusive));
 }
 
+/**
+ * The one definition of "rows in this window" (from inclusive, toExclusive exclusive), shared by
+ * the on-screen view and the CSV export so the two can never disagree. Requires `supabase`.
+ */
+function windowQuery(from: Date, toExclusive: Date | null, count?: 'exact') {
+  let q = supabase!.from(SCAN_EVENTS).select('*', count ? { count } : undefined).gte('event_timestamp', from.toISOString());
+  if (toExclusive) q = q.lt('event_timestamp', toExclusive.toISOString());
+  return q;
+}
+
 async function fetchEvents(range: Range): Promise<EventsResult> {
   const { from, toExclusive } = windowOf(range);
   if (!supabase) {
     const all = demoInWindow(from, toExclusive);
     return { events: all.slice(-VIEW_LIMIT), total: all.length };
   }
-  let q = supabase.from(SCAN_EVENTS).select('*', { count: 'exact' }).gte('event_timestamp', from.toISOString());
-  if (toExclusive) q = q.lt('event_timestamp', toExclusive.toISOString());
   // Newest first, so a window that's too big drops its oldest rows, not the latest ones.
-  const { data, error, count } = await q.order('event_timestamp', { ascending: false }).limit(VIEW_LIMIT);
+  const { data, error, count } = await windowQuery(from, toExclusive, 'exact')
+    .order('event_timestamp', { ascending: false })
+    .limit(VIEW_LIMIT);
   if (error) throw new Error(error.message);
   const events = (data as ScanEventRow[]).map(rowToEvent).reverse();
   return { events, total: count ?? events.length };
@@ -61,11 +71,7 @@ export async function fetchAllEvents(range: Range): Promise<ExportResult> {
   let expected: number | null = null;
   // Stop on an empty page rather than a short one: Supabase may cap pages below EXPORT_PAGE.
   for (;;) {
-    const { data, error, count } = await supabase
-      .from(SCAN_EVENTS)
-      .select('*', { count: expected === null ? 'exact' : undefined })
-      .gte('event_timestamp', from.toISOString())
-      .lt('event_timestamp', end.toISOString())
+    const { data, error, count } = await windowQuery(from, end, expected === null ? 'exact' : undefined)
       .order('event_timestamp', { ascending: true })
       .order('id', { ascending: true }) // stable order across pages for equal timestamps
       .range(events.length, events.length + EXPORT_PAGE - 1);
