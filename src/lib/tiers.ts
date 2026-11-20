@@ -40,7 +40,7 @@ export interface Status {
   icon: StatusIcon;
 }
 
-// CSS custom properties defined in :root (src/styles.css)
+// CSS custom properties defined in :root (src/styles/tokens.css)
 const GREEN = 'var(--status-ok)';
 const RED = 'var(--status-bad)';
 const AMBER = 'var(--status-wait)';

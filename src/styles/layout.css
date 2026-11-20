@@ -1,0 +1,143 @@
+/* App shell: top bar, brand, navigation, page header, and the main/side column rows. */
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar__inner {
+  margin: 0 auto;
+  padding: 0 32px;
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand__mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand__name {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1 1 auto;
+}
+.nav__link {
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--text-2);
+  font-weight: 500;
+  text-decoration: none;
+}
+.nav__link:hover {
+  background: var(--subtle);
+  color: var(--text);
+}
+.nav__link--active,
+.nav__link--active:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.topbar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--subtle);
+  font-size: 13px;
+  color: var(--text-2);
+}
+.chip strong {
+  color: var(--text);
+}
+.chip--outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  gap: 8px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.row--top {
+  align-items: flex-start;
+}
+.row__main {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+}
+.row__main > * {
+  flex: 1;
+}
+.row__side {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.row__side--wide {
+  flex-basis: 340px;
+}
+@media (max-width: 640px) {
+  .topbar__inner,
+  .main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .main {
+    padding-top: 24px;
+  }
+}

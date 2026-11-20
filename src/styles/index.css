@@ -1,0 +1,16 @@
+/*
+ * Stylesheet entry point. Order matters: later files win over earlier ones at equal
+ * specificity (e.g. .card's padding is overridden by .kpi and .table-card), so keep
+ * tokens and base first and the feature files after the generic ones.
+ */
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './controls.css';
+@import './feedback.css';
+@import './cards.css';
+@import './chart.css';
+@import './table.css';
+@import './detail.css';
+@import './queue.css';
+@import './auth.css';

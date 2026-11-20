@@ -1,0 +1,68 @@
+/* Review queue: count badge and expandable queue items. */
+
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.count {
+  display: inline-block;
+  min-width: 24px;
+  padding: 1px 8px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--queue-bg);
+  color: var(--queue-fg);
+  font-size: 13px;
+  text-align: center;
+}
+.queue__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.qitem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.qitem--on {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.qitem__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+}
+.qitem__title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.qitem__chevron {
+  display: inline-flex;
+  color: var(--text-2);
+  transition: transform 0.15s ease;
+}
+.qitem__chevron--open { transform: rotate(180deg); }
+.qitem__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.qitem__score {
+  font-size: 26px;
+  font-weight: 700;
+  min-width: 40px;
+}

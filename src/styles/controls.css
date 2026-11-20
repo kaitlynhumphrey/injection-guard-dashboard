@@ -1,0 +1,196 @@
+/* Form controls and buttons: the range picker popover, menu items, buttons, search, checkboxes. */
+
+.select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  min-height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-2);
+}
+.select--button {
+  font: inherit;
+  cursor: pointer;
+}
+.select--button:hover { background: var(--subtle); }
+.range-pop { position: relative; }
+.range-pop__value { color: var(--text); white-space: nowrap; }
+.range-pop__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
+}
+.range-pop__presets {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  min-width: 160px;
+  border-right: 1px solid var(--border);
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-item:hover { background: var(--subtle); }
+.menu-item--on, .menu-item--on:hover { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.range-pop__custom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  min-width: 260px;
+}
+.range-pop__field { display: flex; flex-direction: column; gap: 4px; }
+.range-pop__field input {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.range-pop__error { color: var(--status-bad); }
+.range-pop__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.select span {
+  font-size: 13px;
+}
+.select select {
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn--primary {
+  border: 1px solid var(--text);
+  background: var(--text);
+  color: var(--on-dark);
+}
+.btn--primary:hover {
+  background: var(--text-hover);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--muted);
+  flex: 0 1 260px;
+}
+.search input {
+  border: none;
+  outline: none;
+  font: inherit;
+  color: var(--text);
+  width: 100%;
+  background: transparent;
+}
+.search:focus-within {
+  border-color: var(--accent);
+}
+.btn--ghost {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.btn--ghost:hover {
+  background: var(--subtle);
+}
+.btn--approve,
+.btn--deny {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid;
+}
+.btn--approve {
+  background: var(--green-700);
+  border-color: var(--green-700);
+  color: var(--on-dark);
+}
+.btn--approve:hover {
+  background: var(--green-800);
+}
+.btn--deny {
+  background: var(--surface);
+  border-color: var(--red-700);
+  color: var(--red-800);
+}
+.btn--deny:hover {
+  background: var(--red-50);
+}
+.link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.icon-btn {
+  border: none;
+  background: none;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  padding: 0 2px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .range-pop__panel { left: 0; right: auto; flex-direction: column; }
+  .range-pop__presets { border-right: none; border-bottom: 1px solid var(--border); }
+  .range-pop__custom { min-width: 0; }
+}

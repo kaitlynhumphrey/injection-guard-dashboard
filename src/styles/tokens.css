@@ -1,0 +1,91 @@
+/* Design tokens: colours, tier and status colours, fonts, radius. Components use the semantic tokens. */
+
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --border: #e3e6eb;
+  --border-strong: #d5dae1;
+  --row-border: #eef0f3;
+  --head-bg: #f8f9fb;
+  --track: #e9edf3;
+  --text: #0f172a;
+  --text-2: #475266;
+  --muted: #5b6474;
+  --accent: #2f4bc7;
+  --accent-hover: #1e3399;
+  --accent-soft: #eef1fb;
+  --subtle: #f1f3f6; /* hover / chip / tab-track fill */
+  --axis: #cbd2dc;
+  --on-dark: #ffffff; /* text and icons on dark or saturated fills */
+  --text-hover: #1e293b; /* primary button hover */
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.08);
+
+  /* Palette (raw hues; prefer the semantic tokens below in components) */
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-200: #fecaca;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+  --red-900: #7f1d1d;
+  --orange-50: #fff7ed;
+  --orange-100: #ffedd5;
+  --orange-200: #fed7aa;
+  --orange-700: #c2410c;
+  --orange-800: #9a3412;
+  --orange-900: #7c2d12;
+  --amber-50: #fffbeb;
+  --amber-100: #fef3c7;
+  --amber-200: #fde68a;
+  --amber-600: #d97706;
+  --amber-800: #92400e;
+  --amber-900: #78350f;
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-200: #bbf7d0;
+  --green-700: #15803d;
+  --green-800: #166534;
+  --green-900: #14532d;
+  --violet-600: #7c3aed;
+  --slate-400: #94a3b8;
+
+  /* Risk tiers (src/lib/tiers.ts) */
+  --tier-blocked-fg: var(--red-800);
+  --tier-blocked-bg: var(--red-100);
+  --tier-blocked-bar: var(--red-800);
+  --tier-critical-fg: var(--orange-800);
+  --tier-critical-bg: var(--orange-100);
+  --tier-critical-bar: #ea580c; /* orange-600 */
+  --tier-ask-fg: var(--amber-800);
+  --tier-ask-bg: var(--amber-100);
+  --tier-ask-bar: #f59e0b; /* amber-500 */
+  --tier-clean-fg: var(--green-800);
+  --tier-clean-bg: var(--green-100);
+  --tier-clean-bar: var(--green-700);
+
+  /* Row status (statusOf) */
+  --status-ok: var(--green-800);
+  --status-bad: var(--red-800);
+  --status-wait: var(--amber-800);
+  --status-info: var(--accent);
+
+  /* Connection dot (Header) */
+  --conn-demo: var(--slate-400);
+  --chart-clean: var(--slate-400); /* recessive grey for clean events */
+  --conn-error: var(--red-700);
+  --conn-ok: var(--green-700);
+
+  /* Signal kinds (SideCards) */
+  --signal-judge: var(--orange-700);
+  --signal-flag: var(--violet-600);
+  --signal-rule: var(--accent);
+
+  /* Callouts */
+  --warn-fg: var(--orange-700); /* judge warnings */
+  --queue-fg: var(--amber-800); /* waiting-for-review counts */
+  --queue-bg: var(--amber-100);
+
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius: 12px;
+}

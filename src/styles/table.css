@@ -1,0 +1,90 @@
+/* Events table: rows, scores, tier pills, decisions. */
+
+.table-card {
+  padding: 0;
+  overflow: hidden;
+}
+.table-card__head {
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.table {
+  min-width: 900px;
+}
+.table__row {
+  display: grid;
+  grid-template-columns: 136px minmax(160px, 1.6fr) 90px 110px 90px 90px 150px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 24px;
+  border: none;
+  border-top: 1px solid var(--row-border);
+  background: var(--surface);
+  text-align: left;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.table__row:hover {
+  background: var(--head-bg);
+}
+.table__row--on,
+.table__row--on:hover {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.table__row--head {
+  min-height: 0;
+  padding: 12px 24px;
+  border-top: none;
+  background: var(--head-bg);
+  cursor: default;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.table__row--head:hover {
+  background: var(--head-bg);
+}
+.score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.score__n {
+  font-weight: 700;
+  font-size: 14px;
+  width: 22px;
+}
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.decision {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.table-card__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
