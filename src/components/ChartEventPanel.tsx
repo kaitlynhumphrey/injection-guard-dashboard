@@ -19,7 +19,7 @@ interface Props {
 export function ChartEventPanel({ event, multiDay, userId, onNotice, onClose, eventsLink }: Props) {
   return (
     <section id="chart-detail" aria-label="Selected event" className="chart-detail">
-      <div className="chart-detail__head">
+      <div className="panel-head">
         <div className="stack stack--tight chart-detail__title">
           <div className="mono medium break">{event.sourceLabel}</div>
           <SourceUrl event={event} />
@@ -29,7 +29,7 @@ export function ChartEventPanel({ event, multiDay, userId, onNotice, onClose, ev
             <StatusLabel event={event} />
           </div>
         </div>
-        <div className="chart-detail__actions">
+        <div className="panel-head__actions">
           <Link to={eventsLink} className="small">View in Events</Link>
           <button type="button" className="icon-btn" aria-label="Close event details" onClick={onClose}>×</button>
         </div>

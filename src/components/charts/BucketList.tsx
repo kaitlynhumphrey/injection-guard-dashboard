@@ -21,7 +21,7 @@ export function BucketList({ bucket, multiDay, onSelectEvent, onClose, eventsLin
   const shown = rows.slice(0, MAX_ROWS);
   return (
     <section aria-label="Events in the selected period" className="bucket-list">
-      <div className="chart-detail__head">
+      <div className="panel-head">
         <div className="stack stack--tight">
           <div className="strong">{fmtBucket(bucket, multiDay)}</div>
           <div className="muted small">
@@ -29,7 +29,7 @@ export function BucketList({ bucket, multiDay, onSelectEvent, onClose, eventsLin
             {rows.length > MAX_ROWS && <> · showing the {MAX_ROWS} highest-risk</>}
           </div>
         </div>
-        <div className="chart-detail__actions">
+        <div className="panel-head__actions">
           <Link to={eventsLink} className="small">View all in Events</Link>
           <button type="button" className="icon-btn" aria-label="Close event list" onClick={onClose}>×</button>
         </div>

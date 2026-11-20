@@ -131,6 +131,19 @@
 .row__side--wide {
   flex-basis: 340px;
 }
+/* Header row of an inline panel: title on the left, links and close button on the right. */
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.panel-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
 @media (max-width: 640px) {
   .topbar__inner,
   .main {

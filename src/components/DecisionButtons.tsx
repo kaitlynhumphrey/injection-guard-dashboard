@@ -1,4 +1,4 @@
-import { DecideError, useDecide } from '../hooks/useScanEvents';
+import { DecideError, useDecide } from '../hooks/useDecide';
 import type { ScanEvent } from '../lib/types';
 import { Check, X } from './Icons';
 

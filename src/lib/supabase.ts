@@ -15,6 +15,11 @@ if (key?.startsWith('sb_secret_')) {
 export const supabase: SupabaseClient | null =
   url && key && !url.includes('YOUR-PROJECT') ? createClient(url, key) : null;
 
+/** Throw a Supabase error as a plain Error; afterwards TypeScript knows `error` is null. */
+export function throwIfError(error: { message: string } | null): asserts error is null {
+  if (error) throw new Error(error.message);
+}
+
 export const SCAN_EVENTS = 'scan_events';
 export const REVIEWERS = 'reviewers';
 

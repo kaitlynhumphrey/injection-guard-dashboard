@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { Session } from '@supabase/supabase-js';
-import { REVIEWERS, supabase } from '../lib/supabase';
+import { REVIEWERS, supabase, throwIfError } from '../lib/supabase';
 
 export type AuthState =
   | { kind: 'demo' }
@@ -33,7 +33,7 @@ export function useAuth(): AuthState {
         .select('user_id')
         .eq('user_id', userId!)
         .maybeSingle();
-      if (error) throw new Error(error.message);
+      throwIfError(error);
       return data !== null;
     },
   });

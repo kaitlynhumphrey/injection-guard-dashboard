@@ -113,7 +113,7 @@ export function SourceUrl({ event }: { event: ScanEvent }) {
 export function EventBody({ event, layout }: { event: ScanEvent; layout: 'stack' | 'columns' }) {
   if (layout === 'columns') {
     return (
-      <div className="chart-detail__grid">
+      <div className="event-columns">
         <SignalBreakdown event={event} />
         <div className="stack stack--sm">
           <ScannedContent payload={event.payload} />

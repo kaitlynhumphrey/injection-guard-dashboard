@@ -2,7 +2,7 @@ import { statusOf, tierOf, topRule } from './tiers';
 import type { ScanEvent } from './types';
 
 // All times come from Supabase in UTC; toLocale* renders them in the reviewer's local zone.
-export const fmtTime = (d: Date) =>
+const fmtTime = (d: Date) =>
   d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 
 export const fmtDateTime = (d: Date) =>
