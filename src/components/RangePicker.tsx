@@ -1,12 +1,9 @@
-import { useId, useRef, useState } from 'react';
-import { useDismiss } from '../hooks/useDismiss';
+import { useState } from 'react';
+import { usePopover } from '../hooks/usePopover';
 import { fromLocalInput, localZoneLabel, localZoneShort, toLocalInput, windowOf } from '../lib/range';
-import { RANGE_LABELS, type PresetKey, type Range } from '../lib/types';
+import { PRESET_KEYS, RANGE_LABELS, type PresetKey, type Range } from '../lib/types';
 import { Check, ChevronDown } from './Icons';
 
-const PRESETS = (Object.keys(RANGE_LABELS) as (keyof typeof RANGE_LABELS)[]).filter(
-  (k): k is PresetKey => k !== 'custom',
-);
 
 /** Compact label for the button, e.g. "Nov 14, 14:00:00 – 16:00:00 MST". */
 function customLabel(from: Date, to: Date): string {
@@ -44,27 +41,9 @@ function draftFor(range: Range): Draft {
  * From/To window on the right applies with Apply. The header never reflows.
  */
 export function RangeSelect({ value, onChange }: { value: Range; onChange: (r: Range) => void }) {
-  const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Draft>(() => draftFor(value));
-  const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const panelId = useId();
-
-  const close = (refocus = true) => {
-    setOpen(false);
-    if (refocus) triggerRef.current?.focus();
-  };
-
-  const toggle = () => {
-    if (open) return close();
-    setDraft(draftFor(value));
-    setOpen(true);
-  };
-
-  useDismiss(rootRef, open, (how) => {
-    setOpen(false);
-    if (how === 'escape') triggerRef.current?.focus();
-  });
+  // Each opening starts the custom fields from the window currently showing.
+  const { open, close, rootRef, panelId, triggerProps } = usePopover(() => setDraft(draftFor(value)));
 
   const from = fromLocalInput(draft.from);
   const to = fromLocalInput(draft.to);
@@ -84,15 +63,7 @@ export function RangeSelect({ value, onChange }: { value: Range; onChange: (r: R
 
   return (
     <div className="range-pop" ref={rootRef}>
-      <button
-        ref={triggerRef}
-        type="button"
-        className="select select--button"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-controls={open ? panelId : undefined}
-        onClick={toggle}
-      >
+      <button type="button" className="select select--button" aria-haspopup="dialog" {...triggerProps}>
         <span>Range</span>
         <strong className="range-pop__value">{label}</strong>
         <ChevronDown />
@@ -101,13 +72,13 @@ export function RangeSelect({ value, onChange }: { value: Range; onChange: (r: R
       {open && (
         <div id={panelId} role="dialog" aria-label="Choose a time range" className="range-pop__panel">
           <div className="range-pop__presets" role="group" aria-label="Presets">
-            {PRESETS.map((k) => {
+            {PRESET_KEYS.map((k) => {
               const on = value.key === k;
               return (
                 <button
                   key={k}
                   type="button"
-                  className={on ? 'range-pop__preset range-pop__preset--on' : 'range-pop__preset'}
+                  className={on ? 'menu-item menu-item--on' : 'menu-item'}
                   aria-pressed={on}
                   autoFocus={on}
                   onClick={() => pickPreset(k)}

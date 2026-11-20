@@ -376,7 +376,7 @@ button {
   min-width: 160px;
   border-right: 1px solid var(--border);
 }
-.range-pop__preset {
+.menu-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -391,8 +391,8 @@ button {
   text-align: left;
   cursor: pointer;
 }
-.range-pop__preset:hover { background: var(--subtle); }
-.range-pop__preset--on, .range-pop__preset--on:hover { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.menu-item:hover { background: var(--subtle); }
+.menu-item--on, .menu-item--on:hover { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .range-pop__custom {
   display: flex;
   flex-direction: column;
@@ -412,11 +412,6 @@ button {
 }
 .range-pop__error { color: var(--status-bad); }
 .range-pop__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
-@media (max-width: 640px) {
-  .range-pop__panel { left: 0; right: auto; flex-direction: column; }
-  .range-pop__presets { border-right: none; border-bottom: 1px solid var(--border); }
-  .range-pop__custom { min-width: 0; }
-}
 .select span {
   font-size: 13px;
 }
@@ -604,7 +599,7 @@ button {
   font-size: 14px;
   font-weight: 400;
 }
-.chart-type__menu .range-pop__preset { min-height: 48px; }
+.chart-type__menu .menu-item { min-height: 48px; }
 .legend__dot { border-radius: 50% !important; }
 .chart-plot { position: relative; width: 100%; min-width: 0; }
 .chart-svg { display: block; overflow: visible; }
@@ -665,10 +660,6 @@ button {
 }
 .bucket-list__row:hover { background: var(--head-bg); }
 .bucket-list__score { font-weight: 700; }
-@media (max-width: 640px) {
-  .bucket-list__row { grid-template-columns: 32px minmax(0, 1fr) auto; }
-  .bucket-list__tool, .bucket-list__row > .mono.muted-dark:not(.bucket-list__tool) { display: none; }
-}
 .chart__hint {
   margin: 0;
   text-align: center;
@@ -925,6 +916,11 @@ button {
   .main {
     padding-top: 24px;
   }
+  .range-pop__panel { left: 0; right: auto; flex-direction: column; }
+  .range-pop__presets { border-right: none; border-bottom: 1px solid var(--border); }
+  .range-pop__custom { min-width: 0; }
+  .bucket-list__row { grid-template-columns: 32px minmax(0, 1fr) auto; }
+  .bucket-list__tool, .bucket-list__row > .mono.muted-dark:not(.bucket-list__tool) { display: none; }
 }
 
 /* ---- Review workflow (v0.4.0) ---- */
@@ -1177,7 +1173,8 @@ button {
   border-color: var(--red-200);
   color: var(--red-900);
 }
-.notice__close {
+/* Small × close button for notices and panels. */
+.icon-btn {
   border: none;
   background: none;
   font-size: 18px;

@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Outlet } from 'react-router';
-import { useReviewQueue, useScanEvents } from '../hooks/useScanEvents';
+import { useReviewQueue, useWindowEvents } from '../hooks/useScanEvents';
 import { useRange } from '../hooks/useRange';
 import { supabase } from '../lib/supabase';
-import { summarize } from '../lib/summary';
+import { latestAgent } from '../lib/summary';
 import { Header } from '../components/Header';
 import { NoticeBar } from '../components/NoticeBar';
 import type { Notice } from '../components/DecisionButtons';
@@ -15,9 +15,9 @@ export function DashboardLayout() {
   const [notice, setNotice] = useState<Notice | null>(null);
 
   // Same query keys as the pages, so React Query shares the requests.
-  const eventsQ = useScanEvents(range, true);
+  const eventsQ = useWindowEvents(range);
   const queueQ = useReviewQueue(true);
-  const agent = useMemo(() => summarize(eventsQ.data?.events ?? []).agent, [eventsQ.data]);
+  const agent = latestAgent(eventsQ.events);
 
   const ctx: LayoutContext = { onNotice: setNotice };
 

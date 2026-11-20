@@ -1,5 +1,5 @@
-import { useId, useRef, useState, type ReactNode } from 'react';
-import { useDismiss } from '../../hooks/useDismiss';
+import type { ReactNode } from 'react';
+import { usePopover } from '../../hooks/usePopover';
 import { THRESHOLDS, TIERS } from '../../lib/tiers';
 import { TIER_ORDER } from '../../lib/timeScale';
 import { Check, ChevronDown } from '../Icons';
@@ -45,39 +45,21 @@ export function ChartCard({ type, onType, children, footer }: Props) {
 }
 
 function ChartTypeMenu({ type, onType }: { type: ChartType; onType: (t: ChartType) => void }) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const menuId = useId();
-
-  useDismiss(rootRef, open, (how) => {
-    setOpen(false);
-    if (how === 'escape') triggerRef.current?.focus();
-  });
+  const { open, close, rootRef, panelId, triggerProps } = usePopover();
 
   const pick = (t: ChartType) => {
     onType(t);
-    setOpen(false);
-    triggerRef.current?.focus();
+    close();
   };
 
   return (
     <div className="chart-type" ref={rootRef}>
-      <button
-        ref={triggerRef}
-        type="button"
-        className="chart-type__trigger"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={open ? menuId : undefined}
-        title="Change chart type"
-        onClick={() => setOpen((o) => !o)}
-      >
+      <button type="button" className="chart-type__trigger" aria-haspopup="menu" title="Change chart type" {...triggerProps}>
         {CHART_TITLES[type]}
         <ChevronDown />
       </button>
       {open && (
-        <div id={menuId} role="menu" aria-label="Chart type" className="chart-type__menu">
+        <div id={panelId} role="menu" aria-label="Chart type" className="chart-type__menu">
           {(Object.keys(CHART_TITLES) as ChartType[]).map((t) => (
             <button
               key={t}
@@ -85,7 +67,7 @@ function ChartTypeMenu({ type, onType }: { type: ChartType; onType: (t: ChartTyp
               role="menuitemradio"
               aria-checked={t === type}
               autoFocus={t === type}
-              className={t === type ? 'range-pop__preset range-pop__preset--on' : 'range-pop__preset'}
+              className={t === type ? 'menu-item menu-item--on' : 'menu-item'}
               onClick={() => pick(t)}
             >
               <span className="stack stack--tight">

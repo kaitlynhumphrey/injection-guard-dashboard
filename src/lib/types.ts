@@ -57,6 +57,9 @@ export const RANGE_LABELS: Record<RangeKey, string> = {
   custom: 'Custom…',
 };
 
+/** The preset ranges, in menu order. */
+export const PRESET_KEYS = Object.keys(RANGE_LABELS).filter((k): k is PresetKey => k !== 'custom');
+
 /**
  * The time window being viewed. Presets are relative to "now" and stay live.
  * A custom window has fixed ends; `to` is inclusive (see windowOf in lib/range.ts).

@@ -31,7 +31,7 @@ export function BucketList({ bucket, multiDay, onSelectEvent, onClose, eventsLin
         </div>
         <div className="chart-detail__actions">
           <Link to={eventsLink} className="small">View all in Events</Link>
-          <button type="button" className="notice__close" aria-label="Close event list" onClick={onClose}>×</button>
+          <button type="button" className="icon-btn" aria-label="Close event list" onClick={onClose}>×</button>
         </div>
       </div>
       <ul className="bucket-list__rows">

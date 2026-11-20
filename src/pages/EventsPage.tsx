@@ -2,13 +2,13 @@ import { useMemo, useState } from 'react';
 import { useParams } from 'react-router';
 import { useNavigateKeepingSearch } from '../hooks/useSearchState';
 import { eventPath } from '../lib/paths';
-import { fetchAllEvents, useScanEvents } from '../hooks/useScanEvents';
+import { fetchAllEvents, useWindowEvents } from '../hooks/useScanEvents';
 import { useRange } from '../hooks/useRange';
 import { isMultiDay, summarize } from '../lib/summary';
 import { filterEvents, type EventFilters } from '../lib/filters';
 import { downloadCsv } from '../lib/format';
 import { rangeSlug } from '../lib/range';
-import { scrollToDetailOnMobile } from '../lib/scroll';
+import { revealElement } from '../lib/scroll';
 import { useLayout, useViewer } from '../layout/context';
 import { PageHead } from '../components/PageHead';
 import { RangeSelect } from '../components/RangePicker';
@@ -28,8 +28,7 @@ export function EventsPage() {
 
   const [exporting, setExporting] = useState(false);
 
-  const { data, isLoading, isError, error } = useScanEvents(range, true);
-  const events = useMemo(() => data?.events ?? [], [data]);
+  const { data, events, total, isLoading, isError, error } = useWindowEvents(range);
   const summary = useMemo(() => summarize(events), [events]);
   const multiDay = useMemo(() => isMultiDay(events), [events]);
 
@@ -64,7 +63,7 @@ export function EventsPage() {
 
   const select = (id: string) => {
     navigate(eventPath('events', id));
-    scrollToDetailOnMobile();
+    revealElement('detail', { mobileOnly: true, block: 'start' });
   };
 
   return (
@@ -78,7 +77,7 @@ export function EventsPage() {
             <button
               type="button"
               className="btn btn--primary"
-              disabled={exporting || !data || data.total === 0}
+              disabled={exporting || total === 0}
               onClick={exportCsv}
             >
               {exporting ? 'Exporting…' : 'Export CSV'}
@@ -88,7 +87,7 @@ export function EventsPage() {
       />
 
       {isError && <EventsError error={error} />}
-      {data && <RowLimitNotice shown={data.events.length} total={data.total} exportHint />}
+      {data && <RowLimitNotice shown={events.length} total={total} exportHint />}
 
       {isLoading ? (
         <div className="card empty">Loading scan events…</div>

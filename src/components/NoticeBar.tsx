@@ -5,7 +5,7 @@ export function NoticeBar({ notice, onDismiss }: { notice: Notice | null; onDism
   return (
     <div role="status" className={`notice notice--${notice.tone}`}>
       <span>{notice.text}</span>
-      <button type="button" className="notice__close" aria-label="Dismiss" onClick={onDismiss}>×</button>
+      <button type="button" className="icon-btn" aria-label="Dismiss" onClick={onDismiss}>×</button>
     </div>
   );
 }

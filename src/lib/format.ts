@@ -5,12 +5,6 @@ import type { ScanEvent } from './types';
 export const fmtTime = (d: Date) =>
   d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 
-export const fmtTimeShort = (d: Date) =>
-  d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
-
-export const fmtDate = (d: Date) =>
-  d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
-
 export const fmtDateTime = (d: Date) =>
   `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${fmtTime(d)}`;
 

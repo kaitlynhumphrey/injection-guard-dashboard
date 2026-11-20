@@ -55,7 +55,6 @@ export function summarize(events: ScanEvent[]): Summary {
   }
 
   const peak = flagged.reduce<ScanEvent | null>((a, b) => (!a || b.score > a.score ? b : a), null);
-  const latest = events.reduce<ScanEvent | null>((a, b) => (!a || b.at > a.at ? b : a), null);
 
   return {
     total: events.length,
@@ -71,7 +70,7 @@ export function summarize(events: ScanEvent[]): Summary {
     signals: [...sig.values()].sort((a, b) => b.count - a.count),
     tiers,
     reviews,
-    agent: latest?.agent ?? null,
+    agent: latestAgent(events),
   };
 }
 
@@ -79,4 +78,10 @@ export function summarize(events: ScanEvent[]): Summary {
 export function isMultiDay(events: ScanEvent[]): boolean {
   if (events.length < 2) return false;
   return events[0].at.toDateString() !== events[events.length - 1].at.toDateString();
+}
+
+/** The agent on the newest event. */
+export function latestAgent(events: ScanEvent[]): string | null {
+  const latest = events.reduce<ScanEvent | null>((a, b) => (!a || b.at > a.at ? b : a), null);
+  return latest?.agent ?? null;
 }

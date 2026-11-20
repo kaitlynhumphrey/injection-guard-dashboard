@@ -2,16 +2,13 @@ import { useMemo, useState } from 'react';
 import type { ChartType } from '../components/charts/chartTheme';
 import { eventPath } from '../lib/paths';
 import { toUtcParam, windowOf } from '../lib/range';
+import { revealElement } from '../lib/scroll';
 import { bucketize, chooseStep, type Bucket } from '../lib/timeScale';
 import type { Range } from '../lib/types';
 import type { EventsResult } from './useScanEvents';
 import { useRangeSearch, useSearchParam } from './useSearchState';
 
 const MAX_BUCKETS = 48;
-
-/** After the next paint, scroll an element into view only as far as needed (it can land below the fold). */
-const reveal = (id: string) =>
-  requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
 
 /**
  * State for the Overview chart card: the time window as of the last fetch, the chart type (?chart=),
@@ -63,19 +60,19 @@ export function useOverviewChart(range: Range, result: EventsResult | undefined,
     toggleEvent: (id: string) => {
       const opening = id !== selected?.id;
       setEventParam(opening ? id : null);
-      if (opening) reveal('chart-detail');
+      if (opening) revealElement('chart-detail');
     },
     /** Pick from the bucket list: always open. */
     openEvent: (id: string) => {
       setEventParam(id);
-      reveal('chart-detail');
+      revealElement('chart-detail');
     },
     closeEvent: () => setEventParam(null),
     toggleBucket: (b: Bucket) => {
       const opening = b.start.getTime() !== bucketStart;
       setBucketStart(opening ? b.start.getTime() : null);
       setEventParam(null);
-      if (opening) reveal('bucket-list');
+      if (opening) revealElement('bucket-list');
     },
     closeBucket: () => setBucketStart(null),
     /** The event on the Events tab, keeping the range. */

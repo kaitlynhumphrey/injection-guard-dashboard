@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { SCAN_EVENTS, rowToEvent, supabase, type ScanEventRow } from '../lib/supabase';
 import { demoDecide, demoEvents } from '../lib/demoData';
@@ -104,6 +105,19 @@ export function useScanEvents(range: Range, enabled: boolean) {
     refetchInterval: () => (isLive(range) ? POLL_MS : false),
     enabled,
   });
+}
+
+const NO_EVENTS: ScanEvent[] = [];
+
+/**
+ * The window's events for pages: the loaded events (a stable empty list while loading), the
+ * window's total row count, and the query state. Fields are picked explicitly rather than spread,
+ * so React Query only re-renders for the ones read.
+ */
+export function useWindowEvents(range: Range) {
+  const { data, dataUpdatedAt, isLoading, isError, error } = useScanEvents(range, true);
+  const events = useMemo(() => data?.events ?? NO_EVENTS, [data]);
+  return { data, events, total: data?.total ?? 0, dataUpdatedAt, isLoading, isError, error };
 }
 
 export function useReviewQueue(enabled: boolean) {

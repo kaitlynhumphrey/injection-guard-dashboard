@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useReviewQueue, useScanEvents } from '../hooks/useScanEvents';
+import { useReviewQueue, useWindowEvents } from '../hooks/useScanEvents';
 import { useRange } from '../hooks/useRange';
 import { isMultiDay, summarize } from '../lib/summary';
 import { isLive } from '../lib/range';
@@ -14,8 +14,7 @@ import { EventsError } from './EventsError';
 
 export function OverviewPage() {
   const [range, setRange] = useRange();
-  const { data, dataUpdatedAt, isLoading, isError, error } = useScanEvents(range, true);
-  const events = useMemo(() => data?.events ?? [], [data]);
+  const { data, events, total, dataUpdatedAt, isLoading, isError, error } = useWindowEvents(range);
   const queue = useReviewQueue(true).data ?? [];
 
   const summary = useMemo(() => summarize(events), [events]);
@@ -35,7 +34,7 @@ export function OverviewPage() {
       />
 
       {isError && <EventsError error={error} />}
-      {data && <RowLimitNotice shown={data.events.length} total={data.total} />}
+      {data && <RowLimitNotice shown={events.length} total={total} />}
 
       {isLoading ? (
         <div className="card empty">Loading scan events…</div>

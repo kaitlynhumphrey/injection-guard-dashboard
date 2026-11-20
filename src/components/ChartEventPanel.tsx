@@ -31,7 +31,7 @@ export function ChartEventPanel({ event, multiDay, userId, onNotice, onClose, ev
         </div>
         <div className="chart-detail__actions">
           <Link to={eventsLink} className="small">View in Events</Link>
-          <button type="button" className="notice__close" aria-label="Close event details" onClick={onClose}>×</button>
+          <button type="button" className="icon-btn" aria-label="Close event details" onClick={onClose}>×</button>
         </div>
       </div>
 
