@@ -1,12 +1,8 @@
-import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useReviewQueue } from '../hooks/useScanEvents';
-import { isMultiDay } from '../lib/summary';
-import { scrollToDetailOnMobile } from '../lib/scroll';
 import { useLayout, useViewer } from '../layout/context';
 import { PageHead } from '../components/PageHead';
 import { ReviewQueue } from '../components/ReviewQueue';
-import { EventDetail } from '../components/EventDetail';
 
 export function ReviewPage() {
   const { eventId } = useParams();
@@ -15,36 +11,29 @@ export function ReviewPage() {
   const { onNotice } = useLayout();
 
   const queueQ = useReviewQueue(true);
-  const queue = useMemo(() => queueQ.data ?? [], [queueQ.data]);
-  const multiDay = useMemo(() => isMultiDay(queue), [queue]);
+  const queue = queueQ.data ?? [];
 
-  // Once a decided row drops out of the queue, fall back to the oldest pending one.
-  const selected = queue.find((e) => e.id === eventId) ?? queue[0] ?? null;
+  // The URL names the open entry. A decided row leaves the queue, so nothing stays open
+  // and the next entry doesn't jump open while you're reading.
+  const expandedId = queue.some((e) => e.id === eventId) ? eventId! : null;
 
-  const select = (id: string) => {
-    navigate({ pathname: `/review/${encodeURIComponent(id)}`, search: window.location.search }, { replace: true });
-    scrollToDetailOnMobile();
+  const toggle = (id: string) => {
+    const pathname = id === expandedId ? '/review' : `/review/${encodeURIComponent(id)}`;
+    navigate({ pathname, search: window.location.search }, { replace: true });
   };
 
   return (
     <>
       <PageHead title="Review queue" subtitle="Approve or deny flagged calls · refreshes every 15 s" />
-      <section className="row row--top">
-        <div className="row__main">
-          <ReviewQueue
-            queue={queue}
-            loading={queueQ.isLoading}
-            error={queueQ.error}
-            userId={userId}
-            onNotice={onNotice}
-            selectedId={selected?.id ?? null}
-            onSelect={select}
-          />
-        </div>
-        <div className="row__side row__side--wide" id="detail">
-          <EventDetail event={selected} multiDay={multiDay} userId={userId} onNotice={onNotice} />
-        </div>
-      </section>
+      <ReviewQueue
+        queue={queue}
+        loading={queueQ.isLoading}
+        error={queueQ.error}
+        userId={userId}
+        onNotice={onNotice}
+        expandedId={expandedId}
+        onToggle={toggle}
+      />
     </>
   );
 }

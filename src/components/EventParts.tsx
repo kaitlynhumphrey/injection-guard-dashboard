@@ -1,0 +1,72 @@
+import { THRESHOLDS, TIERS, tierOf } from '../lib/tiers';
+import { fmtDateTime } from '../lib/format';
+import type { ScanEvent } from '../lib/types';
+
+/** Pieces of the event detail view, shared by EventDetail and the expandable review queue. */
+
+const RESOLUTION_LABEL: Record<string, string> = {
+  'allow-once': 'allow once',
+  'allow-always': 'allow always',
+  deny: 'deny',
+  timeout: 'prompt expired',
+  cancelled: 'cancelled (agent run stopped)',
+};
+
+export function ScoreGauge({ score }: { score: number }) {
+  return (
+    <div className="gauge" role="img" aria-label={`Score ${score} of 100`}>
+      <div className="gauge__fill" style={{ width: `${score}%`, background: tierOf(score).bar }} />
+      <div className="gauge__tick" style={{ left: `${THRESHOLDS.ask}%`, background: TIERS.ask.bar }} />
+      <div className="gauge__tick" style={{ left: `${THRESHOLDS.critical}%`, background: TIERS.critical.bar }} />
+      <div className="gauge__tick" style={{ left: `${THRESHOLDS.block}%`, background: TIERS.blocked.bar }} />
+    </div>
+  );
+}
+
+export function ScannedContent({ payload }: { payload: string | null }) {
+  if (!payload) return null;
+  return (
+    <div className="stack stack--tight">
+      <div className="strong small">Scanned content <span className="muted xsmall">(untrusted, first 500 chars)</span></div>
+      <pre className="payload">{payload}</pre>
+    </div>
+  );
+}
+
+export function SignalBreakdown({ event }: { event: ScanEvent }) {
+  return (
+    <div className="stack stack--sm">
+      <div className="strong small">Score breakdown</div>
+      {event.signals.length === 0 && <div className="muted">No signals fired.</div>}
+      {event.signals.map((sg, i) => (
+        <div key={`${sg.id}-${i}`} className="breakdown">
+          <div className="breakdown__row">
+            <span className="mono strong">{sg.id}</span>
+            <span className="mono strong accent">+{sg.points}</span>
+          </div>
+          <div className="muted-dark small break-word">{sg.description}</div>
+          <div className="muted xsmall">{sg.kind}{sg.category && ` · ${sg.category}`} · origin {sg.origin}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function EventFacts({ event }: { event: ScanEvent }) {
+  return (
+    <div className="facts">
+      <div><span className="muted">Tool</span><span className="mono">{event.tool}</span></div>
+      <div><span className="muted">Agent</span><span className="mono">{event.agent ?? '—'}</span></div>
+      <div><span className="muted">Hook</span><span className="mono">{event.hook}</span></div>
+      <div><span className="muted">Outcome</span><span className="mono">{event.outcome}</span></div>
+      {event.resolution && (
+        <div><span className="muted">Resolution</span><span>{RESOLUTION_LABEL[event.resolution] ?? event.resolution}</span></div>
+      )}
+      {event.resolvedAt && <div><span className="muted">Decided</span><span>{fmtDateTime(event.resolvedAt)}</span></div>}
+      {event.reviewedAt && <div><span className="muted">Reviewed</span><span>{fmtDateTime(event.reviewedAt)}</span></div>}
+      {event.wokenAt && <div><span className="muted">Agent told</span><span>{fmtDateTime(event.wokenAt)}</span></div>}
+      {event.consumedAt && <div><span className="muted">Approval used</span><span>{fmtDateTime(event.consumedAt)}</span></div>}
+      {event.toolCallId && <div><span className="muted">Tool call id</span><span className="mono break">{event.toolCallId}</span></div>}
+    </div>
+  );
+}

@@ -988,6 +988,19 @@ button {
   flex: 1 1 auto;
   min-width: 0;
 }
+.qitem__chevron {
+  display: inline-flex;
+  color: var(--text-2);
+  transition: transform 0.15s ease;
+}
+.qitem__chevron--open { transform: rotate(180deg); }
+.qitem__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
 .qitem__score {
   font-size: 26px;
   font-weight: 700;

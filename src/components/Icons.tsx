@@ -63,3 +63,9 @@ export const Clock =({ size = 14, color = 'currentColor' }: P) => (
     <path d="M12 7v5l3 2" />
   </svg>
 );
+
+export const ChevronDown = ({ size = 16, color = 'currentColor' }: P) => (
+  <svg {...base(size)} stroke={color}>
+    <path d="M6 9l6 6 6-6" />
+  </svg>
+);
