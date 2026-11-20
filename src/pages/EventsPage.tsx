@@ -5,9 +5,11 @@ import { useRange } from '../hooks/useRange';
 import { isMultiDay, summarize } from '../lib/summary';
 import { topRule } from '../lib/tiers';
 import { downloadCsv } from '../lib/format';
+import { rangeSlug } from '../lib/range';
 import { scrollToDetailOnMobile } from '../lib/scroll';
 import { useLayout, useViewer } from '../layout/context';
-import { PageHead, RangeSelect } from '../components/PageHead';
+import { PageHead } from '../components/PageHead';
+import { RangeSelect } from '../components/RangePicker';
 import { EventsTable } from '../components/EventsTable';
 import { EventDetail } from '../components/EventDetail';
 import { EventsError } from './EventsError';
@@ -60,7 +62,7 @@ export function EventsPage() {
               type="button"
               className="btn btn--primary"
               disabled={filtered.length === 0}
-              onClick={() => downloadCsv(filtered, `injection-guard-${range}.csv`)}
+              onClick={() => downloadCsv(filtered, `injection-guard_${rangeSlug(range)}.csv`)}
             >
               Export CSV
             </button>

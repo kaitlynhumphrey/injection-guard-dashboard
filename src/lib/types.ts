@@ -45,10 +45,20 @@ export interface ScanEvent {
   consumedAt: Date | null;
 }
 
-export type RangeKey = 'today' | '7d' | '30d';
+export type RangeKey = '1h' | '24h' | 'today' | '7d' | '30d' | 'custom';
+export type PresetKey = Exclude<RangeKey, 'custom'>;
 
 export const RANGE_LABELS: Record<RangeKey, string> = {
+  '1h': 'Last hour',
+  '24h': 'Last 24 hours',
   today: 'Today',
   '7d': 'Last 7 days',
   '30d': 'Last 30 days',
+  custom: 'Custom…',
 };
+
+/**
+ * The time window being viewed. Presets are relative to "now" and stay live.
+ * A custom window has fixed ends; `to` is inclusive (see windowOf in lib/range.ts).
+ */
+export type Range = { key: PresetKey } | { key: 'custom'; from: Date; to: Date };

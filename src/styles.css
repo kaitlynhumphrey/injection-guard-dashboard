@@ -347,6 +347,75 @@ button {
   background: var(--surface);
   color: var(--text-2);
 }
+.select--button {
+  font: inherit;
+  cursor: pointer;
+}
+.select--button:hover { background: var(--subtle); }
+.range-pop { position: relative; }
+.range-pop__value { color: var(--text); white-space: nowrap; }
+.range-pop__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
+}
+.range-pop__presets {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  min-width: 160px;
+  border-right: 1px solid var(--border);
+}
+.range-pop__preset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.range-pop__preset:hover { background: var(--subtle); }
+.range-pop__preset--on, .range-pop__preset--on:hover { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.range-pop__custom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  min-width: 260px;
+}
+.range-pop__field { display: flex; flex-direction: column; gap: 4px; }
+.range-pop__field input {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.range-pop__error { color: var(--status-bad); }
+.range-pop__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+@media (max-width: 640px) {
+  .range-pop__panel { left: 0; right: auto; flex-direction: column; }
+  .range-pop__presets { border-right: none; border-bottom: 1px solid var(--border); }
+  .range-pop__custom { min-width: 0; }
+}
 .select span {
   font-size: 13px;
 }

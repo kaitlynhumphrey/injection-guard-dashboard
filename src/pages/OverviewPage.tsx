@@ -3,8 +3,9 @@ import { useSearchParams } from 'react-router';
 import { useReviewQueue, useScanEvents } from '../hooks/useScanEvents';
 import { useRange } from '../hooks/useRange';
 import { isMultiDay, summarize } from '../lib/summary';
-import { fmtDate } from '../lib/format';
-import { PageHead, RangeSelect } from '../components/PageHead';
+import { isLive } from '../lib/range';
+import { PageHead } from '../components/PageHead';
+import { RangeSelect } from '../components/RangePicker';
 import { JudgeBanner } from '../components/JudgeBanner';
 import { KpiTiles } from '../components/KpiTiles';
 import { RiskChart } from '../components/RiskChart';
@@ -60,7 +61,12 @@ export function OverviewPage() {
     <>
       <PageHead
         title="Overview"
-        subtitle={<>Prompt-injection scans from OpenClaw tool calls · {fmtDate(new Date())} · refreshes every 15 s</>}
+        subtitle={
+          <>
+            Prompt-injection scans from OpenClaw tool calls ·{' '}
+            {isLive(range) ? 'refreshes every 15 s' : 'past window, not refreshing'}
+          </>
+        }
         actions={<RangeSelect value={range} onChange={setRange} />}
       />
 

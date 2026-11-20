@@ -1,28 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { SCAN_EVENTS, rowToEvent, supabase, type ScanEventRow } from '../lib/supabase';
 import { demoDecide, demoEvents } from '../lib/demoData';
-import type { RangeKey, ScanEvent } from '../lib/types';
+import { isLive, rangeQueryKey, windowOf } from '../lib/range';
+import type { Range, ScanEvent } from '../lib/types';
 
 /** Realtime is not enabled on scan_events, so poll (DASHBOARD.md §8). */
 export const POLL_MS = 15_000;
 
-function rangeStart(range: RangeKey): Date {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  if (range === '7d') d.setDate(d.getDate() - 6);
-  if (range === '30d') d.setDate(d.getDate() - 29);
-  return d;
-}
-
-async function fetchEvents(range: RangeKey): Promise<ScanEvent[]> {
-  const since = rangeStart(range);
-  if (!supabase) return demoEvents().filter((e) => e.at >= since);
-  const { data, error } = await supabase
-    .from(SCAN_EVENTS)
-    .select('*')
-    .gte('event_timestamp', since.toISOString())
-    .order('event_timestamp', { ascending: true })
-    .limit(2000);
+async function fetchEvents(range: Range): Promise<ScanEvent[]> {
+  const { from, toExclusive } = windowOf(range);
+  if (!supabase) {
+    return demoEvents().filter((e) => e.at >= from && (!toExclusive || e.at < toExclusive));
+  }
+  let q = supabase.from(SCAN_EVENTS).select('*').gte('event_timestamp', from.toISOString());
+  if (toExclusive) q = q.lt('event_timestamp', toExclusive.toISOString());
+  const { data, error } = await q.order('event_timestamp', { ascending: true }).limit(2000);
   if (error) throw new Error(error.message);
   return (data as ScanEventRow[]).map(rowToEvent);
 }
@@ -39,12 +31,12 @@ async function fetchQueue(): Promise<ScanEvent[]> {
   return (data as ScanEventRow[]).map(rowToEvent);
 }
 
-/** Events in the range, oldest first. */
-export function useScanEvents(range: RangeKey, enabled: boolean) {
+/** Events in the range, oldest first. A custom window in the past stops polling. */
+export function useScanEvents(range: Range, enabled: boolean) {
   return useQuery({
-    queryKey: ['scan_events', range],
+    queryKey: rangeQueryKey(range),
     queryFn: () => fetchEvents(range),
-    refetchInterval: POLL_MS,
+    refetchInterval: () => (isLive(range) ? POLL_MS : false),
     enabled,
   });
 }
