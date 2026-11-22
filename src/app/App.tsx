@@ -3,7 +3,7 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
 import { useAuth } from '../features/auth/useAuth';
 import { NotReviewer, SignIn } from '../features/auth/SignIn';
 import { DashboardLayout } from './DashboardLayout';
-import { ViewerContext, type Viewer } from './context';
+import { ViewerContext, type Viewer } from '../shared/viewer';
 import { OverviewPage } from '../features/overview/OverviewPage';
 import { EventsPage } from '../features/events/EventsPage';
 import { ReviewPage } from '../features/review/ReviewPage';

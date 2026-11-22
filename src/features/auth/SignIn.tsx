@@ -54,7 +54,7 @@ export function SignIn() {
       <h1 className="auth__title">Sign In to Review</h1>
       <p className="muted-2">Only accounts listed as reviewers can see scan events.</p>
 
-      <div className="tabs" role="tablist" aria-label="Sign-in method">
+      <div className="seg seg--fill" role="tablist" aria-label="Sign-in method">
         {(
           [
             ['password', 'Password'],
@@ -67,7 +67,7 @@ export function SignIn() {
             type="button"
             role="tab"
             aria-selected={mode === m}
-            className={mode === m ? 'tab tab--on' : 'tab'}
+            className="seg__btn"
             onClick={() => { setMode(m); setMsg(null); }}
           >
             {label}

@@ -7,7 +7,7 @@ const isPreset = (v: string | null): v is PresetKey => v !== null && v !== 'cust
 const TODAY: TimeRange = { key: 'today' };
 
 /** Read the range from the URL. Missing or broken values fall back to Today. */
-export function timeRangeFromParams(params: URLSearchParams): TimeRange {
+function timeRangeFromParams(params: URLSearchParams): TimeRange {
   const key = params.get('range');
   if (isPreset(key)) return { key };
   if (key === 'custom') {

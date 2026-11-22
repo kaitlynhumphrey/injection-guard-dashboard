@@ -105,9 +105,6 @@ button {
   font-weight: 500;
   color: var(--muted);
 }
-.num {
-  font-variant-numeric: tabular-nums;
-}
 .empty {
   padding: 32px 24px;
   text-align: center;

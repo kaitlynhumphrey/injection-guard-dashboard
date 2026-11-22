@@ -71,7 +71,7 @@
   --conn-error: #dc2626;
   --conn-ok: #16a34a;
 
-  /* Signal kinds (SideCards): blue rule, magenta flag, orange judge. Every signal is bad news, so no
+  /* Signal kinds (DetectionsCard): blue rule, magenta flag, orange judge. Every signal is bad news, so no
      green-leaning hue, and none matches a tier colour. Validated as a set for colour-vision
      separation in both themes; re-run the check if you change one. */
   --signal-judge: #ea580c;

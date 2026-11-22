@@ -1,8 +1,9 @@
-import { tierOf, topRule } from '../../events/tiers';
+import { tierOf } from '../../events/tiers';
+import { topRule } from '../../events/status';
 import { fmtEventTime, fmtUtc } from '../../events/format';
 import type { ScanEvent } from '../../events/types';
 import { Search } from '../../shared/ui/Icons';
-import { ReviewedBy, StatusLabel, TierPill } from '../../events/TierPill';
+import { ReviewedBy, StatusLabel, TierPill } from '../../events/EventBadges';
 import { reviewerLabel, useReviewerEmails } from '../../events/data/useReviewers';
 
 interface Props {

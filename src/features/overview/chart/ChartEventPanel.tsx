@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
 import { fmtEventTime } from '../../../events/format';
 import type { ScanEvent } from '../../../events/types';
-import { EventBody, ScoreGauge, SourceUrl, StatusNote } from '../../../events/EventParts';
-import { StatusLabel, TierPill } from '../../../events/TierPill';
+import { EventColumns, EventFacts, ScannedContent, ScoreGauge, SignalBreakdown, SourceUrl, StatusNote } from '../../../events/EventParts';
+import { StatusLabel, TierPill } from '../../../events/EventBadges';
 import { ArrowRight } from '../../../shared/ui/Icons';
 
 interface Props {
@@ -48,7 +48,13 @@ export function ChartEventPanel({ event, multiDay, onClose, eventsLink, reviewLi
         <StatusNote event={event} />
       )}
 
-      <EventBody event={event} layout="columns" />
+      <EventColumns>
+        <SignalBreakdown event={event} />
+        <div className="stack stack--sm">
+          <ScannedContent event={event} />
+          <EventFacts event={event} />
+        </div>
+      </EventColumns>
     </section>
   );
 }

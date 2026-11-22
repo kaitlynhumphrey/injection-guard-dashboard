@@ -21,10 +21,6 @@
 .banner__detail {
   color: var(--warn-fg-2);
 }
-.banner__link {
-  font-weight: 600;
-  color: var(--warn-fg-2);
-}
 .banner--error {
   background: var(--error-bg);
   border-color: var(--error-bd);

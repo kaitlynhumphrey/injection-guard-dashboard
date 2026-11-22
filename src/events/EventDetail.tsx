@@ -1,18 +1,15 @@
 import { fmtEventTime } from './format';
 import type { ScanEvent } from './types';
-import type { Notice } from './DecisionButtons';
 import { ReviewDecision } from './ReviewDecision';
-import { EventBody, ScoreGauge, SourceUrl, StatusNote } from './EventParts';
-import { StatusLabel, TierPill } from './TierPill';
+import { EventFacts, ScannedContent, ScoreGauge, SignalBreakdown, SourceUrl, StatusNote } from './EventParts';
+import { StatusLabel, TierPill } from './EventBadges';
 
 interface Props {
   event: ScanEvent | null;
   multiDay: boolean;
-  userId: string | null;
-  onNotice: (n: Notice) => void;
 }
 
-export function EventDetail({ event, multiDay, userId, onNotice }: Props) {
+export function EventDetail({ event, multiDay }: Props) {
   if (!event) {
     return (
       <aside aria-label="Event detail" className="card detail">
@@ -44,10 +41,13 @@ export function EventDetail({ event, multiDay, userId, onNotice }: Props) {
           <StatusLabel event={event} />
         </div>
         <StatusNote event={event} />
-        <ReviewDecision event={event} userId={userId} onNotice={onNotice} />
+        <ReviewDecision event={event} />
       </div>
 
-      <EventBody event={event} layout="stack" content={event.queueState !== 'pending'} />
+      {/* Pending rows already show the content above the decision. */}
+      {event.queueState !== 'pending' && <ScannedContent event={event} />}
+      <SignalBreakdown event={event} />
+      <EventFacts event={event} />
     </aside>
   );
 }

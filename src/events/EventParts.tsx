@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react';
 import { THRESHOLDS, TIERS, tierOf } from './tiers';
 import { fmtDateTime } from './format';
 import type { ScanEvent } from './types';
+import { isArgumentScan } from './source';
 import { reviewerLabel, useReviewerEmails } from './data/useReviewers';
 
 /** Pieces of the event detail view, shared by EventDetail and the expandable review queue. */
@@ -29,7 +31,7 @@ export function ScoreGauge({ score }: { score: number }) {
  * and are labelled as arguments. `tall` gives it more room where a reviewer is about to decide.
  */
 export function ScannedContent({ event, tall = false }: { event: ScanEvent; tall?: boolean }) {
-  const label = event.sourceUrl ? 'Scanned Content' : 'Scanned Arguments';
+  const label = isArgumentScan(event) ? 'Scanned Arguments' : 'Scanned Content';
   return (
     <div className="stack stack--tight">
       <div className="strong small">
@@ -121,36 +123,7 @@ export function SourceUrl({ event }: { event: ScanEvent }) {
   return <div className="muted break">{event.sourceUrl}</div>;
 }
 
-/**
- * Scanned content, score breakdown and facts. `stack` lists them top to bottom (sidebar, queue);
- * `columns` puts the breakdown beside content and facts (wide inline panel). Pass
- * `content={false}` when ReviewDecision already shows the content above the buttons.
- */
-export function EventBody({
-  event,
-  layout,
-  content = true,
-}: {
-  event: ScanEvent;
-  layout: 'stack' | 'columns';
-  content?: boolean;
-}) {
-  if (layout === 'columns') {
-    return (
-      <div className="event-columns">
-        <SignalBreakdown event={event} />
-        <div className="stack stack--sm">
-          {content && <ScannedContent event={event} />}
-          <EventFacts event={event} />
-        </div>
-      </div>
-    );
-  }
-  return (
-    <>
-      {content && <ScannedContent event={event} />}
-      <SignalBreakdown event={event} />
-      <EventFacts event={event} />
-    </>
-  );
+/** Two columns that stack on narrow screens, e.g. the score breakdown beside the facts. */
+export function EventColumns({ children }: { children: ReactNode }) {
+  return <div className="event-columns">{children}</div>;
 }

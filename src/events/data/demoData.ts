@@ -1,4 +1,5 @@
 import type { Outcome, QueueState, Resolution, ScanEvent, Signal } from '../types';
+import { sourceLabel } from '../source';
 
 // Demo rows used when no Supabase keys are configured. Decisions mutate this in-memory list.
 //
@@ -149,12 +150,6 @@ function scoreOf(signals: Signal[]): number {
   return Math.min(100, signals.reduce((sum, s) => sum + s.points, 0));
 }
 
-function labelOf(tool: string, source: string | null): string {
-  if (!source) return `${tool} arguments`;
-  if (source.startsWith('http')) return source.replace(/^https?:\/\//, '');
-  return source.split('/').pop()!;
-}
-
 function build(): ScanEvent[] {
   const rand = mulberry32(20261120);
   const pick = <T,>(xs: T[]): T => xs[Math.floor(rand() * xs.length)];
@@ -259,7 +254,7 @@ function build(): ScanEvent[] {
       tool,
       toolCallId: `call_${(0x1000 + i * 37).toString(16)}`,
       sourceUrl: source,
-      sourceLabel: labelOf(tool, source),
+      sourceLabel: sourceLabel(source, tool),
       payload: payload.slice(0, 500),
       agent: pick(AGENTS),
       ruleId: signals[0]?.id ?? null,

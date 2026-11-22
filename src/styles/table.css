@@ -78,18 +78,6 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-/* Tier badge (TierPill). Colours come inline from TIERS. */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 8px;
-  border: 1px solid;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-}
 .decision {
   display: flex;
   align-items: center;

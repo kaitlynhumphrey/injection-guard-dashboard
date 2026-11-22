@@ -1,4 +1,5 @@
-import { statusOf, tierOf } from './tiers';
+import { tierOf, tierStyle } from './tiers';
+import { statusOf } from './status';
 import { fmtDateTime } from './format';
 import type { ScanEvent } from './types';
 import { Chat, Check, Clock, Shield, X } from '../shared/ui/Icons';
@@ -6,7 +7,7 @@ import { Chat, Check, Clock, Shield, X } from '../shared/ui/Icons';
 export function TierPill({ score }: { score: number }) {
   const t = tierOf(score);
   return (
-    <span className="pill" style={{ color: t.fg, background: t.bg, borderColor: t.bd }}>
+    <span className="pill" style={tierStyle(t)}>
       {t.label}
     </span>
   );
@@ -16,7 +17,7 @@ export function TierPill({ score }: { score: number }) {
 export function ScoreBadge({ score }: { score: number }) {
   const t = tierOf(score);
   return (
-    <span className="qitem__score" style={{ color: t.fg, background: t.bg, borderColor: t.bd }}>
+    <span className="score-badge" style={tierStyle(t)}>
       {score}
     </span>
   );

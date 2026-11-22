@@ -2,17 +2,14 @@ import { useParams } from 'react-router';
 import { useNavigateKeepingSearch } from '../../shared/useSearchState';
 import { eventPath } from '../../shared/paths';
 import { useReviewQueue } from '../../events/data/useScanEvents';
-import { useLayout, useViewer } from '../../app/context';
 import { PageHead } from '../../shared/ui/PageHead';
 import { ReviewQueue } from './ReviewQueue';
 
 export function ReviewPage() {
   const { eventId } = useParams();
   const navigate = useNavigateKeepingSearch();
-  const { userId } = useViewer();
-  const { onNotice } = useLayout();
 
-  const queueQ = useReviewQueue(true);
+  const queueQ = useReviewQueue();
   const queue = queueQ.data ?? [];
 
   // The URL names the open entry. A decided row leaves the queue, so nothing stays open
@@ -30,8 +27,6 @@ export function ReviewPage() {
         queue={queue}
         loading={queueQ.isLoading}
         error={queueQ.error}
-        userId={userId}
-        onNotice={onNotice}
         expandedId={expandedId}
         onToggle={toggle}
       />

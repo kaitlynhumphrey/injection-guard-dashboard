@@ -105,15 +105,12 @@
 .detail__status {
   font-size: 14px;
 }
-/* EventBody's two-column layout: breakdown beside content and facts; stacks when narrow. */
+/* EventColumns: two columns (e.g. breakdown beside facts) that stack when narrow. */
 .event-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   align-items: start;
-}
-@media (max-width: 700px) {
-  .event-columns { grid-template-columns: minmax(0, 1fr); }
 }
 /* Taller payload where a reviewer is about to decide (ReviewDecision). */
 .payload--tall {
@@ -157,4 +154,7 @@
 }
 .review-cta__link:hover {
   text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .event-columns { grid-template-columns: minmax(0, 1fr); }
 }

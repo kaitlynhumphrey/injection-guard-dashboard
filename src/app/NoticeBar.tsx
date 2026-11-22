@@ -1,4 +1,4 @@
-import type { Notice } from '../events/DecisionButtons';
+import type { Notice } from '../shared/notice';
 
 export function NoticeBar({ notice, onDismiss }: { notice: Notice | null; onDismiss: () => void }) {
   if (!notice) return null;

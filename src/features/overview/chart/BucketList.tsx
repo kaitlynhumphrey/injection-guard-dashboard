@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { fmtEventTime } from '../../../events/format';
 import type { Bucket } from './timeScale';
-import { TierPill } from '../../../events/TierPill';
+import { TierPill } from '../../../events/EventBadges';
 import { fmtBucket } from './bucketFormat';
 
 const MAX_ROWS = 20;
@@ -39,7 +39,7 @@ export function BucketList({ bucket, multiDay, onSelectEvent, onClose, eventsLin
           <li key={e.id}>
             <button type="button" className="bucket-list__row" onClick={() => onSelectEvent(e.id)}>
               <span className="bucket-list__score mono">{e.score}</span>
-              <span className="mono ellipsis bucket-list__source">{e.sourceLabel}</span>
+              <span className="mono ellipsis">{e.sourceLabel}</span>
               <span className="mono muted-dark bucket-list__tool">{e.tool}</span>
               <span className="mono muted-dark">{fmtEventTime(e.at, multiDay)}</span>
               <TierPill score={e.score} />

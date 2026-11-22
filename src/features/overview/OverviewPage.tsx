@@ -8,14 +8,15 @@ import { TimeRangePicker } from '../../timeRange/TimeRangePicker';
 import { JudgeBanner } from './JudgeBanner';
 import { KpiTiles } from './KpiTiles';
 import { OverviewChart } from './chart/OverviewChart';
-import { SignalsCard, TiersCard } from './SideCards';
+import { DetectionsCard } from './DetectionsCard';
+import { TiersCard } from './TiersCard';
 import { WindowEventsState } from '../../events/WindowEventsState';
 
 export function OverviewPage() {
   const [range, setRange] = useTimeRange();
   const windowEvents = useWindowEvents(range);
   const { data, events, dataUpdatedAt } = windowEvents;
-  const queue = useReviewQueue(true).data ?? [];
+  const queue = useReviewQueue().data ?? [];
 
   const summary = useMemo(() => summarize(events), [events]);
   const multiDay = useMemo(() => isMultiDay(events), [events]);
@@ -41,7 +42,7 @@ export function OverviewPage() {
             <OverviewChart range={range} result={data} fetchedAt={dataUpdatedAt} multiDay={multiDay} />
           </div>
           <div className="row__side">
-            <SignalsCard s={summary} />
+            <DetectionsCard s={summary} />
             <TiersCard s={summary} />
           </div>
         </section>

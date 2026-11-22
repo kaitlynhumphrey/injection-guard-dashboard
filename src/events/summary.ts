@@ -1,7 +1,7 @@
 import { tierOf, type TierKey } from './tiers';
 import type { ScanEvent, SignalKind } from './types';
 
-export interface SignalCount {
+interface SignalCount {
   id: string;
   category: string;
   kind: SignalKind;
@@ -12,7 +12,6 @@ export interface Summary {
   total: number;
   flagged: number; // risk_score > 0
   flaggedTools: string[];
-  asked: number; // warning + critical tier (the plugin asked for approval)
   avgScore: number | null;
   peak: ScanEvent | null;
   judgeErrors: number;
@@ -22,7 +21,6 @@ export interface Summary {
   signals: SignalCount[];
   tiers: Record<TierKey, number>;
   reviews: { approved: number; consumed: number; denied: number };
-  agent: string | null;
 }
 
 export function summarize(events: ScanEvent[]): Summary {
@@ -54,15 +52,12 @@ export function summarize(events: ScanEvent[]): Summary {
     }
   }
 
-  const peak = flagged.reduce<ScanEvent | null>((a, b) => (!a || b.score > a.score ? b : a), null);
-
   return {
     total: events.length,
     flagged: flagged.length,
     flaggedTools: [...new Set(flagged.map((e) => e.tool))],
-    asked: tiers.ask + tiers.critical,
     avgScore: flagged.length ? Math.round(flagged.reduce((n, e) => n + e.score, 0) / flagged.length) : null,
-    peak,
+    peak: peakEvent(events),
     judgeErrors,
     judgeErrorPoints,
     judgedReads,
@@ -70,8 +65,12 @@ export function summarize(events: ScanEvent[]): Summary {
     signals: [...sig.values()].sort((a, b) => b.count - a.count),
     tiers,
     reviews,
-    agent: latestAgent(events),
   };
+}
+
+/** The highest-scoring flagged event (the first one, on a tie), or null when nothing was flagged. */
+export function peakEvent(events: ScanEvent[]): ScanEvent | null {
+  return events.reduce<ScanEvent | null>((a, b) => (b.score > 0 && (!a || b.score > a.score) ? b : a), null);
 }
 
 /** True when the events (oldest first) span more than one calendar day. */

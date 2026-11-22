@@ -1,4 +1,4 @@
-import { Warning } from '../../shared/ui/Icons';
+import { Banner } from '../../shared/ui/Banner';
 
 interface Props {
   errors: number;
@@ -10,17 +10,12 @@ interface Props {
 export function JudgeBanner({ errors, judgedReads, detail }: Props) {
   if (errors === 0) return null;
   return (
-    <div role="status" className="banner">
-      <span className="banner__icon">
-        <Warning />
-      </span>
-      <div className="banner__text">
-        <strong>
-          LLM judge failed on {errors} of {judgedReads} judged call{judgedReads === 1 ? '' : 's'}.
-        </strong>{' '}
-        Each failure added +30 points, so the plugin asked for approval to be safe.
-        {detail && <span className="banner__detail"> Latest: {detail}</span>}
-      </div>
-    </div>
+    <Banner icon>
+      <strong>
+        LLM judge failed on {errors} of {judgedReads} judged call{judgedReads === 1 ? '' : 's'}.
+      </strong>{' '}
+      Each failure added +30 points, so the plugin asked for approval to be safe.
+      {detail && <span className="banner__detail"> Latest: {detail}</span>}
+    </Banner>
   );
 }

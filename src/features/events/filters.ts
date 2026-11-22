@@ -1,4 +1,4 @@
-import { topRule } from '../../events/tiers';
+import { topRule } from '../../events/status';
 import type { ScanEvent } from '../../events/types';
 
 export interface EventFilters {

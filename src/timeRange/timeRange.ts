@@ -1,6 +1,6 @@
 
 
-export type TimeRangeKey = '1h' | '24h' | 'today' | '7d' | '30d' | 'custom';
+type TimeRangeKey = '1h' | '24h' | 'today' | '7d' | '30d' | 'custom';
 export type PresetKey = Exclude<TimeRangeKey, 'custom'>;
 
 export const TIME_RANGE_LABELS: Record<TimeRangeKey, string> = {
@@ -22,7 +22,7 @@ export const PRESET_KEYS = Object.keys(TIME_RANGE_LABELS).filter((k): k is Prese
 export type TimeRange = { key: PresetKey } | { key: 'custom'; from: Date; to: Date };
 
 /** Exact query bounds: from is inclusive, toExclusive (when set) is exclusive. */
-export interface QueryWindow {
+interface QueryWindow {
   from: Date;
   toExclusive: Date | null;
 }

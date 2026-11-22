@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { useWindowEvents } from './data/useScanEvents';
 import { RowLimitNotice } from './RowLimitNotice';
+import { Banner } from '../shared/ui/Banner';
 
 type WindowEvents = ReturnType<typeof useWindowEvents>;
 
@@ -20,11 +21,9 @@ export function WindowEventsState({ state, exportHint, children }: Props) {
   return (
     <>
       {isError && (
-        <div role="alert" className="banner banner--error">
-          <div className="banner__text">
-            <strong>Couldn't load scan events.</strong> {error?.message}
-          </div>
-        </div>
+        <Banner tone="error">
+          <strong>Couldn't load scan events.</strong> {error?.message}
+        </Banner>
       )}
       {data && <RowLimitNotice shown={events.length} total={total} exportHint={exportHint} />}
       {isLoading ? <div className="card empty">Loading scan events…</div> : children}

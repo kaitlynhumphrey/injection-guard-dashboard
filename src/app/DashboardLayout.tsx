@@ -6,8 +6,8 @@ import { supabase } from '../events/data/supabase';
 import { latestAgent } from '../events/summary';
 import { Header } from './Header';
 import { NoticeBar } from './NoticeBar';
-import type { Notice } from '../events/DecisionButtons';
-import { useViewer, type LayoutContext } from './context';
+import { NoticeContext, type Notice } from '../shared/notice';
+import { useViewer } from '../shared/viewer';
 
 export function DashboardLayout() {
   const { email } = useViewer();
@@ -16,10 +16,8 @@ export function DashboardLayout() {
 
   // Same query keys as the pages, so React Query shares the requests.
   const eventsQ = useWindowEvents(range);
-  const queueQ = useReviewQueue(true);
+  const queueQ = useReviewQueue();
   const agent = latestAgent(eventsQ.events);
-
-  const ctx: LayoutContext = { onNotice: setNotice };
 
   return (
     <div className="app">
@@ -32,7 +30,9 @@ export function DashboardLayout() {
       />
       <main className="main">
         <NoticeBar notice={notice} onDismiss={() => setNotice(null)} />
-        <Outlet context={ctx} />
+        <NoticeContext.Provider value={setNotice}>
+          <Outlet />
+        </NoticeContext.Provider>
       </main>
     </div>
   );

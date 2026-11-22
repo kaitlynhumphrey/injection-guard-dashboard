@@ -1,24 +1,21 @@
 import { fmtAgo, fmtDateTime } from '../../events/format';
-import { topRule } from '../../events/tiers';
+import { topRule } from '../../events/status';
 import type { ScanEvent } from '../../events/types';
-import type { Notice } from '../../events/DecisionButtons';
 import { ReviewDecision } from '../../events/ReviewDecision';
-import { EventBody, ScoreGauge, SourceUrl } from '../../events/EventParts';
+import { EventColumns, EventFacts, ScoreGauge, SignalBreakdown, SourceUrl } from '../../events/EventParts';
 import { ChevronDown } from '../../shared/ui/Icons';
-import { ScoreBadge, TierPill } from '../../events/TierPill';
+import { ScoreBadge, TierPill } from '../../events/EventBadges';
 
 interface Props {
   queue: ScanEvent[]; // oldest first
   loading: boolean;
   error: Error | null;
-  userId: string | null;
-  onNotice: (n: Notice) => void;
   /** The one open entry, or null when all are collapsed. */
   expandedId: string | null;
   onToggle: (id: string) => void;
 }
 
-export function ReviewQueue({ queue, loading, error, userId, onNotice, expandedId, onToggle }: Props) {
+export function ReviewQueue({ queue, loading, error, expandedId, onToggle }: Props) {
   return (
     <section aria-labelledby="queue-title" className="card queue">
       <div className="card__head">
@@ -73,8 +70,11 @@ export function ReviewQueue({ queue, loading, error, userId, onNotice, expandedI
                   <ScoreGauge score={e.score} />
                   {/* Content first, then the decision, then the details. Buttons only appear
                       once the item is open, so nothing is decided unread. */}
-                  <ReviewDecision event={e} userId={userId} onNotice={onNotice} />
-                  <EventBody event={e} layout="columns" content={false} />
+                  <ReviewDecision event={e} />
+                  <EventColumns>
+                    <SignalBreakdown event={e} />
+                    <EventFacts event={e} />
+                  </EventColumns>
                 </div>
               )}
             </article>

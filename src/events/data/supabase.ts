@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Outcome, QueueState, Resolution, ScanEvent, Signal, SignalKind } from '../types';
+import { sourceLabel } from '../source';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 // Publishable key only (sb_publishable_...). Never put the secret key in the browser.
@@ -50,19 +51,6 @@ export interface ScanEventRow {
 }
 
 const date = (s: string | null) => (s ? new Date(s) : null);
-
-function sourceLabel(sourceUrl: string | null, tool: string): string {
-  if (!sourceUrl) return `${tool} arguments`;
-  if (/^https?:\/\//i.test(sourceUrl)) {
-    try {
-      const u = new URL(sourceUrl);
-      return u.host + (u.pathname === '/' ? '' : u.pathname);
-    } catch {
-      return sourceUrl;
-    }
-  }
-  return sourceUrl.split('/').pop() || sourceUrl;
-}
 
 const KINDS: SignalKind[] = ['rule', 'flag', 'judge'];
 

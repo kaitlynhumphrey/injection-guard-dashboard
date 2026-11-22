@@ -1,20 +1,13 @@
 import { DecideError, useDecide } from './data/useDecide';
 import type { ScanEvent } from './types';
 import { Check, X } from '../shared/ui/Icons';
-
-export interface Notice {
-  tone: 'ok' | 'warn' | 'error';
-  text: string;
-}
-
-interface Props {
-  event: ScanEvent;
-  userId: string | null;
-  onNotice: (n: Notice) => void;
-}
+import { useNotice } from '../shared/notice';
+import { useViewer } from '../shared/viewer';
 
 /** Approve / Deny for a row in queue_state 'pending'. Renders nothing for any other row. */
-export function DecisionButtons({ event, userId, onNotice }: Props) {
+export function DecisionButtons({ event }: { event: ScanEvent }) {
+  const { userId } = useViewer();
+  const onNotice = useNotice();
   const decide = useDecide(userId);
   if (event.queueState !== 'pending') return null;
 

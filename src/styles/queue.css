@@ -15,27 +15,6 @@
 .queue > .empty {
   margin: 16px 24px;
 }
-/* Small count badge: nav "Review queue", queue title. */
-.count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  margin-left: 6px;
-  border: 1px solid var(--queue-bd);
-  border-radius: 999px;
-  background: var(--queue-bg);
-  color: var(--queue-fg);
-  font-size: 11.5px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  vertical-align: 1px;
-}
-.nav__link .count {
-  margin-left: 0;
-}
 .queue__list {
   display: flex;
   flex-direction: column;
@@ -81,23 +60,6 @@
   padding-top: 16px;
   border-top: 1px solid var(--border);
 }
-.qitem__score {
-  width: 44px;
-  height: 44px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid;
-  border-radius: 10px;
-  font-family: var(--display);
-  font-size: 16px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-@media (prefers-reduced-motion: reduce) {
-  .qitem__chevron { transition: none; }
-}
 /* "Review ⌄" on a collapsed row; just the chevron once it's open. */
 .qitem__cue {
   display: inline-flex;
@@ -115,4 +77,7 @@
 }
 .qitem__cue--open .qitem__chevron {
   transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .qitem__chevron { transition: none; }
 }

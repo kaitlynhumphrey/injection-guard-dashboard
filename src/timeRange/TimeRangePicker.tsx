@@ -84,7 +84,7 @@ export function TimeRangePicker({ value, onChange }: { value: TimeRange; onChang
 
       {open && (
         <div id={panelId} role="dialog" aria-label="Choose a time range" className="popover time-range-pop__panel">
-          <div className="time-range-pop__presets" role="group" aria-label="Time Range">
+          <div className="menu time-range-pop__presets" role="group" aria-label="Time Range">
             {PRESET_KEYS.map((k) => {
               const on = value.key === k;
               return (
@@ -101,7 +101,7 @@ export function TimeRangePicker({ value, onChange }: { value: TimeRange; onChang
                 </button>
               );
             })}
-            <div className="time-range-pop__sep" role="separator" />
+            <div className="menu__sep" role="separator" />
             <button
               type="button"
               className={isCustom ? 'menu-item menu-item--on' : 'menu-item'}

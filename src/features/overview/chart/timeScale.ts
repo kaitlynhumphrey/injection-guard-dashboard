@@ -34,7 +34,7 @@ function addStep(d: Date, stepMin: number): Date {
 }
 
 /** Aligned boundaries inside [from, to]. */
-export function ticks(from: Date, to: Date, stepMin: number): Date[] {
+function ticks(from: Date, to: Date, stepMin: number): Date[] {
   const out: Date[] = [];
   let t = floorToStep(from, stepMin);
   if (t < from) t = addStep(t, stepMin);
@@ -43,7 +43,7 @@ export function ticks(from: Date, to: Date, stepMin: number): Date[] {
 }
 
 /** Axis label: a date for midnights (when the span crosses days) and day steps, otherwise HH:MM. */
-export function fmtTick(d: Date, stepMin: number, multiDay: boolean): string {
+function fmtTick(d: Date, stepMin: number, multiDay: boolean): string {
   const isMidnight = d.getHours() === 0 && d.getMinutes() === 0;
   if (stepMin >= 1440 || (multiDay && isMidnight)) {
     return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
