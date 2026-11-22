@@ -115,3 +115,46 @@
 @media (max-width: 700px) {
   .event-columns { grid-template-columns: minmax(0, 1fr); }
 }
+/* Taller payload where a reviewer is about to decide (ReviewDecision). */
+.payload--tall {
+  max-height: 320px;
+}
+.payload-empty {
+  padding: 12px 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+/* Scanned content directly above the decision, as one unit. */
+.review-decision {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* Overview chart panel: link to the queue instead of decision buttons. */
+.review-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--text-2);
+  font-size: 13px;
+}
+.review-cta__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.review-cta__link:hover {
+  text-decoration: underline;
+}

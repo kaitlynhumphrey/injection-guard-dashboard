@@ -143,3 +143,10 @@ export const ArrowRight = ({ size = 14, color = 'currentColor' }: P) => (
     <path d="M5 12h14M12 5l7 7-7 7" />
   </svg>
 );
+
+export const Info = ({ size = 15, color = 'currentColor' }: P) => (
+  <svg {...base(size)} stroke={color}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 16v-4M12 8h.01" />
+  </svg>
+);

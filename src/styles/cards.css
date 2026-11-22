@@ -124,3 +124,90 @@
   font-size: 12.5px;
   font-weight: 500;
 }
+
+/* Signals card: colour key in the header and the info tooltip that explains each kind. */
+.signals__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.signal-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.signal-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.signal-key i,
+.info__row i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.info {
+  position: relative;
+  display: inline-flex;
+}
+.info__btn {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.info__btn:hover,
+.info__btn[aria-expanded='true'] {
+  background: var(--subtle);
+  color: var(--text);
+}
+.info__tip {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  left: -8px;
+  width: 270px;
+  padding: 12px 14px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-pop);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+/* Shown on hover, keyboard focus, or when pinned open by a click. */
+.info:hover .info__tip,
+.info__btn:focus-visible + .info__tip,
+.info__tip--open {
+  display: flex;
+}
+.info__row {
+  display: grid;
+  grid-template-columns: 8px 1fr;
+  gap: 2px 10px;
+  align-items: baseline;
+  line-height: 1.4;
+}
+.info__row strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.info__row > span {
+  grid-column: 2;
+}

@@ -1,7 +1,8 @@
 import { fmtAgo, fmtDateTime } from '../../events/format';
 import { topRule } from '../../events/tiers';
 import type { ScanEvent } from '../../events/types';
-import { DecisionButtons, type Notice } from '../../events/DecisionButtons';
+import type { Notice } from '../../events/DecisionButtons';
+import { ReviewDecision } from '../../events/ReviewDecision';
 import { EventBody, ScoreGauge, SourceUrl } from '../../events/EventParts';
 import { ChevronDown } from '../../shared/ui/Icons';
 import { ScoreBadge, TierPill } from '../../events/TierPill';
@@ -47,7 +48,7 @@ export function ReviewQueue({ queue, loading, error, userId, onNotice, expandedI
                 onClick={() => onToggle(e.id)}
                 aria-expanded={open}
                 aria-controls={bodyId}
-                aria-label={`${open ? 'Hide' : 'Show'} details for ${e.sourceLabel}`}
+                aria-label={`${open ? 'Hide' : 'Review'} ${e.sourceLabel}`}
               >
                 <ScoreBadge score={e.score} />
                 <span className="stack stack--tight qitem__title">
@@ -60,8 +61,9 @@ export function ReviewQueue({ queue, loading, error, userId, onNotice, expandedI
                   </span>
                 </span>
                 <TierPill score={e.score} />
-                <span className={open ? 'qitem__chevron qitem__chevron--open' : 'qitem__chevron'}>
-                  <ChevronDown />
+                <span className={open ? 'qitem__cue qitem__cue--open' : 'qitem__cue'} aria-hidden>
+                  {!open && 'Review'}
+                  <span className="qitem__chevron"><ChevronDown /></span>
                 </span>
               </button>
               {e.ruleDescription && <p className="small muted-dark">{e.ruleDescription}</p>}
@@ -69,10 +71,12 @@ export function ReviewQueue({ queue, loading, error, userId, onNotice, expandedI
                 <div id={bodyId} className="qitem__body">
                   <SourceUrl event={e} />
                   <ScoreGauge score={e.score} />
-                  <EventBody event={e} layout="columns" />
+                  {/* Content first, then the decision, then the details. Buttons only appear
+                      once the item is open, so nothing is decided unread. */}
+                  <ReviewDecision event={e} userId={userId} onNotice={onNotice} />
+                  <EventBody event={e} layout="columns" content={false} />
                 </div>
               )}
-              <DecisionButtons event={e} userId={userId} onNotice={onNotice} />
             </article>
           );
         })}

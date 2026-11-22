@@ -1,6 +1,7 @@
 import { fmtEventTime } from './format';
 import type { ScanEvent } from './types';
-import { DecisionButtons, type Notice } from './DecisionButtons';
+import type { Notice } from './DecisionButtons';
+import { ReviewDecision } from './ReviewDecision';
 import { EventBody, ScoreGauge, SourceUrl, StatusNote } from './EventParts';
 import { StatusLabel, TierPill } from './TierPill';
 
@@ -43,10 +44,10 @@ export function EventDetail({ event, multiDay, userId, onNotice }: Props) {
           <StatusLabel event={event} />
         </div>
         <StatusNote event={event} />
-        <DecisionButtons event={event} userId={userId} onNotice={onNotice} />
+        <ReviewDecision event={event} userId={userId} onNotice={onNotice} />
       </div>
 
-      <EventBody event={event} layout="stack" />
+      <EventBody event={event} layout="stack" content={event.queueState !== 'pending'} />
     </aside>
   );
 }

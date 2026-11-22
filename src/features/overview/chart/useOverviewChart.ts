@@ -77,6 +77,7 @@ export function useOverviewChart(range: TimeRange, result: EventsResult | undefi
     closeBucket: () => setBucketStart(null),
     /** The event on the Events tab, keeping the range. */
     eventLink: (id: string) => ({ pathname: eventPath('events', id), search: rangeSearch }),
+    reviewLink: (id: string) => ({ pathname: eventPath('review', id), search: rangeSearch }),
     /** The Events tab narrowed to exactly one bucket. A To with seconds is inclusive of that second, so end − 1 s. */
     bucketLink: (b: Bucket) => ({
       pathname: eventPath('events'),

@@ -1,22 +1,22 @@
 import { Link } from 'react-router';
 import { fmtEventTime } from '../../../events/format';
 import type { ScanEvent } from '../../../events/types';
-import { DecisionButtons, type Notice } from '../../../events/DecisionButtons';
 import { EventBody, ScoreGauge, SourceUrl, StatusNote } from '../../../events/EventParts';
 import { StatusLabel, TierPill } from '../../../events/TierPill';
+import { ArrowRight } from '../../../shared/ui/Icons';
 
 interface Props {
   event: ScanEvent;
   multiDay: boolean;
-  userId: string | null;
-  onNotice: (n: Notice) => void;
   onClose: () => void;
   /** Where "View in Events" goes, with the current range kept. */
   eventsLink: { pathname: string; search: string };
+  /** This event in the review queue, for rows waiting for a decision. */
+  reviewLink: { pathname: string; search: string };
 }
 
 /** Details of the event picked on the Overview chart, shown inside the chart card. */
-export function ChartEventPanel({ event, multiDay, userId, onNotice, onClose, eventsLink }: Props) {
+export function ChartEventPanel({ event, multiDay, onClose, eventsLink, reviewLink }: Props) {
   return (
     <section id="chart-detail" aria-label="Selected event" className="chart-detail">
       <div className="panel-head">
@@ -36,8 +36,17 @@ export function ChartEventPanel({ event, multiDay, userId, onNotice, onClose, ev
       </div>
 
       <ScoreGauge score={event.score} />
-      <StatusNote event={event} />
-      <DecisionButtons event={event} userId={userId} onNotice={onNotice} />
+      {/* Decisions happen in the queue, where the scanned content sits above the buttons. */}
+      {event.queueState === 'pending' ? (
+        <div className="review-cta">
+          <span>Waiting for a reviewer. Read the content and decide in the queue.</span>
+          <Link to={reviewLink} className="review-cta__link">
+            Review This Event <ArrowRight />
+          </Link>
+        </div>
+      ) : (
+        <StatusNote event={event} />
+      )}
 
       <EventBody event={event} layout="columns" />
     </section>

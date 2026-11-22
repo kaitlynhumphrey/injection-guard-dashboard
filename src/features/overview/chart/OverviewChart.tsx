@@ -1,6 +1,5 @@
 import type { EventsResult } from '../../../events/data/useScanEvents';
 import { useOverviewChart } from './useOverviewChart';
-import { useLayout, useViewer } from '../../../app/context';
 import type { TimeRange } from '../../../timeRange/timeRange';
 import { ChartEventPanel } from './ChartEventPanel';
 import { BucketList } from './BucketList';
@@ -20,18 +19,15 @@ interface Props {
 /** The Overview chart card: dot plot or stacked counts, with event details or a bucket's events below. */
 export function OverviewChart({ range, result, fetchedAt, multiDay }: Props) {
   const c = useOverviewChart(range, result, fetchedAt);
-  const { userId } = useViewer();
-  const { onNotice } = useLayout();
 
   const footer =
     c.events.length === 0 ? null : c.selected ? (
       <ChartEventPanel
         event={c.selected}
         multiDay={multiDay}
-        userId={userId}
-        onNotice={onNotice}
         onClose={c.closeEvent}
         eventsLink={c.eventLink(c.selected.id)}
+        reviewLink={c.reviewLink(c.selected.id)}
       />
     ) : c.bucket ? (
       <div id="bucket-list">

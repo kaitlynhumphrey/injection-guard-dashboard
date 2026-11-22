@@ -74,7 +74,6 @@
   color: var(--muted);
   transition: transform 0.15s ease;
 }
-.qitem__chevron--open { transform: rotate(180deg); }
 .qitem__body {
   display: flex;
   flex-direction: column;
@@ -98,4 +97,22 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .qitem__chevron { transition: none; }
+}
+/* "Review ⌄" on a collapsed row; just the chevron once it's open. */
+.qitem__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+}
+.qitem__cue .qitem__chevron {
+  color: inherit;
+}
+.qitem__cue--open {
+  color: var(--muted);
+}
+.qitem__cue--open .qitem__chevron {
+  transform: rotate(180deg);
 }

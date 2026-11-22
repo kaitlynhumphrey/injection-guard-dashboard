@@ -24,12 +24,22 @@ export function ScoreGauge({ score }: { score: number }) {
   );
 }
 
-export function ScannedContent({ payload }: { payload: string | null }) {
-  if (!payload) return null;
+/**
+ * The scanned text (untrusted: rendered as plain text only). Argument scans have no source URL
+ * and are labelled as arguments. `tall` gives it more room where a reviewer is about to decide.
+ */
+export function ScannedContent({ event, tall = false }: { event: ScanEvent; tall?: boolean }) {
+  const label = event.sourceUrl ? 'Scanned Content' : 'Scanned Arguments';
   return (
     <div className="stack stack--tight">
-      <div className="strong small">Scanned Content <span className="muted xsmall">(untrusted, first 500 chars)</span></div>
-      <pre className="payload">{payload}</pre>
+      <div className="strong small">
+        {label} <span className="muted xsmall">(untrusted, first 500 chars)</span>
+      </div>
+      {event.payload ? (
+        <pre className={tall ? 'payload payload--tall' : 'payload'}>{event.payload}</pre>
+      ) : (
+        <div className="payload-empty">No content was captured for this call.</div>
+      )}
     </div>
   );
 }
@@ -113,15 +123,24 @@ export function SourceUrl({ event }: { event: ScanEvent }) {
 
 /**
  * Scanned content, score breakdown and facts. `stack` lists them top to bottom (sidebar, queue);
- * `columns` puts the breakdown beside content and facts (wide inline panel).
+ * `columns` puts the breakdown beside content and facts (wide inline panel). Pass
+ * `content={false}` when ReviewDecision already shows the content above the buttons.
  */
-export function EventBody({ event, layout }: { event: ScanEvent; layout: 'stack' | 'columns' }) {
+export function EventBody({
+  event,
+  layout,
+  content = true,
+}: {
+  event: ScanEvent;
+  layout: 'stack' | 'columns';
+  content?: boolean;
+}) {
   if (layout === 'columns') {
     return (
       <div className="event-columns">
         <SignalBreakdown event={event} />
         <div className="stack stack--sm">
-          <ScannedContent payload={event.payload} />
+          {content && <ScannedContent event={event} />}
           <EventFacts event={event} />
         </div>
       </div>
@@ -129,7 +148,7 @@ export function EventBody({ event, layout }: { event: ScanEvent; layout: 'stack'
   }
   return (
     <>
-      <ScannedContent payload={event.payload} />
+      {content && <ScannedContent event={event} />}
       <SignalBreakdown event={event} />
       <EventFacts event={event} />
     </>
