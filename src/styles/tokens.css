@@ -8,36 +8,38 @@
 :root {
   color-scheme: light;
 
-  /* Neutrals (zinc) */
-  --bg: #f7f7f8; /* page */
+  /* Neutrals: cool slate built around navy #101828, which is the text colour here and the
+     page colour in dark mode. */
+  --bg: #f4f6fa; /* page */
   --surface: #ffffff; /* cards, popovers, inputs */
-  --inset: #fafafa; /* boxes inside a card: payloads, decision area */
-  --subtle: #f4f4f5; /* hover fill, active nav, segmented-control track */
-  --track: #ececef; /* meter and gauge tracks */
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8; /* hovered card, input borders */
-  --axis: #d4d4d8; /* chart baseline */
-  --grid: #efeff1; /* chart gridlines */
-  --text: #09090b;
-  --text-2: #3f3f46; /* secondary text that still needs weight */
-  --muted: #686872; /* labels, notes, captions (≥ 4.5:1 on --bg and --surface) */
+  --inset: #f7f9fc; /* boxes inside a card: payloads, decision area */
+  --subtle: #eef1f6; /* hover fill, segmented-control track */
+  --track: #e6eaf1; /* meter and gauge tracks */
+  --border: #e0e5ee;
+  --border-strong: #cdd4e0; /* hovered card, input borders */
+  --axis: #cdd4e0; /* chart baseline */
+  --grid: #e9edf3; /* chart gridlines */
+  --text: #101828;
+  --text-2: #344054; /* secondary text that still needs weight */
+  --muted: #5d6779; /* labels, notes, captions (≥ 4.5:1 on --bg and --surface) */
 
-  /* Actions */
-  --primary: #18181b; /* primary buttons and the brand mark */
-  --primary-hover: #27272a;
-  --primary-fg: #fafafa;
-  --accent: #3451d1; /* links, focus, the selected row or dot */
-  --accent-hover: #2a41ad;
-  --accent-soft: #eef1fd; /* selected row fill */
+  /* Actions: aqua accent. A deep teal here so white text stays readable; bright aqua with
+     dark text in dark mode. */
+  --primary: #0b7d74; /* primary buttons and the brand mark */
+  --primary-hover: #09665f;
+  --primary-fg: #ffffff;
+  --accent: #0a6f67; /* links, focus, the selected row or dot, active nav */
+  --accent-hover: #09665f;
+  --accent-soft: #e0f5f2; /* selected row, active nav and chosen menu item fill */
   --danger: #b91c1c; /* Deny button */
   --danger-soft: #fef2f2;
 
   /* Code block on the sign-in screen (dark in both themes) */
-  --code-bg: #18181b;
-  --code-text: #e4e4e7;
+  --code-bg: #101828;
+  --code-text: #e9edf4;
 
-  --shadow-sm: 0 1px 2px rgb(9 9 11 / 0.05);
-  --shadow-pop: 0 12px 32px -10px rgb(9 9 11 / 0.2), 0 2px 6px rgb(9 9 11 / 0.06);
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-pop: 0 12px 32px -10px rgb(16 24 40 / 0.22), 0 2px 6px rgb(16 24 40 / 0.06);
 
   /* Risk tiers (src/events/tiers.ts). -bar is also the chart colour. */
   --tier-blocked-fg: #b91c1c;
@@ -56,7 +58,7 @@
   --tier-clean-bg: #f0fdf4;
   --tier-clean-bd: #bbf7d0;
   --tier-clean-bar: #15803d;
-  --chart-clean: #a1a1aa; /* recessive grey for clean events */
+  --chart-clean: #98a2b3; /* recessive grey for clean events */
 
   /* Row status (statusOf) */
   --status-ok: #15803d;
@@ -65,14 +67,16 @@
   --status-info: var(--accent);
 
   /* Connection dot (Header) */
-  --conn-demo: #a1a1aa;
+  --conn-demo: #98a2b3;
   --conn-error: #dc2626;
   --conn-ok: #16a34a;
 
-  /* Signal kinds (SideCards) */
+  /* Signal kinds (SideCards): blue rule, magenta flag, orange judge. Every signal is bad news, so no
+     green-leaning hue, and none matches a tier colour. Validated as a set for colour-vision
+     separation in both themes; re-run the check if you change one. */
   --signal-judge: #ea580c;
-  --signal-flag: #7c3aed;
-  --signal-rule: var(--accent);
+  --signal-flag: #a21caf;
+  --signal-rule: #2563eb;
 
   /* Banners and notices */
   --ok-fg: #14532d;
@@ -95,6 +99,7 @@
   --queue-bg: var(--tier-ask-bg);
   --queue-bd: var(--tier-ask-bd);
 
+  --display: Geist, Inter, ui-sans-serif, system-ui, sans-serif; /* headings and big numbers */
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius: 12px;
@@ -106,30 +111,30 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #09090b;
-  --surface: #111114;
-  --inset: #0b0b0e;
-  --subtle: #1b1b20;
-  --track: #232328;
-  --border: #232328;
-  --border-strong: #34343b;
-  --axis: #3f3f46;
-  --grid: #1c1c21;
-  --text: #fafafa;
-  --text-2: #d4d4d8;
-  --muted: #9f9fa9;
+  --bg: #101828;
+  --surface: #161f33;
+  --inset: #0d1424;
+  --subtle: #1b253a;
+  --track: #232e45;
+  --border: #232e45;
+  --border-strong: #2f3b56;
+  --axis: #34415c;
+  --grid: #1c2639;
+  --text: #e9edf4;
+  --text-2: #c6cedb;
+  --muted: #97a2b6;
 
-  --primary: #fafafa;
-  --primary-hover: #e4e4e7;
-  --primary-fg: #18181b;
-  --accent: #8b9ff9;
-  --accent-hover: #a9b8fb;
-  --accent-soft: rgb(139 159 249 / 0.12);
+  --primary: #3ee6d4;
+  --primary-hover: #74efe2;
+  --primary-fg: #052421;
+  --accent: #6cf0e2;
+  --accent-hover: #9cf5eb;
+  --accent-soft: rgb(62 230 212 / 0.12);
   --danger: #f87171;
   --danger-soft: rgb(248 113 113 / 0.1);
 
-  --code-bg: #0b0b0e;
-  --code-text: #e4e4e7;
+  --code-bg: #0d1424;
+  --code-text: #e9edf4;
 
   --shadow-sm: none;
   --shadow-pop: 0 16px 40px -10px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.02);
@@ -150,18 +155,19 @@
   --tier-clean-bg: rgb(34 197 94 / 0.1);
   --tier-clean-bd: rgb(34 197 94 / 0.26);
   --tier-clean-bar: #4ade80;
-  --chart-clean: #6b6b75; /* ≥ 3:1 on --surface; tier bars validated for CVD separation */
+  --chart-clean: #66728a; /* ≥ 3:1 on --surface; tier bars validated for CVD separation */
 
   --status-ok: #4ade80;
   --status-bad: #f87171;
   --status-wait: #fbbf24;
 
-  --conn-demo: #71717a;
+  --conn-demo: #66728a;
   --conn-error: #f87171;
   --conn-ok: #4ade80;
 
-  --signal-judge: #fb923c;
-  --signal-flag: #a78bfa;
+  --signal-judge: #e06a22;
+  --signal-flag: #c24bb8;
+  --signal-rule: #3d8bf2;
 
   --ok-fg: #bbf7d0;
   --ok-bg: rgb(34 197 94 / 0.1);

@@ -133,8 +133,12 @@
 }
 .menu-item--on,
 .menu-item--on:hover {
-  background: var(--subtle);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-weight: 500;
+}
+.menu-item--on .menu-item__lead svg {
+  color: inherit;
 }
 .menu-item__lead {
   display: inline-flex;
@@ -213,7 +217,7 @@
 }
 .seg__btn[aria-pressed='true'] {
   background: var(--surface);
-  color: var(--text);
+  color: var(--accent);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
 }
 

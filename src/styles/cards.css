@@ -36,7 +36,8 @@
 }
 .kpi__value {
   margin-top: 4px;
-  font-size: 30px;
+  font-family: var(--display);
+  font-size: 32px;
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -113,6 +114,7 @@
   flex-direction: column;
 }
 .tier__n {
+  font-family: var(--display);
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.02em;
