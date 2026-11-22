@@ -38,7 +38,7 @@ export function TiersCard({ s }: { s: Summary }) {
       <h2>Decision tiers</h2>
       <div className="tiers">
         {TIER_TILES.map(({ key, label }) => (
-          <div key={key} className="tier" style={{ background: TIERS[key].bg, color: TIERS[key].fg }}>
+          <div key={key} className="tier" style={{ background: TIERS[key].bg, color: TIERS[key].fg, borderColor: TIERS[key].bd }}>
             <span className="tier__n">{s.tiers[key]}</span>
             <span className="tier__l">{label}</span>
           </div>

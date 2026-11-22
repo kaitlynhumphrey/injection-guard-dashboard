@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { usePopover } from '../shared/ui/usePopover';
 import { fromLocalInput, localZoneLabel, localZoneShort, toLocalInput, windowOf } from './timeRange';
 import { PRESET_KEYS, TIME_RANGE_LABELS, type PresetKey, type TimeRange } from './timeRange';
-import { Check, ChevronDown } from '../shared/ui/Icons';
+import { Calendar, Check, ChevronDown } from '../shared/ui/Icons';
 
 
 /** Compact label for the button, e.g. "Nov 14, 14:00:00 – 16:00:00 MST". */
@@ -70,10 +70,16 @@ export function TimeRangePicker({ value, onChange }: { value: TimeRange; onChang
 
   return (
     <div className="time-range-pop" ref={rootRef}>
-      <button type="button" className="select select--button" aria-haspopup="dialog" {...triggerProps}>
-        <span>Range</span>
-        <strong className="time-range-pop__value">{label}</strong>
-        <ChevronDown />
+      <button
+        type="button"
+        className="btn btn--outline"
+        aria-haspopup="dialog"
+        aria-label={`Time range: ${label}`}
+        {...triggerProps}
+      >
+        <Calendar />
+        <span className="time-range-pop__value">{label}</span>
+        <span className="btn__chevron"><ChevronDown /></span>
       </button>
 
       {open && (
@@ -142,8 +148,8 @@ export function TimeRangePicker({ value, onChange }: { value: TimeRange; onChang
               <div className="muted xsmall">Times in {localZoneLabel(from ?? new Date())}.</div>
               {error && draft.from && draft.to && <div role="alert" className="time-range-pop__error small">{error}</div>}
               <div className="time-range-pop__actions">
-                <button type="button" className="btn btn--ghost" onClick={() => close()}>Cancel</button>
-                <button type="submit" className="btn btn--primary" disabled={!!error}>Apply</button>
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => close()}>Cancel</button>
+                <button type="submit" className="btn btn--primary btn--sm" disabled={!!error}>Apply</button>
               </div>
             </form>
           )}

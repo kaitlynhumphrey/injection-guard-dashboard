@@ -7,6 +7,12 @@ export const CHART_TITLES: Record<ChartType, string> = {
   counts: 'Events over time',
 };
 
+/** Short labels for the chart-type segmented control. */
+export const CHART_TABS: Record<ChartType, string> = {
+  dots: 'Dots',
+  counts: 'Counts',
+};
+
 /** Mark colour per tier. Clean is a recessive grey so flagged events stand out. */
 export const tierFill = (k: TierKey) => (k === 'clean' ? 'var(--chart-clean)' : TIERS[k].bar);
 

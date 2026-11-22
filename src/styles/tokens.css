@@ -1,91 +1,180 @@
-/* Design tokens: colours, tier and status colours, fonts, radius. Components use the semantic tokens. */
+/*
+ * Design tokens: colours, tier and status colours, fonts, radius, shadows.
+ * Components use only the semantic tokens below, never raw hex values, so that the one
+ * [data-theme="dark"] block at the bottom can re-theme everything. src/shared/theme.ts (and the
+ * inline script in index.html) always sets data-theme to "light" or "dark", resolving "system".
+ */
 
 :root {
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --border: #e3e6eb;
-  --border-strong: #d5dae1;
-  --row-border: #eef0f3;
-  --head-bg: #f8f9fb;
-  --track: #e9edf3;
-  --text: #0f172a;
-  --text-2: #475266;
-  --muted: #5b6474;
-  --accent: #2f4bc7;
-  --accent-hover: #1e3399;
-  --accent-soft: #eef1fb;
-  --subtle: #f1f3f6; /* hover / chip / tab-track fill */
-  --axis: #cbd2dc;
-  --on-dark: #ffffff; /* text and icons on dark or saturated fills */
-  --text-hover: #1e293b; /* primary button hover */
-  --code-bg: #0f172a;
-  --code-text: #e2e8f0;
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.08);
+  color-scheme: light;
 
-  /* Palette (raw hues; prefer the semantic tokens below in components) */
-  --red-50: #fef2f2;
-  --red-100: #fee2e2;
-  --red-200: #fecaca;
-  --red-700: #b91c1c;
-  --red-800: #991b1b;
-  --red-900: #7f1d1d;
-  --orange-50: #fff7ed;
-  --orange-100: #ffedd5;
-  --orange-200: #fed7aa;
-  --orange-700: #c2410c;
-  --orange-800: #9a3412;
-  --orange-900: #7c2d12;
-  --amber-50: #fffbeb;
-  --amber-100: #fef3c7;
-  --amber-200: #fde68a;
-  --amber-600: #d97706;
-  --amber-800: #92400e;
-  --amber-900: #78350f;
-  --green-50: #f0fdf4;
-  --green-100: #dcfce7;
-  --green-200: #bbf7d0;
-  --green-700: #15803d;
-  --green-800: #166534;
-  --green-900: #14532d;
-  --violet-600: #7c3aed;
-  --slate-400: #94a3b8;
+  /* Neutrals (zinc) */
+  --bg: #f7f7f8; /* page */
+  --surface: #ffffff; /* cards, popovers, inputs */
+  --inset: #fafafa; /* boxes inside a card: payloads, decision area */
+  --subtle: #f4f4f5; /* hover fill, active nav, segmented-control track */
+  --track: #ececef; /* meter and gauge tracks */
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8; /* hovered card, input borders */
+  --axis: #d4d4d8; /* chart baseline */
+  --grid: #efeff1; /* chart gridlines */
+  --text: #09090b;
+  --text-2: #3f3f46; /* secondary text that still needs weight */
+  --muted: #686872; /* labels, notes, captions (≥ 4.5:1 on --bg and --surface) */
 
-  /* Risk tiers (src/lib/tiers.ts) */
-  --tier-blocked-fg: var(--red-800);
-  --tier-blocked-bg: var(--red-100);
-  --tier-blocked-bar: var(--red-800);
-  --tier-critical-fg: var(--orange-800);
-  --tier-critical-bg: var(--orange-100);
-  --tier-critical-bar: #ea580c; /* orange-600 */
-  --tier-ask-fg: var(--amber-800);
-  --tier-ask-bg: var(--amber-100);
-  --tier-ask-bar: #f59e0b; /* amber-500 */
-  --tier-clean-fg: var(--green-800);
-  --tier-clean-bg: var(--green-100);
-  --tier-clean-bar: var(--green-700);
+  /* Actions */
+  --primary: #18181b; /* primary buttons and the brand mark */
+  --primary-hover: #27272a;
+  --primary-fg: #fafafa;
+  --accent: #3451d1; /* links, focus, the selected row or dot */
+  --accent-hover: #2a41ad;
+  --accent-soft: #eef1fd; /* selected row fill */
+  --danger: #b91c1c; /* Deny button */
+  --danger-soft: #fef2f2;
+
+  /* Code block on the sign-in screen (dark in both themes) */
+  --code-bg: #18181b;
+  --code-text: #e4e4e7;
+
+  --shadow-sm: 0 1px 2px rgb(9 9 11 / 0.05);
+  --shadow-pop: 0 12px 32px -10px rgb(9 9 11 / 0.2), 0 2px 6px rgb(9 9 11 / 0.06);
+
+  /* Risk tiers (src/events/tiers.ts). -bar is also the chart colour. */
+  --tier-blocked-fg: #b91c1c;
+  --tier-blocked-bg: #fef2f2;
+  --tier-blocked-bd: #fecaca;
+  --tier-blocked-bar: #991b1b;
+  --tier-critical-fg: #c2410c;
+  --tier-critical-bg: #fff7ed;
+  --tier-critical-bd: #fed7aa;
+  --tier-critical-bar: #ea580c;
+  --tier-ask-fg: #a16207;
+  --tier-ask-bg: #fefce8;
+  --tier-ask-bd: #fde68a;
+  --tier-ask-bar: #f59e0b;
+  --tier-clean-fg: #15803d;
+  --tier-clean-bg: #f0fdf4;
+  --tier-clean-bd: #bbf7d0;
+  --tier-clean-bar: #15803d;
+  --chart-clean: #a1a1aa; /* recessive grey for clean events */
 
   /* Row status (statusOf) */
-  --status-ok: var(--green-800);
-  --status-bad: var(--red-800);
-  --status-wait: var(--amber-800);
+  --status-ok: #15803d;
+  --status-bad: #b91c1c;
+  --status-wait: #b45309;
   --status-info: var(--accent);
 
   /* Connection dot (Header) */
-  --conn-demo: var(--slate-400);
-  --chart-clean: var(--slate-400); /* recessive grey for clean events */
-  --conn-error: var(--red-700);
-  --conn-ok: var(--green-700);
+  --conn-demo: #a1a1aa;
+  --conn-error: #dc2626;
+  --conn-ok: #16a34a;
 
   /* Signal kinds (SideCards) */
-  --signal-judge: var(--orange-700);
-  --signal-flag: var(--violet-600);
+  --signal-judge: #ea580c;
+  --signal-flag: #7c3aed;
   --signal-rule: var(--accent);
 
-  /* Callouts */
-  --warn-fg: var(--orange-700); /* judge warnings */
-  --queue-fg: var(--amber-800); /* waiting-for-review counts */
-  --queue-bg: var(--amber-100);
+  /* Banners and notices */
+  --ok-fg: #14532d;
+  --ok-bg: #f0fdf4;
+  --ok-bd: #bbf7d0;
+  --warn-fg: #7c2d12; /* banner text */
+  --warn-fg-2: #9a3412; /* banner detail, links */
+  --warn-icon: #c2410c; /* banner icon, judge-error count */
+  --warn-bg: #fff7ed;
+  --warn-bd: #fed7aa;
+  --caution-fg: #78350f; /* amber notices */
+  --caution-bg: #fffbeb;
+  --caution-bd: #fde68a;
+  --error-fg: #7f1d1d;
+  --error-bg: #fef2f2;
+  --error-bd: #fecaca;
 
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Review count badge and "waiting" figures */
+  --queue-fg: var(--tier-ask-fg);
+  --queue-bg: var(--tier-ask-bg);
+  --queue-bd: var(--tier-ask-bd);
+
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius: 12px;
+  --radius-sm: 8px;
+}
+
+/* Dark theme: redefines tokens only. Tier bars step in lightness (blocked darkest, warning
+   lightest) so adjacent tiers stay distinct for colour-blind viewers, as in the light theme. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #09090b;
+  --surface: #111114;
+  --inset: #0b0b0e;
+  --subtle: #1b1b20;
+  --track: #232328;
+  --border: #232328;
+  --border-strong: #34343b;
+  --axis: #3f3f46;
+  --grid: #1c1c21;
+  --text: #fafafa;
+  --text-2: #d4d4d8;
+  --muted: #9f9fa9;
+
+  --primary: #fafafa;
+  --primary-hover: #e4e4e7;
+  --primary-fg: #18181b;
+  --accent: #8b9ff9;
+  --accent-hover: #a9b8fb;
+  --accent-soft: rgb(139 159 249 / 0.12);
+  --danger: #f87171;
+  --danger-soft: rgb(248 113 113 / 0.1);
+
+  --code-bg: #0b0b0e;
+  --code-text: #e4e4e7;
+
+  --shadow-sm: none;
+  --shadow-pop: 0 16px 40px -10px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.02);
+
+  --tier-blocked-fg: #fca5a5;
+  --tier-blocked-bg: rgb(239 68 68 / 0.12);
+  --tier-blocked-bd: rgb(239 68 68 / 0.3);
+  --tier-blocked-bar: #e5484d;
+  --tier-critical-fg: #fdba74;
+  --tier-critical-bg: rgb(249 115 22 / 0.12);
+  --tier-critical-bd: rgb(249 115 22 / 0.3);
+  --tier-critical-bar: #fb923c;
+  --tier-ask-fg: #fcd34d;
+  --tier-ask-bg: rgb(245 158 11 / 0.12);
+  --tier-ask-bd: rgb(245 158 11 / 0.3);
+  --tier-ask-bar: #fcd34d;
+  --tier-clean-fg: #86efac;
+  --tier-clean-bg: rgb(34 197 94 / 0.1);
+  --tier-clean-bd: rgb(34 197 94 / 0.26);
+  --tier-clean-bar: #4ade80;
+  --chart-clean: #6b6b75; /* ≥ 3:1 on --surface; tier bars validated for CVD separation */
+
+  --status-ok: #4ade80;
+  --status-bad: #f87171;
+  --status-wait: #fbbf24;
+
+  --conn-demo: #71717a;
+  --conn-error: #f87171;
+  --conn-ok: #4ade80;
+
+  --signal-judge: #fb923c;
+  --signal-flag: #a78bfa;
+
+  --ok-fg: #bbf7d0;
+  --ok-bg: rgb(34 197 94 / 0.1);
+  --ok-bd: rgb(34 197 94 / 0.26);
+  --warn-fg: #fed7aa;
+  --warn-fg-2: #fdba74;
+  --warn-icon: #fb923c;
+  --warn-bg: rgb(249 115 22 / 0.1);
+  --warn-bd: rgb(249 115 22 / 0.28);
+  --caution-fg: #fde68a;
+  --caution-bg: rgb(245 158 11 / 0.1);
+  --caution-bd: rgb(245 158 11 / 0.28);
+  --error-fg: #fecaca;
+  --error-bg: rgb(239 68 68 / 0.1);
+  --error-bd: rgb(239 68 68 / 0.28);
 }

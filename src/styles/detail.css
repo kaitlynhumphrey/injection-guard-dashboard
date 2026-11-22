@@ -3,10 +3,10 @@
 .detail {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 .detail__file {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   word-break: break-all;
 }
@@ -16,13 +16,15 @@
   gap: 16px;
 }
 .detail__big {
-  font-size: 44px;
-  font-weight: 700;
+  font-size: 40px;
+  font-weight: 600;
   letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 .gauge {
   position: relative;
-  height: 10px;
+  height: 8px;
   border-radius: 999px;
   background: var(--track);
 }
@@ -43,9 +45,10 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 12px;
+  padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
+  background: var(--inset);
 }
 .breakdown__row {
   display: flex;
@@ -67,22 +70,27 @@
 }
 .payload {
   margin: 0;
-  padding: 10px 12px;
-  max-height: 160px;
+  padding: 12px 14px;
+  max-height: 180px;
   overflow: auto;
-  border-radius: 8px;
-  background: var(--head-bg);
-  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  background: var(--inset);
+  border: 1px solid var(--border);
   color: var(--text-2);
   font-family: var(--mono);
   font-size: 12px;
+  line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* Approve / Deny area, set apart in a tinted box. */
 .decide {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--subtle);
 }
 .decide__buttons {
   display: flex;
@@ -90,11 +98,11 @@
   gap: 8px;
 }
 .decide__help {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 .detail__status {
-  font-size: 15px;
+  font-size: 14px;
 }
 /* EventBody's two-column layout: breakdown beside content and facts; stacks when narrow. */
 .event-columns {

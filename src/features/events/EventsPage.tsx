@@ -13,6 +13,7 @@ import { revealElement } from '../../shared/scroll';
 import { useLayout, useViewer } from '../../app/context';
 import { PageHead } from '../../shared/ui/PageHead';
 import { TimeRangePicker } from '../../timeRange/TimeRangePicker';
+import { Download } from '../../shared/ui/Icons';
 import { EventsTable } from './EventsTable';
 import { EventDetail } from '../../events/EventDetail';
 import { WindowEventsState } from '../../events/WindowEventsState';
@@ -77,10 +78,11 @@ export function EventsPage() {
             <TimeRangePicker value={range} onChange={setRange} />
             <button
               type="button"
-              className="btn btn--primary"
+              className="btn btn--outline"
               disabled={exporting || total === 0}
               onClick={exportCsv}
             >
+              <Download />
               {exporting ? 'Exporting…' : 'Export CSV'}
             </button>
           </>

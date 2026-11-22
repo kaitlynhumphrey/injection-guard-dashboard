@@ -1,9 +1,7 @@
 import type { ReactNode } from 'react';
-import { usePopover } from '../../../shared/ui/usePopover';
 import { THRESHOLDS, TIERS } from '../../../events/tiers';
 import { TIER_ORDER } from './timeScale';
-import { Check, ChevronDown } from '../../../shared/ui/Icons';
-import { CHART_TITLES, tierFill, type ChartType } from './chartTheme';
+import { CHART_TABS, CHART_TITLES, tierFill, type ChartType } from './chartTheme';
 
 const RANGES: Record<string, string> = {
   clean: `0 to ${THRESHOLDS.ask - 1}`,
@@ -21,64 +19,37 @@ interface Props {
   footer?: ReactNode;
 }
 
-/** Card for the Overview chart. Clicking the title switches between the two chart types. */
+/** Card for the Overview chart, with a segmented control to switch between the two chart types. */
 export function ChartCard({ type, onType, children, footer }: Props) {
   return (
     <div className="card chart">
       <div className="card__head">
-        <h2 className="chart__title">
-          <ChartTypeMenu type={type} onType={onType} />
-        </h2>
-        <div className="legend" aria-label="Legend">
-          {TIER_ORDER.map((k) => (
-            <span key={k}>
-              <i className={type === 'dots' ? 'legend__dot' : undefined} style={{ background: tierFill(k) }} />
-              {TIERS[k].label} ({RANGES[k]})
-            </span>
-          ))}
-        </div>
-      </div>
-      {children}
-      {footer && <div className="chart__footer">{footer}</div>}
-    </div>
-  );
-}
-
-function ChartTypeMenu({ type, onType }: { type: ChartType; onType: (t: ChartType) => void }) {
-  const { open, close, rootRef, panelId, triggerProps } = usePopover();
-
-  const pick = (t: ChartType) => {
-    onType(t);
-    close();
-  };
-
-  return (
-    <div className="chart-type" ref={rootRef}>
-      <button type="button" className="chart-type__trigger" aria-haspopup="menu" title="Change chart type" {...triggerProps}>
-        {CHART_TITLES[type]}
-        <ChevronDown />
-      </button>
-      {open && (
-        <div id={panelId} role="menu" aria-label="Chart type" className="popover chart-type__menu">
-          {(Object.keys(CHART_TITLES) as ChartType[]).map((t) => (
+        <h2 className="chart__title">{CHART_TITLES[type]}</h2>
+        <div className="seg" role="group" aria-label="Chart type">
+          {(Object.keys(CHART_TABS) as ChartType[]).map((t) => (
             <button
               key={t}
               type="button"
-              role="menuitemradio"
-              aria-checked={t === type}
-              autoFocus={t === type}
-              className={t === type ? 'menu-item menu-item--on' : 'menu-item'}
-              onClick={() => pick(t)}
+              className="seg__btn"
+              aria-pressed={t === type}
+              title={CHART_TITLES[t]}
+              onClick={() => onType(t)}
             >
-              <span className="stack stack--tight">
-                <span>{CHART_TITLES[t]}</span>
-                <span className="xsmall muted">{t === 'dots' ? 'Each event by time and score' : 'Event counts per period, by tier'}</span>
-              </span>
-              {t === type && <Check />}
+              {CHART_TABS[t]}
             </button>
           ))}
         </div>
-      )}
+      </div>
+      <div className="legend" aria-label="Legend">
+        {TIER_ORDER.map((k) => (
+          <span key={k}>
+            <i className={type === 'dots' ? 'legend__dot' : undefined} style={{ background: tierFill(k) }} />
+            {TIERS[k].label} ({RANGES[k]})
+          </span>
+        ))}
+      </div>
+      {children}
+      {footer && <div className="chart__footer">{footer}</div>}
     </div>
   );
 }

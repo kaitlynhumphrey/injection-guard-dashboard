@@ -5,7 +5,7 @@
   overflow: hidden;
 }
 .table-card__head {
-  padding: 20px 24px;
+  padding: 18px 24px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -21,14 +21,15 @@
 }
 .table__row {
   display: grid;
-  grid-template-columns: 136px minmax(160px, 1.6fr) 90px 110px 90px 90px 150px;
-  gap: 12px;
+  grid-template-columns: 136px minmax(160px, 1.6fr) 90px 110px 100px 90px 150px;
+  gap: 16px;
   align-items: center;
   width: 100%;
-  min-height: 52px;
+  min-height: 48px;
   padding: 0 24px;
   border: none;
-  border-top: 1px solid var(--row-border);
+  border-top: 1px solid var(--border);
+  position: relative;
   background: var(--surface);
   text-align: left;
   color: var(--text);
@@ -36,44 +37,58 @@
   cursor: pointer;
 }
 .table__row:hover {
-  background: var(--head-bg);
+  background: var(--subtle);
 }
 .table__row--on,
 .table__row--on:hover {
   background: var(--accent-soft);
-  box-shadow: inset 3px 0 0 var(--accent);
+}
+/* Thin accent bar on the selected row. */
+.table__row--on::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 .table__row--head {
-  min-height: 0;
-  padding: 12px 24px;
+  min-height: 40px;
   border-top: none;
-  background: var(--head-bg);
+  background: var(--surface);
   cursor: default;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .table__row--head:hover {
-  background: var(--head-bg);
+  background: var(--surface);
 }
 .score {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 .score__n {
-  font-weight: 700;
-  font-size: 14px;
-  width: 22px;
-}
-.pill {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 12px;
   font-weight: 600;
+  font-size: 13px;
+  width: 22px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* Tier badge (TierPill). Colours come inline from TIERS. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 .decision {
   display: flex;

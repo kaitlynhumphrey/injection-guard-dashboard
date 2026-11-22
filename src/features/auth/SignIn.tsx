@@ -122,7 +122,7 @@ export function NotReviewer({ email, error }: { email: string | undefined; error
         </>
       )}
       <div className="row-actions">
-        <button type="button" className="btn btn--ghost" onClick={() => window.location.reload()}>Reload</button>
+        <button type="button" className="btn btn--outline" onClick={() => window.location.reload()}>Reload</button>
         <button type="button" className="btn btn--primary" onClick={signOut}>Sign out</button>
       </div>
     </AuthShell>

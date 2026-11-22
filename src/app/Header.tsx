@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router';
 import { useTimeRangeSearch } from '../shared/useSearchState';
-import { signOut } from '../features/auth/useAuth';
 import { ShieldCheck } from '../shared/ui/Icons';
+import { AccountMenu } from './AccountMenu';
 
 interface Props {
   live: boolean;
@@ -21,9 +21,9 @@ export function Header({ live, error, agent, email, pending }: Props) {
   // Carry the time window (e.g. ?range=7d) across tabs.
   const search = useTimeRangeSearch();
   const nav = [
-    { label: 'Overview', to: '/', end: true },
-    { label: pending ? `Review queue (${pending})` : 'Review queue', to: '/review', end: false },
-    { label: 'Events', to: '/events', end: false },
+    { label: 'Overview', to: '/', end: true, count: 0 },
+    { label: 'Review queue', to: '/review', end: false, count: pending },
+    { label: 'Events', to: '/events', end: false, count: 0 },
   ];
 
   return (
@@ -44,25 +44,27 @@ export function Header({ live, error, agent, email, pending }: Props) {
               className={({ isActive }) => (isActive ? 'nav__link nav__link--active' : 'nav__link')}
             >
               {n.label}
+              {n.count > 0 && (
+                <span className="count">
+                  {n.count}
+                  <span className="sr-only"> waiting</span>
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>
         <div className="topbar__meta">
-          <div className="chip chip--outline">
+          <span className="conn">
             <span className="dot" style={{ background: status.color }} />
             {status.text}
-          </div>
+          </span>
           {agent && (
-            <div className="chip">
-              Agent: <strong>{agent}</strong>
-            </div>
+            <span className="topbar__agent">
+              Agent <span className="mono">{agent}</span>
+            </span>
           )}
-          {email && (
-            <div className="chip">
-              <span className="ellipsis" style={{ maxWidth: 180 }}>{email}</span>
-              <button type="button" className="link-btn" onClick={signOut}>Sign out</button>
-            </div>
-          )}
+          <span className="topbar__sep" aria-hidden />
+          <AccountMenu email={email} />
         </div>
       </div>
     </header>

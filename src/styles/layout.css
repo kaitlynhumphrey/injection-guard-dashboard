@@ -1,4 +1,4 @@
-/* App shell: top bar, brand, navigation, page header, and the main/side column rows. */
+/* App shell: top bar, brand, navigation, account menu, page header, and the main/side column rows. */
 
 .topbar {
   background: var(--surface);
@@ -6,12 +6,12 @@
 }
 .topbar__inner {
   margin: 0 auto;
-  padding: 0 32px;
-  min-height: 64px;
+  padding: 10px 40px;
+  min-height: 60px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
+  gap: 12px 28px;
 }
 .brand {
   display: flex;
@@ -19,30 +19,33 @@
   gap: 10px;
 }
 .brand__mark {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 8px;
-  background: var(--text);
-  color: var(--on-dark);
+  background: var(--primary);
+  color: var(--primary-fg);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .brand__name {
-  font-weight: 700;
-  font-size: 16px;
+  font-weight: 600;
+  font-size: 15px;
   letter-spacing: -0.01em;
 }
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 2px;
   flex: 1 1 auto;
 }
 .nav__link {
-  padding: 10px 14px;
-  border-radius: 8px;
-  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
   font-weight: 500;
   text-decoration: none;
 }
@@ -52,43 +55,70 @@
 }
 .nav__link--active,
 .nav__link--active:hover {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
+  background: var(--subtle);
+  color: var(--text);
 }
 .topbar__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-}
-.chip {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--subtle);
+  gap: 14px;
   font-size: 13px;
-  color: var(--text-2);
+  color: var(--muted);
 }
-.chip strong {
+.topbar__agent .mono {
   color: var(--text);
 }
-.chip--outline {
-  background: transparent;
-  border: 1px solid var(--border);
+.topbar__sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+}
+.conn {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
 }
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
 }
+
+/* Account menu (AccountMenu.tsx) */
+.account {
+  position: relative;
+}
+.avatar {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--subtle);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.avatar:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.account__menu {
+  top: calc(100% + 8px);
+  right: 0;
+  width: 240px;
+}
+
+/* Wide enough to use a 1920px screen; capped so very wide monitors don't stretch table rows and the chart. */
 .main {
-  max-width: 1320px;
+  max-width: 1760px;
   margin: 0 auto;
-  padding: 32px;
+  padding: 36px 40px 56px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -108,7 +138,7 @@
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 24px;
 }
 .row--top {
   align-items: flex-start;
@@ -126,10 +156,10 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 .row__side--wide {
-  flex-basis: 340px;
+  flex-basis: 380px;
 }
 /* Header row of an inline panel: title on the left, links and close button on the right. */
 .panel-head {

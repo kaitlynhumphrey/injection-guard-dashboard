@@ -1,22 +1,83 @@
-/* Form controls and buttons: the range picker popover, menu items, buttons, search, checkboxes. */
+/* Form controls and buttons: buttons, popovers and menus, the time range picker, segmented control, search, checkboxes. */
 
-.select {
-  display: flex;
+/* ---- Buttons. Primary is neutral (near-black, or near-white in dark); colour is kept for status. */
+.btn {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 0 12px;
-  min-height: 44px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text-2);
-}
-.select--button {
-  font: inherit;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
 }
-.select--button:hover { background: var(--subtle); }
-/* Floating panel under a trigger button (range picker, chart-type menu). */
+.btn--primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+.btn--outline {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+}
+.btn--outline:hover:not(:disabled),
+.btn--ghost:hover:not(:disabled) {
+  background: var(--subtle);
+}
+.btn--danger {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+  color: var(--danger);
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+.btn--sm {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn__chevron {
+  display: inline-flex;
+  color: var(--muted);
+}
+
+/* Close (×) button on panels and notices. */
+.icon-btn {
+  border: none;
+  background: none;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.icon-btn:hover {
+  background: var(--subtle);
+}
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---- Floating panel under a trigger button (time range picker, chart-type menu, account menu). */
 .popover {
   position: absolute;
   z-index: 20;
@@ -24,10 +85,69 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
+  box-shadow: var(--shadow-pop);
 }
+.menu {
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+}
+.menu__group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.menu__label {
+  padding: 6px 10px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.menu__label--strong {
+  font-size: 13px;
+  color: var(--text);
+}
+.menu__sep {
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--border);
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-item:hover,
+.menu-item:focus-visible {
+  background: var(--subtle);
+}
+.menu-item--on,
+.menu-item--on:hover {
+  background: var(--subtle);
+  font-weight: 500;
+}
+.menu-item__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.menu-item__lead svg {
+  color: var(--muted);
+}
+
+/* ---- Time range picker (TimeRangePicker.tsx) */
 .time-range-pop { position: relative; }
-.time-range-pop__value { color: var(--text); white-space: nowrap; }
+.time-range-pop__value { white-space: nowrap; }
 .time-range-pop__panel {
   top: calc(100% + 6px);
   right: 0;
@@ -38,87 +158,78 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px;
-  min-width: 160px;
+  padding: 6px;
+  min-width: 176px;
   border-right: 1px solid var(--border);
 }
-.menu-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 36px;
-  padding: 0 10px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.menu-item:hover { background: var(--subtle); }
 .time-range-pop__sep { height: 1px; margin: 4px 2px; background: var(--border); }
-.menu-item--on, .menu-item--on:hover { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .time-range-pop__custom {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding: 16px;
-  min-width: 260px;
+  min-width: 280px;
 }
-.time-range-pop__field { display: flex; flex-direction: column; gap: 4px; }
+.time-range-pop__field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; }
 .time-range-pop__field input {
-  min-height: 40px;
+  min-height: 36px;
   padding: 0 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
   font: inherit;
-}
-.time-range-pop__error { color: var(--status-bad); }
-.time-range-pop__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
-.select span {
+  font-family: var(--mono);
   font-size: 13px;
 }
-.select select {
+.time-range-pop__field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.time-range-pop__error { color: var(--status-bad); }
+.time-range-pop__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; }
+
+/* ---- Segmented control (chart type) */
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--subtle);
+}
+.seg__btn {
   border: none;
   background: transparent;
+  color: var(--muted);
   font: inherit;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.seg__btn:hover {
   color: var(--text);
-  cursor: pointer;
 }
-.btn {
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
+.seg__btn[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
 }
-.btn--primary {
-  border: 1px solid var(--text);
-  background: var(--text);
-  color: var(--on-dark);
-}
-.btn--primary:hover {
-  background: var(--text-hover);
-}
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+
+/* ---- Search and checkbox (EventsTable) */
 .search {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   color: var(--muted);
-  flex: 0 1 260px;
+  box-shadow: var(--shadow-sm);
+  flex: 0 1 280px;
 }
 .search input {
   border: none;
@@ -128,71 +239,29 @@
   width: 100%;
   background: transparent;
 }
+.search input::placeholder {
+  color: var(--muted);
+}
 .search:focus-within {
   border-color: var(--accent);
-}
-.btn--ghost {
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
-}
-.btn--ghost:hover {
-  background: var(--subtle);
-}
-.btn--approve,
-.btn--deny {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid;
-}
-.btn--approve {
-  background: var(--green-700);
-  border-color: var(--green-700);
-  color: var(--on-dark);
-}
-.btn--approve:hover {
-  background: var(--green-800);
-}
-.btn--deny {
-  background: var(--surface);
-  border-color: var(--red-700);
-  color: var(--red-800);
-}
-.btn--deny:hover {
-  background: var(--red-50);
-}
-.link-btn {
-  border: none;
-  background: none;
-  padding: 0;
-  color: var(--accent);
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 13px;
-}
-.row-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.icon-btn {
-  border: none;
-  background: none;
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-  color: inherit;
-  padding: 0 2px;
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .check {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 13px;
+  font-weight: 500;
   color: var(--text-2);
   cursor: pointer;
 }
+.check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
 @media (max-width: 640px) {
   .time-range-pop__panel { left: 0; right: auto; flex-direction: column; }
   .time-range-pop__presets { border-right: none; border-bottom: 1px solid var(--border); }

@@ -4,7 +4,7 @@ import type { ScanEvent } from '../../events/types';
 import { DecisionButtons, type Notice } from '../../events/DecisionButtons';
 import { EventBody, ScoreGauge, SourceUrl } from '../../events/EventParts';
 import { ChevronDown } from '../../shared/ui/Icons';
-import { TierPill } from '../../events/TierPill';
+import { ScoreBadge, TierPill } from '../../events/TierPill';
 
 interface Props {
   queue: ScanEvent[]; // oldest first
@@ -49,7 +49,7 @@ export function ReviewQueue({ queue, loading, error, userId, onNotice, expandedI
                 aria-controls={bodyId}
                 aria-label={`${open ? 'Hide' : 'Show'} details for ${e.sourceLabel}`}
               >
-                <span className="qitem__score">{e.score}</span>
+                <ScoreBadge score={e.score} />
                 <span className="stack stack--tight qitem__title">
                   <span className="mono medium break">{e.sourceLabel}</span>
                   <span className="muted">
@@ -69,7 +69,7 @@ export function ReviewQueue({ queue, loading, error, userId, onNotice, expandedI
                 <div id={bodyId} className="qitem__body">
                   <SourceUrl event={e} />
                   <ScoreGauge score={e.score} />
-                  <EventBody event={e} layout="stack" />
+                  <EventBody event={e} layout="columns" />
                 </div>
               )}
               <DecisionButtons event={e} userId={userId} onNotice={onNotice} />

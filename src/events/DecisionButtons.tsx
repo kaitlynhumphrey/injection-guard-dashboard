@@ -44,10 +44,10 @@ export function DecisionButtons({ event, userId, onNotice }: Props) {
   return (
     <div className="decide">
       <div className="decide__buttons">
-        <button type="button" className="btn btn--approve" disabled={busy} onClick={() => run(true)}>
+        <button type="button" className="btn btn--primary btn--sm" disabled={busy} onClick={() => run(true)}>
           <Check /> Approve once
         </button>
-        <button type="button" className="btn btn--deny" disabled={busy} onClick={() => run(false)}>
+        <button type="button" className="btn btn--danger btn--sm" disabled={busy} onClick={() => run(false)}>
           <X /> Deny
         </button>
       </div>
