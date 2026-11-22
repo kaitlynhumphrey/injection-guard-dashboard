@@ -2,7 +2,8 @@ import { tierOf, topRule } from '../../events/tiers';
 import { fmtEventTime, fmtUtc } from '../../events/format';
 import type { ScanEvent } from '../../events/types';
 import { Search } from '../../shared/ui/Icons';
-import { StatusLabel, TierPill } from '../../events/TierPill';
+import { ReviewedBy, StatusLabel, TierPill } from '../../events/TierPill';
+import { reviewerLabel, useReviewerEmails } from '../../events/data/useReviewers';
 
 interface Props {
   events: ScanEvent[]; // newest first, already filtered
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export function EventsTable({ events, query, onQuery, flaggedOnly, onFlaggedOnly, selectedId, onSelect, multiDay }: Props) {
+  const reviewers = useReviewerEmails();
   return (
     <div className="card table-card">
       <div className="table-card__head">
@@ -68,7 +70,10 @@ export function EventsTable({ events, query, onQuery, flaggedOnly, onFlaggedOnly
                   </span>
                 </span>
                 <span><TierPill score={e.score} /></span>
-                <StatusLabel event={e} />
+                <span className="status-cell">
+                  <StatusLabel event={e} />
+                  {e.reviewedBy && <ReviewedBy label={reviewerLabel(e.reviewedBy, reviewers)} at={e.reviewedAt} />}
+                </span>
               </button>
             );
           })}

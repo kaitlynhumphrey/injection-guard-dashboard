@@ -1,5 +1,6 @@
 import { statusOf, tierOf, topRule } from './tiers';
 import type { ScanEvent } from './types';
+import { reviewerLabel, type ReviewerEmails } from './data/useReviewers';
 
 // All times come from Supabase in UTC; toLocale* renders them in the reviewer's local zone.
 const fmtTime = (d: Date) =>
@@ -33,10 +34,10 @@ function csvCell(v: string | number | null) {
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-export function downloadCsv(events: ScanEvent[], filename: string) {
+export function downloadCsv(events: ScanEvent[], filename: string, reviewers?: ReviewerEmails) {
   const header = [
     'event_timestamp', 'agent', 'hook_stage', 'tool', 'source', 'top_rule', 'risk_score', 'tier',
-    'outcome', 'queue_state', 'resolution', 'status', 'signals', 'payload',
+    'outcome', 'queue_state', 'resolution', 'status', 'reviewed_by', 'reviewed_at', 'signals', 'payload',
   ];
   const rows = events.map((e) => [
     e.at.toISOString(),
@@ -51,6 +52,8 @@ export function downloadCsv(events: ScanEvent[], filename: string) {
     e.queueState,
     e.resolution,
     statusOf(e).label,
+    e.reviewedBy && reviewerLabel(e.reviewedBy, reviewers),
+    e.reviewedAt?.toISOString() ?? null,
     e.signals.map((s) => `${s.id}+${s.points}`).join(' '),
     e.payload,
   ]);

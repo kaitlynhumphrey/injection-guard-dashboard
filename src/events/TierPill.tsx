@@ -1,4 +1,5 @@
 import { statusOf, tierOf } from './tiers';
+import { fmtDateTime } from './format';
 import type { ScanEvent } from './types';
 import { Chat, Check, Clock, Shield, X } from '../shared/ui/Icons';
 
@@ -22,6 +23,15 @@ export function ScoreBadge({ score }: { score: number }) {
 }
 
 const ICONS = { x: X, check: Check, clock: Clock, shield: Shield, chat: Chat };
+
+/** "by alex@example.com" under a reviewer-decided status. */
+export function ReviewedBy({ label, at }: { label: string; at: Date | null }) {
+  return (
+    <span className="reviewed-by ellipsis" title={`Reviewed by ${label}${at ? ` at ${fmtDateTime(at)}` : ''}`}>
+      by {label}
+    </span>
+  );
+}
 
 export function StatusLabel({ event }: { event: ScanEvent }) {
   const s = statusOf(event);

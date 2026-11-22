@@ -128,7 +128,12 @@ function mulberry32(seed: number) {
 // ---------------------------------------------------------------- build
 
 const AGENTS = ['klutzy', 'klutzy', 'klutzy', 'scout'];
-const REVIEWERS = ['demo-reviewer', 'demo-reviewer-2'];
+/** Demo reviewer ids and their emails (stands in for public.reviewers). */
+export const DEMO_REVIEWERS: Record<string, string> = {
+  'demo-reviewer': 'alex@example.com',
+  'demo-reviewer-2': 'sam@example.com',
+};
+const REVIEWERS = Object.keys(DEMO_REVIEWERS);
 
 type Kind = 'clean' | 'low' | 'ask' | 'block';
 

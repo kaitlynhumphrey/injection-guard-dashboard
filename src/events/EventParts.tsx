@@ -1,6 +1,7 @@
 import { THRESHOLDS, TIERS, tierOf } from './tiers';
 import { fmtDateTime } from './format';
 import type { ScanEvent } from './types';
+import { reviewerLabel, useReviewerEmails } from './data/useReviewers';
 
 /** Pieces of the event detail view, shared by EventDetail and the expandable review queue. */
 
@@ -53,6 +54,7 @@ export function SignalBreakdown({ event }: { event: ScanEvent }) {
 }
 
 export function EventFacts({ event }: { event: ScanEvent }) {
+  const reviewers = useReviewerEmails();
   return (
     <div className="facts">
       <div><span className="muted">Tool</span><span className="mono">{event.tool}</span></div>
@@ -63,6 +65,9 @@ export function EventFacts({ event }: { event: ScanEvent }) {
         <div><span className="muted">Resolution</span><span>{RESOLUTION_LABEL[event.resolution] ?? event.resolution}</span></div>
       )}
       {event.resolvedAt && <div><span className="muted">Decided</span><span>{fmtDateTime(event.resolvedAt)}</span></div>}
+      {event.reviewedBy && (
+        <div><span className="muted">Reviewed by</span><span className="break">{reviewerLabel(event.reviewedBy, reviewers)}</span></div>
+      )}
       {event.reviewedAt && <div><span className="muted">Reviewed</span><span>{fmtDateTime(event.reviewedAt)}</span></div>}
       {event.wokenAt && <div><span className="muted">Agent told</span><span>{fmtDateTime(event.wokenAt)}</span></div>}
       {event.consumedAt && <div><span className="muted">Approval used</span><span>{fmtDateTime(event.consumedAt)}</span></div>}

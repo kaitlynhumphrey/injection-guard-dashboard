@@ -58,7 +58,7 @@ insert into public.reviewers (user_id, email)
 select id, email from auth.users where email = 'reviewer@example.com';
 ```
 
-- To check whether the signed-in user is a reviewer (they can only see their own row):
+- To check whether the signed-in user is a reviewer:
 
 ```js
 const { data: { user } } = await supabase.auth.getUser();
@@ -106,7 +106,7 @@ const { data: reviewer } = await supabase
 | `email` | text | yes | For display only. |
 | `added_at` | timestamptz | no | Defaults to `now()`. |
 
-The dashboard can only read the signed-in user's own row here. It cannot add or remove reviewers.
+Reviewers can read every row here, so the dashboard can show who decided each event (`scan_events.reviewed_by` → `email`). This needs the policy in [`supabase/reviewers-read-policy.sql`](../supabase/reviewers-read-policy.sql); on a project without it, a reviewer sees only their own row and the dashboard shows other reviewers as a short id. The dashboard cannot add or remove reviewers.
 
 ## 5. Status values
 
@@ -267,6 +267,8 @@ Prefer: return=representation
 | Signed in, not in `reviewers` | No (gets an empty list) | No |
 | Reviewer | Every row | Only `queue_state`, `resolution`, `resolved_at`, `reviewed_by`, `reviewed_at`; only on rows where `queue_state = 'pending'`; new `queue_state` must be `approved` or `denied`; `resolution` must be `allow-once` or `deny`; `reviewed_by` must be their own id |
 | Plugin (secret key) | Everything | Everything |
+
+`public.reviewers`: a reviewer can read every row (their own row only, without `reviewers-read-policy.sql`); others read nothing. The dashboard reads only `user_id` and `email`.
 
 Common errors and what they mean:
 

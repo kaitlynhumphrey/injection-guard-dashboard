@@ -21,7 +21,7 @@
 }
 .table__row {
   display: grid;
-  grid-template-columns: 136px minmax(160px, 1.6fr) 90px 110px 100px 90px 150px;
+  grid-template-columns: 136px minmax(160px, 1.6fr) 90px 110px 100px 90px 170px;
   gap: 16px;
   align-items: center;
   width: 100%;
@@ -102,4 +102,16 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+}
+/* Status, with "by <reviewer>" underneath for reviewer decisions. */
+.status-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 6px 0;
+}
+.reviewed-by {
+  font-size: 12px;
+  color: var(--muted);
 }

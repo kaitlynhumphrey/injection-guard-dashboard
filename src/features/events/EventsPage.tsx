@@ -8,6 +8,7 @@ import { useTimeRange } from '../../timeRange/useTimeRange';
 import { isMultiDay, summarize } from '../../events/summary';
 import { filterEvents, type EventFilters } from './filters';
 import { downloadCsv } from '../../events/format';
+import { useReviewerEmails } from '../../events/data/useReviewers';
 import { timeRangeSlug } from '../../timeRange/timeRange';
 import { revealElement } from '../../shared/scroll';
 import { useLayout, useViewer } from '../../app/context';
@@ -24,6 +25,7 @@ export function EventsPage() {
   const navigate = useNavigateKeepingSearch();
   const { userId } = useViewer();
   const { onNotice } = useLayout();
+  const reviewers = useReviewerEmails();
   const [query, setQuery] = useState('');
   const [flaggedOnly, setFlaggedOnly] = useState(false);
 
@@ -44,7 +46,7 @@ export function EventsPage() {
     try {
       const { events: all, expected } = await fetchAllEvents(range);
       const rows = filterEvents(all, filters).reverse();
-      downloadCsv(rows, `injection-guard_${timeRangeSlug(range)}.csv`);
+      downloadCsv(rows, `injection-guard_${timeRangeSlug(range)}.csv`, reviewers);
       if (all.length < expected) {
         onNotice({
           tone: 'warn',
