@@ -3,8 +3,8 @@ import { TIERS, type TierKey } from '../../../events/tiers';
 export type ChartType = 'dots' | 'counts';
 
 export const CHART_TITLES: Record<ChartType, string> = {
-  dots: 'Risk score per event',
-  counts: 'Events over time',
+  dots: 'Risk Score per Event',
+  counts: 'Events over Time',
 };
 
 /** Short labels for the chart-type segmented control. */

@@ -1,8 +1,8 @@
-# Injection Guard: dashboard developer guide
+# Injection Guard: Dashboard Developer Guide
 
 Everything you need to build the review dashboard for the Injection Guard OpenClaw plugin (v0.4.0). The dashboard reads scan events from Supabase and lets a reviewer approve or deny calls waiting in the review queue. **The dashboard only reads rows and edits a few columns. The plugin does everything else**, including waking the agent after a decision.
 
-## 1. How the pieces fit
+## 1. How the Pieces Fit
 
 - The plugin runs inside the OpenClaw gateway and scans tool calls (file reads, web fetches, and the arguments of other tools such as `exec` or `message`).
 - Every scan decision is written to the Supabase table `public.scan_events`.
@@ -27,7 +27,7 @@ chat prompt (queue_state 'prompting')
         └─ Deny ─────► 'denied'  ──► plugin wakes agent ("do not retry")
 ```
 
-## 2. Connection details
+## 2. Connection Details
 
 | Setting | Value |
 |---|---|
@@ -47,7 +47,7 @@ const supabase = createClient(
 );
 ```
 
-## 3. Sign-in and reviewer access
+## 3. Sign-In and Reviewer Access
 
 - Reviewers sign in with **Supabase Auth** (email and password, magic link or any provider you enable).
 - Signing in is not enough. **An account can only read or change events if it is listed in `public.reviewers`.** This matters because anyone can create a Supabase login.
@@ -67,9 +67,9 @@ const { data: reviewer } = await supabase
 // reviewer === null  →  show "ask the admin to add you"
 ```
 
-## 4. Table structure
+## 4. Table Structure
 
-### `public.scan_events` (one row per scan decision)
+### `public.scan_events` (One Row per Scan Decision)
 
 | Column | Type | Null | Meaning |
 |---|---|---|---|
@@ -98,7 +98,7 @@ const { data: reviewer } = await supabase
 | `woken_at` | timestamptz | yes | When the plugin told the agent about the decision. Plugin use only. |
 | `consumed_at` | timestamptz | yes | When an approval was used. Plugin use only. |
 
-### `public.reviewers` (who may use the dashboard)
+### `public.reviewers` (Who May Use the Dashboard)
 
 | Column | Type | Null | Meaning |
 |---|---|---|---|
@@ -108,7 +108,7 @@ const { data: reviewer } = await supabase
 
 Reviewers can read every row here, so the dashboard can show who decided each event (`scan_events.reviewed_by` → `email`). This needs the policy in [`supabase/reviewers-read-policy.sql`](../supabase/reviewers-read-policy.sql); on a project without it, a reviewer sees only their own row and the dashboard shows other reviewers as a short id. The dashboard cannot add or remove reviewers.
 
-## 5. Status values
+## 5. Status Values
 
 ### `queue_state`
 
@@ -136,7 +136,7 @@ Reviewers can read every row here, so the dashboard can show who decided each ev
 - `cancelled`: the agent run stopped while the prompt was open.
 - `allow-always`: allowed by the schema, but the plugin does not offer it.
 
-## 6. Risk score and tiers
+## 6. Risk Score and Tiers
 
 | Score | Tier | What the plugin did |
 |---|---|---|
@@ -173,9 +173,9 @@ Judge signals to know:
 - `JUDGE`: the AI judge called it an injection (+60 if confidence 0.8+, +35 if 0.5 to 0.8). The confidence is in `description`.
 - `JUDGE-ERR`: the judge failed (+30), so the plugin asked to be safe.
 
-## 8. What the dashboard reads
+## 8. What the Dashboard Reads
 
-### Review queue
+### Review Queue
 
 ```js
 const { data, error } = await supabase
@@ -193,7 +193,7 @@ apikey: <publishable key>
 Authorization: Bearer <signed-in user's access token>
 ```
 
-### Event history
+### Event History
 
 ```js
 const { data } = await supabase
@@ -211,7 +211,7 @@ const { data } = await supabase
 - Polling every 10 to 20 seconds is enough.
 - Supabase Realtime is **not enabled** on this table yet. If you want live updates, the admin can add `scan_events` to the `supabase_realtime` publication. Row level security still applies.
 
-## 9. What the dashboard writes
+## 9. What the Dashboard Writes
 
 **This is the only write the dashboard makes.** Always include `.eq("queue_state", "pending")`, so two reviewers can't both decide the same row.
 
@@ -244,7 +244,7 @@ Same call with:
 { queue_state: "denied", resolution: "deny", resolved_at: now, reviewed_by: user.id, reviewed_at: now }
 ```
 
-### Same thing over REST
+### Same Thing over REST
 
 ```
 PATCH /rest/v1/scan_events?id=eq.<row id>&queue_state=eq.pending
@@ -259,7 +259,7 @@ Prefer: return=representation
 - The response is the updated row in an array. An empty array means nothing changed (already decided, or not visible to you).
 - **Do not POST or DELETE.** Only the plugin inserts rows, and nobody deletes them.
 
-## 10. Security rules (enforced by Supabase)
+## 10. Security Rules (Enforced by Supabase)
 
 | Who | Can read `scan_events` | Can change `scan_events` |
 |---|---|---|
@@ -276,7 +276,7 @@ Common errors and what they mean:
 - **Error on update (row level security violation):** a value broke a rule above. Usually `reviewed_by` isn't the signed-in user, or a column outside the list was sent.
 - **Update returns 0 rows:** the row is no longer `pending`.
 
-## 11. Things to get right
+## 11. Things to Get Right
 
 - **Render `payload`, `rule_description` and `signals[].description` as text only.** They can contain attacker-written instructions and HTML. In React, plain `{value}` is fine; never use `dangerouslySetInnerHTML`. In plain JS, use `textContent`.
 - **Explain what "Approve" means** next to the buttons: it lets the agent repeat that exact call **once**. If the file or page has changed since, the plugin scans it again and may queue it again.
@@ -285,7 +285,7 @@ Common errors and what they mean:
 - **After a decision, expect up to 20 seconds** before the agent reacts. That's the plugin's polling interval.
 - **Times are stored in UTC.** Show them in the reviewer's local time.
 
-## 12. Useful numbers for an overview page
+## 12. Useful Numbers for an Overview Page
 
 ```sql
 -- waiting for review
@@ -303,7 +303,7 @@ select rule_id, count(*) from scan_events where rule_id is not null group by 1 o
 
 These run in the SQL editor. From the dashboard, compute them from the rows you fetched, or ask the admin for a view or RPC function.
 
-## 13. Test checklist
+## 13. Test Checklist
 
 1. Sign up, get added to `reviewers`, sign in. The event list loads.
 2. Sign in with an account that is not a reviewer. You see nothing and get a clear message.

@@ -28,7 +28,7 @@ export function ScannedContent({ payload }: { payload: string | null }) {
   if (!payload) return null;
   return (
     <div className="stack stack--tight">
-      <div className="strong small">Scanned content <span className="muted xsmall">(untrusted, first 500 chars)</span></div>
+      <div className="strong small">Scanned Content <span className="muted xsmall">(untrusted, first 500 chars)</span></div>
       <pre className="payload">{payload}</pre>
     </div>
   );
@@ -37,7 +37,7 @@ export function ScannedContent({ payload }: { payload: string | null }) {
 export function SignalBreakdown({ event }: { event: ScanEvent }) {
   return (
     <div className="stack stack--sm">
-      <div className="strong small">Score breakdown</div>
+      <div className="strong small">Score Breakdown</div>
       {event.signals.length === 0 && <div className="muted">No signals fired.</div>}
       {event.signals.map((sg, i) => (
         <div key={`${sg.id}-${i}`} className="breakdown">
@@ -66,12 +66,12 @@ export function EventFacts({ event }: { event: ScanEvent }) {
       )}
       {event.resolvedAt && <div><span className="muted">Decided</span><span>{fmtDateTime(event.resolvedAt)}</span></div>}
       {event.reviewedBy && (
-        <div><span className="muted">Reviewed by</span><span className="break">{reviewerLabel(event.reviewedBy, reviewers)}</span></div>
+        <div><span className="muted">Reviewed By</span><span className="break">{reviewerLabel(event.reviewedBy, reviewers)}</span></div>
       )}
       {event.reviewedAt && <div><span className="muted">Reviewed</span><span>{fmtDateTime(event.reviewedAt)}</span></div>}
-      {event.wokenAt && <div><span className="muted">Agent told</span><span>{fmtDateTime(event.wokenAt)}</span></div>}
-      {event.consumedAt && <div><span className="muted">Approval used</span><span>{fmtDateTime(event.consumedAt)}</span></div>}
-      {event.toolCallId && <div><span className="muted">Tool call id</span><span className="mono break">{event.toolCallId}</span></div>}
+      {event.wokenAt && <div><span className="muted">Agent Told</span><span>{fmtDateTime(event.wokenAt)}</span></div>}
+      {event.consumedAt && <div><span className="muted">Approval Used</span><span>{fmtDateTime(event.consumedAt)}</span></div>}
+      {event.toolCallId && <div><span className="muted">Tool Call ID</span><span className="mono break">{event.toolCallId}</span></div>}
     </div>
   );
 }

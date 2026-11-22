@@ -14,7 +14,7 @@ export function KpiTiles({ s, queue }: { s: Summary; queue: ScanEvent[] }) {
   return (
     <section aria-label="Key numbers" className="kpis">
       <Link to={{ pathname: '/review', search }} className="card kpi kpi--link">
-        <div className="kpi__label">Waiting for review <Inbox /></div>
+        <div className="kpi__label">Waiting for Review <Inbox /></div>
         <div className="kpi__value" style={{ color: queue.length ? 'var(--queue-fg)' : undefined }}>{queue.length}</div>
         <div className="kpi__note">
           {oldest ? (
@@ -28,13 +28,13 @@ export function KpiTiles({ s, queue }: { s: Summary; queue: ScanEvent[] }) {
       </Link>
 
       <div className="card kpi">
-        <div className="kpi__label">Flagged tool calls <Warning size={16} /></div>
+        <div className="kpi__label">Flagged Tool Calls <Warning size={16} /></div>
         <div className="kpi__value">{s.flagged}</div>
         <div className="kpi__note">{s.flagged ? <>{toolNote} · of {s.total} logged</> : `of ${s.total} logged`}</div>
       </div>
 
       <div className="card kpi">
-        <div className="kpi__label">Average risk score <Gauge /></div>
+        <div className="kpi__label">Average Risk Score <Gauge /></div>
         <div className="kpi__value">
           {s.avgScore ?? '—'} <span className="kpi__unit">/ 100</span>
         </div>
@@ -42,7 +42,7 @@ export function KpiTiles({ s, queue }: { s: Summary; queue: ScanEvent[] }) {
       </div>
 
       <div className="card kpi">
-        <div className="kpi__label">Judge errors <Bot /></div>
+        <div className="kpi__label">Judge Errors <Bot /></div>
         <div className="kpi__value" style={{ color: s.judgeErrors ? 'var(--warn-icon)' : undefined }}>{s.judgeErrors}</div>
         <div className="kpi__note">JUDGE-ERR{s.judgeErrorPoints != null && ` · +${s.judgeErrorPoints} each`}</div>
       </div>

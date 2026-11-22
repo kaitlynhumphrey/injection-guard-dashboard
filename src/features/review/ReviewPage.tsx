@@ -25,7 +25,7 @@ export function ReviewPage() {
 
   return (
     <>
-      <PageHead title="Review queue" subtitle="Approve or deny flagged calls · refreshes every 15 s" />
+      <PageHead title="Review Queue" subtitle="Approve or deny flagged calls · refreshes every 15 s" />
       <ReviewQueue
         queue={queue}
         loading={queueQ.isLoading}

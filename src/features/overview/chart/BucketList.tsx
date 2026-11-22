@@ -30,7 +30,7 @@ export function BucketList({ bucket, multiDay, onSelectEvent, onClose, eventsLin
           </div>
         </div>
         <div className="panel-head__actions">
-          <Link to={eventsLink} className="small">View all in Events</Link>
+          <Link to={eventsLink} className="small">View All in Events</Link>
           <button type="button" className="icon-btn" aria-label="Close event list" onClick={onClose}>×</button>
         </div>
       </div>

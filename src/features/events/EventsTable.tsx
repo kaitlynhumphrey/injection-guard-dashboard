@@ -21,11 +21,11 @@ export function EventsTable({ events, query, onQuery, flaggedOnly, onFlaggedOnly
   return (
     <div className="card table-card">
       <div className="table-card__head">
-        <h2>Scan events</h2>
+        <h2>Scan Events</h2>
         <div className="table-card__tools">
           <label className="check">
             <input type="checkbox" checked={flaggedOnly} onChange={(e) => onFlaggedOnly(e.target.checked)} />
-            Flagged only
+            Flagged Only
           </label>
           <label className="search">
             <Search />
@@ -42,7 +42,7 @@ export function EventsTable({ events, query, onQuery, flaggedOnly, onFlaggedOnly
       <div className="table-scroll">
         <div className="table" role="table" aria-label="Scan events">
           <div className="table__row table__row--head" role="row">
-            {['Time', 'Source', 'Tool', 'Top rule', 'Score', 'Tier', 'Status'].map((h) => (
+            {['Time', 'Source', 'Tool', 'Top Rule', 'Score', 'Tier', 'Status'].map((h) => (
               <span key={h} role="columnheader">{h}</span>
             ))}
           </div>

@@ -7,7 +7,7 @@ export function SignalsCard({ s }: { s: Summary }) {
   const max = Math.max(1, ...s.signals.map((x) => x.count));
   return (
     <div className="card stack">
-      <h2>Signals fired</h2>
+      <h2>Signals Fired</h2>
       {s.signals.length === 0 && <div className="empty empty--sm">No signals in this range.</div>}
       {s.signals.slice(0, 10).map((sg) => (
         <div key={sg.id} className="signal">
@@ -35,7 +35,7 @@ const TIER_TILES: { key: TierKey; label: string }[] = [
 export function TiersCard({ s }: { s: Summary }) {
   return (
     <div className="card stack">
-      <h2>Decision tiers</h2>
+      <h2>Decision Tiers</h2>
       <div className="tiers">
         {TIER_TILES.map(({ key, label }) => (
           <div key={key} className="tier" style={{ background: TIERS[key].bg, color: TIERS[key].fg, borderColor: TIERS[key].bd }}>
@@ -44,10 +44,10 @@ export function TiersCard({ s }: { s: Summary }) {
           </div>
         ))}
       </div>
-      <div className="strong small">Reviewer decisions</div>
+      <div className="strong small">Reviewer Decisions</div>
       <div className="facts">
-        <div><span className="muted">Approved, ran</span><span className="strong">{s.reviews.consumed}</span></div>
-        <div><span className="muted">Approved, not used yet</span><span className="strong">{s.reviews.approved}</span></div>
+        <div><span className="muted">Approved, Ran</span><span className="strong">{s.reviews.consumed}</span></div>
+        <div><span className="muted">Approved, Not Used Yet</span><span className="strong">{s.reviews.approved}</span></div>
         <div><span className="muted">Denied</span><span className="strong">{s.reviews.denied}</span></div>
       </div>
     </div>

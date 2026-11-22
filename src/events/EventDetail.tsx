@@ -15,7 +15,7 @@ export function EventDetail({ event, multiDay, userId, onNotice }: Props) {
   if (!event) {
     return (
       <aside aria-label="Event detail" className="card detail">
-        <div className="eyebrow">Event detail</div>
+        <div className="eyebrow">Event Detail</div>
         <div className="empty empty--sm">Select an event to see its score breakdown.</div>
       </aside>
     );
@@ -23,7 +23,7 @@ export function EventDetail({ event, multiDay, userId, onNotice }: Props) {
   return (
     <aside aria-label="Event detail" className="card detail">
       <div className="stack stack--tight">
-        <div className="eyebrow">Event detail</div>
+        <div className="eyebrow">Event Detail</div>
         <div className="mono detail__file">{event.sourceLabel}</div>
         <SourceUrl event={event} />
       </div>

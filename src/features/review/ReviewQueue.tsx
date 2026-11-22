@@ -22,7 +22,7 @@ export function ReviewQueue({ queue, loading, error, userId, onNotice, expandedI
     <section aria-labelledby="queue-title" className="card queue">
       <div className="card__head">
         <h2 id="queue-title">
-          Review queue <span className="count">{queue.length}</span>
+          Review Queue <span className="count">{queue.length}</span>
         </h2>
         <span className="muted">
           Flagged calls nobody answered in chat within 10 minutes. They wait here with no time limit.

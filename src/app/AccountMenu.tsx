@@ -43,7 +43,7 @@ export function AccountMenu({ email }: { email: string | null }) {
 
       {open && (
         <div id={panelId} role="menu" aria-label="Account" className="popover menu account__menu" onKeyDown={moveFocus}>
-          <div className="menu__label menu__label--strong ellipsis">{email ?? 'Demo data'}</div>
+          <div className="menu__label menu__label--strong ellipsis">{email ?? 'Demo Data'}</div>
           <div className="menu__sep" role="separator" />
           <div className="menu__label" id={`${panelId}-theme`}>Theme</div>
           <div role="group" aria-labelledby={`${panelId}-theme`} className="menu__group">
@@ -78,7 +78,7 @@ export function AccountMenu({ email }: { email: string | null }) {
                   void signOut();
                 }}
               >
-                <span className="menu-item__lead"><LogOut />Sign out</span>
+                <span className="menu-item__lead"><LogOut />Sign Out</span>
               </button>
             </>
           )}

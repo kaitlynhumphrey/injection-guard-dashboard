@@ -22,7 +22,7 @@ export function Header({ live, error, agent, email, pending }: Props) {
   const search = useTimeRangeSearch();
   const nav = [
     { label: 'Overview', to: '/', end: true, count: 0 },
-    { label: 'Review queue', to: '/review', end: false, count: pending },
+    { label: 'Review Queue', to: '/review', end: false, count: pending },
     { label: 'Events', to: '/events', end: false, count: 0 },
   ];
 

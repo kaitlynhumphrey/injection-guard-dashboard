@@ -51,15 +51,15 @@ export function SignIn() {
 
   return (
     <AuthShell>
-      <h1 className="auth__title">Sign in to review</h1>
+      <h1 className="auth__title">Sign In to Review</h1>
       <p className="muted-2">Only accounts listed as reviewers can see scan events.</p>
 
       <div className="tabs" role="tablist" aria-label="Sign-in method">
         {(
           [
             ['password', 'Password'],
-            ['magic', 'Email link'],
-            ['signup', 'Create account'],
+            ['magic', 'Email Link'],
+            ['signup', 'Create Account'],
           ] as [Mode, string][]
         ).map(([m, label]) => (
           <button
@@ -94,7 +94,7 @@ export function SignIn() {
           </label>
         )}
         <button type="submit" className="btn btn--primary" disabled={busy}>
-          {busy ? 'Working…' : mode === 'password' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Send link'}
+          {busy ? 'Working…' : mode === 'password' ? 'Sign In' : mode === 'signup' ? 'Create Account' : 'Send Link'}
         </button>
         {msg && (
           <p role={msg.error ? 'alert' : 'status'} className={msg.error ? 'form-msg form-msg--error' : 'form-msg'}>
@@ -109,7 +109,7 @@ export function SignIn() {
 export function NotReviewer({ email, error }: { email: string | undefined; error?: string }) {
   return (
     <AuthShell>
-      <h1 className="auth__title">{error ? "Couldn't check reviewer access" : 'Not a reviewer yet'}</h1>
+      <h1 className="auth__title">{error ? "Couldn't Check Reviewer Access" : 'Not a Reviewer Yet'}</h1>
       {error ? (
         <p className="muted-2">{error}</p>
       ) : (
@@ -123,7 +123,7 @@ export function NotReviewer({ email, error }: { email: string | undefined; error
       )}
       <div className="row-actions">
         <button type="button" className="btn btn--outline" onClick={() => window.location.reload()}>Reload</button>
-        <button type="button" className="btn btn--primary" onClick={signOut}>Sign out</button>
+        <button type="button" className="btn btn--primary" onClick={signOut}>Sign Out</button>
       </div>
     </AuthShell>
   );

@@ -4,11 +4,11 @@ export type TimeRangeKey = '1h' | '24h' | 'today' | '7d' | '30d' | 'custom';
 export type PresetKey = Exclude<TimeRangeKey, 'custom'>;
 
 export const TIME_RANGE_LABELS: Record<TimeRangeKey, string> = {
-  '1h': 'Last hour',
-  '24h': 'Last 24 hours',
+  '1h': 'Last Hour',
+  '24h': 'Last 24 Hours',
   today: 'Today',
-  '7d': 'Last 7 days',
-  '30d': 'Last 30 days',
+  '7d': 'Last 7 Days',
+  '30d': 'Last 30 Days',
   custom: 'Custom…',
 };
 
