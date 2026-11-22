@@ -4,21 +4,21 @@ import { useNavigateKeepingSearch } from '../../shared/useSearchState';
 import { eventPath } from '../../shared/paths';
 import { useWindowEvents } from '../../events/data/useScanEvents';
 import { fetchAllEvents } from './exportEvents';
-import { useRange } from '../../range/useRange';
+import { useTimeRange } from '../../timeRange/useTimeRange';
 import { isMultiDay, summarize } from '../../events/summary';
 import { filterEvents, type EventFilters } from './filters';
 import { downloadCsv } from '../../events/format';
-import { rangeSlug } from '../../range/range';
+import { timeRangeSlug } from '../../timeRange/timeRange';
 import { revealElement } from '../../shared/scroll';
 import { useLayout, useViewer } from '../../app/context';
 import { PageHead } from '../../shared/ui/PageHead';
-import { RangeSelect } from '../../range/RangePicker';
+import { TimeRangePicker } from '../../timeRange/TimeRangePicker';
 import { EventsTable } from './EventsTable';
 import { EventDetail } from '../../events/EventDetail';
 import { WindowEventsState } from '../../events/WindowEventsState';
 
 export function EventsPage() {
-  const [range, setRange] = useRange();
+  const [range, setRange] = useTimeRange();
   const { eventId } = useParams();
   const navigate = useNavigateKeepingSearch();
   const { userId } = useViewer();
@@ -43,7 +43,7 @@ export function EventsPage() {
     try {
       const { events: all, expected } = await fetchAllEvents(range);
       const rows = filterEvents(all, filters).reverse();
-      downloadCsv(rows, `injection-guard_${rangeSlug(range)}.csv`);
+      downloadCsv(rows, `injection-guard_${timeRangeSlug(range)}.csv`);
       if (all.length < expected) {
         onNotice({
           tone: 'warn',
@@ -74,7 +74,7 @@ export function EventsPage() {
         subtitle="Every scan decision in the selected range, newest first"
         actions={
           <>
-            <RangeSelect value={range} onChange={setRange} />
+            <TimeRangePicker value={range} onChange={setRange} />
             <button
               type="button"
               className="btn btn--primary"

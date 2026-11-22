@@ -26,15 +26,15 @@
   border-radius: var(--radius);
   box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
 }
-.range-pop { position: relative; }
-.range-pop__value { color: var(--text); white-space: nowrap; }
-.range-pop__panel {
+.time-range-pop { position: relative; }
+.time-range-pop__value { color: var(--text); white-space: nowrap; }
+.time-range-pop__panel {
   top: calc(100% + 6px);
   right: 0;
   width: max-content;
   max-width: calc(100vw - 32px);
 }
-.range-pop__presets {
+.time-range-pop__presets {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -58,16 +58,17 @@
   cursor: pointer;
 }
 .menu-item:hover { background: var(--subtle); }
+.time-range-pop__sep { height: 1px; margin: 4px 2px; background: var(--border); }
 .menu-item--on, .menu-item--on:hover { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.range-pop__custom {
+.time-range-pop__custom {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 16px;
   min-width: 260px;
 }
-.range-pop__field { display: flex; flex-direction: column; gap: 4px; }
-.range-pop__field input {
+.time-range-pop__field { display: flex; flex-direction: column; gap: 4px; }
+.time-range-pop__field input {
   min-height: 40px;
   padding: 0 10px;
   border: 1px solid var(--border-strong);
@@ -76,8 +77,8 @@
   color: var(--text);
   font: inherit;
 }
-.range-pop__error { color: var(--status-bad); }
-.range-pop__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.time-range-pop__error { color: var(--status-bad); }
+.time-range-pop__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 .select span {
   font-size: 13px;
 }
@@ -193,7 +194,7 @@
   cursor: pointer;
 }
 @media (max-width: 640px) {
-  .range-pop__panel { left: 0; right: auto; flex-direction: column; }
-  .range-pop__presets { border-right: none; border-bottom: 1px solid var(--border); }
-  .range-pop__custom { min-width: 0; }
+  .time-range-pop__panel { left: 0; right: auto; flex-direction: column; }
+  .time-range-pop__presets { border-right: none; border-bottom: 1px solid var(--border); }
+  .time-range-pop__custom { min-width: 0; }
 }

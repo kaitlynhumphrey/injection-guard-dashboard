@@ -1,7 +1,7 @@
 import { demoInWindow, windowQuery } from '../../events/data/eventWindow';
-import { windowOf } from '../../range/range';
+import { windowOf } from '../../timeRange/timeRange';
 import { rowToEvent, supabase, throwIfError, type ScanEventRow } from '../../events/data/supabase';
-import type { Range } from '../../range/range';
+import type { TimeRange } from '../../timeRange/timeRange';
 import type { ScanEvent } from '../../events/types';
 
 /** Page size for complete exports. */
@@ -18,7 +18,7 @@ export interface ExportResult {
  * Every row in the window, fetched page by page, for complete CSV exports.
  * Open-ended presets are frozen at "now" so all pages see the same window.
  */
-export async function fetchAllEvents(range: Range): Promise<ExportResult> {
+export async function fetchAllEvents(range: TimeRange): Promise<ExportResult> {
   const now = new Date();
   const { from, toExclusive } = windowOf(range, now);
   const end = toExclusive ?? now;

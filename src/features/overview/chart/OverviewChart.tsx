@@ -1,7 +1,7 @@
 import type { EventsResult } from '../../../events/data/useScanEvents';
 import { useOverviewChart } from './useOverviewChart';
 import { useLayout, useViewer } from '../../../app/context';
-import type { Range } from '../../../range/range';
+import type { TimeRange } from '../../../timeRange/timeRange';
 import { ChartEventPanel } from './ChartEventPanel';
 import { BucketList } from './BucketList';
 import { ChartCard } from './ChartCard';
@@ -9,7 +9,7 @@ import { CountsChart } from './CountsChart';
 import { DotPlot } from './DotPlot';
 
 interface Props {
-  range: Range;
+  range: TimeRange;
   result: EventsResult | undefined;
   /** When `result` was fetched (ms), which fixes the chart's "now". */
   fetchedAt: number;

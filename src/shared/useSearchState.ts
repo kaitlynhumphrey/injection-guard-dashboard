@@ -30,7 +30,7 @@ export function useSearchParam(key: string): [string | null, (value: string | nu
 }
 
 /** The current time window as a search string ("" for the default), for links to another tab. */
-export function useRangeSearch(): string {
+export function useTimeRangeSearch(): string {
   const { search } = useLocation();
   const current = new URLSearchParams(search);
   const kept = new URLSearchParams();

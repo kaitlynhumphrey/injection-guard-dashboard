@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router';
 import { useReviewQueue, useWindowEvents } from '../events/data/useScanEvents';
-import { useRange } from '../range/useRange';
+import { useTimeRange } from '../timeRange/useTimeRange';
 import { supabase } from '../events/data/supabase';
 import { latestAgent } from '../events/summary';
 import { Header } from './Header';
@@ -11,7 +11,7 @@ import { useViewer, type LayoutContext } from './context';
 
 export function DashboardLayout() {
   const { email } = useViewer();
-  const [range] = useRange();
+  const [range] = useTimeRange();
   const [notice, setNotice] = useState<Notice | null>(null);
 
   // Same query keys as the pages, so React Query shares the requests.

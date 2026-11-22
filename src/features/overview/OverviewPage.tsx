@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { useReviewQueue, useWindowEvents } from '../../events/data/useScanEvents';
-import { useRange } from '../../range/useRange';
+import { useTimeRange } from '../../timeRange/useTimeRange';
 import { isMultiDay, summarize } from '../../events/summary';
-import { isLive } from '../../range/range';
+import { isLive } from '../../timeRange/timeRange';
 import { PageHead } from '../../shared/ui/PageHead';
-import { RangeSelect } from '../../range/RangePicker';
+import { TimeRangePicker } from '../../timeRange/TimeRangePicker';
 import { JudgeBanner } from './JudgeBanner';
 import { KpiTiles } from './KpiTiles';
 import { OverviewChart } from './chart/OverviewChart';
@@ -12,7 +12,7 @@ import { SignalsCard, TiersCard } from './SideCards';
 import { WindowEventsState } from '../../events/WindowEventsState';
 
 export function OverviewPage() {
-  const [range, setRange] = useRange();
+  const [range, setRange] = useTimeRange();
   const windowEvents = useWindowEvents(range);
   const { data, events, dataUpdatedAt } = windowEvents;
   const queue = useReviewQueue(true).data ?? [];
@@ -30,7 +30,7 @@ export function OverviewPage() {
             {isLive(range) ? 'refreshes every 15 s' : 'past window, not refreshing'}
           </>
         }
-        actions={<RangeSelect value={range} onChange={setRange} />}
+        actions={<TimeRangePicker value={range} onChange={setRange} />}
       />
 
       <WindowEventsState state={windowEvents}>

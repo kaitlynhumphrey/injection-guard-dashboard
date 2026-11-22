@@ -1,13 +1,13 @@
 import { useSearchParams } from 'react-router';
-import { parseUtcParam, toUtcParam } from './range';
+import { parseUtcParam, toUtcParam } from './timeRange';
 import { useSetSearch } from '../shared/useSearchState';
-import { RANGE_LABELS, type PresetKey, type Range } from './range';
+import { TIME_RANGE_LABELS, type PresetKey, type TimeRange } from './timeRange';
 
-const isPreset = (v: string | null): v is PresetKey => v !== null && v !== 'custom' && v in RANGE_LABELS;
-const TODAY: Range = { key: 'today' };
+const isPreset = (v: string | null): v is PresetKey => v !== null && v !== 'custom' && v in TIME_RANGE_LABELS;
+const TODAY: TimeRange = { key: 'today' };
 
 /** Read the range from the URL. Missing or broken values fall back to Today. */
-export function rangeFromParams(params: URLSearchParams): Range {
+export function timeRangeFromParams(params: URLSearchParams): TimeRange {
   const key = params.get('range');
   if (isPreset(key)) return { key };
   if (key === 'custom') {
@@ -22,14 +22,14 @@ export function rangeFromParams(params: URLSearchParams): Range {
  * The time window, kept in the URL (?range=7d, or ?range=custom&from=…Z&to=…Z in UTC)
  * so it survives refreshes, tab switches and shared links across time zones.
  */
-export function useRange(): [Range, (r: Range) => void] {
+export function useTimeRange(): [TimeRange, (r: TimeRange) => void] {
   const [params] = useSearchParams();
   const setSearch = useSetSearch();
-  const setRange = (r: Range) =>
+  const setRange = (r: TimeRange) =>
     setSearch({
       range: r.key === 'today' ? null : r.key,
       from: r.key === 'custom' ? toUtcParam(r.from) : null,
       to: r.key === 'custom' ? toUtcParam(r.to) : null,
     });
-  return [rangeFromParams(params), setRange];
+  return [timeRangeFromParams(params), setRange];
 }

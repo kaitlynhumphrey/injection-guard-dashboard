@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router';
-import { useRangeSearch } from '../shared/useSearchState';
+import { useTimeRangeSearch } from '../shared/useSearchState';
 import { signOut } from '../features/auth/useAuth';
 import { ShieldCheck } from '../shared/ui/Icons';
 
@@ -19,7 +19,7 @@ export function Header({ live, error, agent, email, pending }: Props) {
       : { color: 'var(--conn-ok)', text: 'Connected' };
 
   // Carry the time window (e.g. ?range=7d) across tabs.
-  const search = useRangeSearch();
+  const search = useTimeRangeSearch();
   const nav = [
     { label: 'Overview', to: '/', end: true },
     { label: pending ? `Review queue (${pending})` : 'Review queue', to: '/review', end: false },

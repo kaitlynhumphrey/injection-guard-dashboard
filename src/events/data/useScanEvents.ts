@@ -3,8 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { demoEvents } from './demoData';
 import { demoInWindow, windowQuery } from './eventWindow';
 import { SCAN_EVENTS, rowToEvent, supabase, throwIfError, type ScanEventRow } from './supabase';
-import { isLive, rangeQueryKey, windowOf } from '../../range/range';
-import type { Range } from '../../range/range';
+import { isLive, timeRangeQueryKey, windowOf } from '../../timeRange/timeRange';
+import type { TimeRange } from '../../timeRange/timeRange';
 import type { ScanEvent } from '../types';
 
 /** Realtime is not enabled on scan_events, so poll (DASHBOARD.md §8). */
@@ -20,7 +20,7 @@ export interface EventsResult {
   total: number;
 }
 
-async function fetchEvents(range: Range): Promise<EventsResult> {
+async function fetchEvents(range: TimeRange): Promise<EventsResult> {
   const { from, toExclusive } = windowOf(range);
   if (!supabase) {
     const all = demoInWindow(from, toExclusive);
@@ -48,9 +48,9 @@ async function fetchQueue(): Promise<ScanEvent[]> {
 }
 
 /** The latest events in the range (see EventsResult). A custom window in the past stops polling. */
-export function useScanEvents(range: Range, enabled: boolean) {
+export function useScanEvents(range: TimeRange, enabled: boolean) {
   return useQuery({
-    queryKey: rangeQueryKey(range),
+    queryKey: timeRangeQueryKey(range),
     queryFn: () => fetchEvents(range),
     refetchInterval: () => (isLive(range) ? POLL_MS : false),
     enabled,
@@ -64,7 +64,7 @@ const NO_EVENTS: ScanEvent[] = [];
  * window's total row count, and the query state. Fields are picked explicitly rather than spread,
  * so React Query only re-renders for the ones read.
  */
-export function useWindowEvents(range: Range) {
+export function useWindowEvents(range: TimeRange) {
   const { data, dataUpdatedAt, isLoading, isError, error } = useScanEvents(range, true);
   const events = useMemo(() => data?.events ?? NO_EVENTS, [data]);
   return { data, events, total: data?.total ?? 0, dataUpdatedAt, isLoading, isError, error };

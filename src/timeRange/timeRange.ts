@@ -1,9 +1,9 @@
 
 
-export type RangeKey = '1h' | '24h' | 'today' | '7d' | '30d' | 'custom';
-export type PresetKey = Exclude<RangeKey, 'custom'>;
+export type TimeRangeKey = '1h' | '24h' | 'today' | '7d' | '30d' | 'custom';
+export type PresetKey = Exclude<TimeRangeKey, 'custom'>;
 
-export const RANGE_LABELS: Record<RangeKey, string> = {
+export const TIME_RANGE_LABELS: Record<TimeRangeKey, string> = {
   '1h': 'Last hour',
   '24h': 'Last 24 hours',
   today: 'Today',
@@ -13,13 +13,13 @@ export const RANGE_LABELS: Record<RangeKey, string> = {
 };
 
 /** The preset ranges, in menu order. */
-export const PRESET_KEYS = Object.keys(RANGE_LABELS).filter((k): k is PresetKey => k !== 'custom');
+export const PRESET_KEYS = Object.keys(TIME_RANGE_LABELS).filter((k): k is PresetKey => k !== 'custom');
 
 /**
  * The time window being viewed. Presets are relative to "now" and stay live.
- * A custom window has fixed ends; `to` is inclusive (see windowOf in lib/range.ts).
+ * A custom window has fixed ends; `to` is inclusive (see windowOf below).
  */
-export type Range = { key: PresetKey } | { key: 'custom'; from: Date; to: Date };
+export type TimeRange = { key: PresetKey } | { key: 'custom'; from: Date; to: Date };
 
 /** Exact query bounds: from is inclusive, toExclusive (when set) is exclusive. */
 export interface QueryWindow {
@@ -42,7 +42,7 @@ function presetStart(key: PresetKey, now: Date): Date {
  * A custom `to` is inclusive of its whole displayed unit: a time with no seconds
  * (e.g. 16:00) covers the whole minute, otherwise the whole second.
  */
-export function windowOf(range: Range, now = new Date()): QueryWindow {
+export function windowOf(range: TimeRange, now = new Date()): QueryWindow {
   if (range.key !== 'custom') return { from: presetStart(range.key, now), toExclusive: null };
   const step = range.to.getSeconds() === 0 ? 60_000 : 1_000;
   const toStart = Math.floor(range.to.getTime() / 1000) * 1000;
@@ -50,13 +50,13 @@ export function windowOf(range: Range, now = new Date()): QueryWindow {
 }
 
 /** Presets keep polling. A custom window only polls while it still reaches the present. */
-export function isLive(range: Range, now = new Date()): boolean {
+export function isLive(range: TimeRange, now = new Date()): boolean {
   if (range.key !== 'custom') return true;
   return windowOf(range, now).toExclusive!.getTime() > now.getTime();
 }
 
 /** Stable React Query key. Presets are resolved at fetch time, so they key on the name only. */
-export function rangeQueryKey(range: Range): readonly unknown[] {
+export function timeRangeQueryKey(range: TimeRange): readonly unknown[] {
   return range.key === 'custom'
     ? ['scan_events', 'custom', toUtcParam(range.from), toUtcParam(range.to)]
     : ['scan_events', range.key];
@@ -106,7 +106,7 @@ export function localZoneShort(at = new Date()): string {
 }
 
 /** File-name-safe slug, e.g. "7d" or "2026-11-14T2100Z_2026-11-14T2300Z". */
-export function rangeSlug(range: Range): string {
+export function timeRangeSlug(range: TimeRange): string {
   if (range.key !== 'custom') return range.key;
   const s = (d: Date) => toUtcParam(d).replace(/:(\d{2}):00Z$/, '$1Z').replace(/:/g, '');
   return `${s(range.from)}_${s(range.to)}`;

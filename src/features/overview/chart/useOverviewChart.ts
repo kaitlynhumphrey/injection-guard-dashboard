@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import type { ChartType } from './chartTheme';
 import { eventPath } from '../../../shared/paths';
-import { toUtcParam, windowOf } from '../../../range/range';
+import { toUtcParam, windowOf } from '../../../timeRange/timeRange';
 import { revealElement } from '../../../shared/scroll';
 import { bucketize, chooseStep, type Bucket } from './timeScale';
-import type { Range } from '../../../range/range';
+import type { TimeRange } from '../../../timeRange/timeRange';
 import type { EventsResult } from '../../../events/data/useScanEvents';
-import { useRangeSearch, useSearchParam } from '../../../shared/useSearchState';
+import { useTimeRangeSearch, useSearchParam } from '../../../shared/useSearchState';
 
 const MAX_BUCKETS = 48;
 
@@ -14,7 +14,7 @@ const MAX_BUCKETS = 48;
  * State for the Overview chart card: the time window as of the last fetch, the chart type (?chart=),
  * the picked event (?event=), the picked bucket, and links to the Events tab.
  */
-export function useOverviewChart(range: Range, result: EventsResult | undefined, fetchedAt: number) {
+export function useOverviewChart(range: TimeRange, result: EventsResult | undefined, fetchedAt: number) {
   const events = useMemo(() => result?.events ?? [], [result]);
 
   // Rounded up to the minute so the x axis stays steady between polls.
@@ -40,7 +40,7 @@ export function useOverviewChart(range: Range, result: EventsResult | undefined,
   const [eventParam, setEventParam] = useSearchParam('event');
   const selected = events.find((e) => e.id === eventParam) ?? null;
 
-  const rangeSearch = useRangeSearch();
+  const rangeSearch = useTimeRangeSearch();
 
   return {
     events,
