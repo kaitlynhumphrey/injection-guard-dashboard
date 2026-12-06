@@ -46,21 +46,23 @@ export function ScannedContent({ event, tall = false }: { event: ScanEvent; tall
   );
 }
 
-export function SignalBreakdown({ event }: { event: ScanEvent }) {
+/** `grid` lays the signals out side by side (review queue) instead of in one column. */
+export function SignalBreakdown({ event, grid = false }: { event: ScanEvent; grid?: boolean }) {
+  const items = event.signals.map((sg, i) => (
+    <div key={`${sg.id}-${i}`} className="breakdown">
+      <div className="breakdown__row">
+        <span className="mono strong">{sg.id}</span>
+        <span className="mono strong accent">+{sg.points}</span>
+      </div>
+      <div className="muted-dark small break-word">{sg.description}</div>
+      <div className="muted xsmall">{sg.kind}{sg.category && ` · ${sg.category}`} · origin {sg.origin}</div>
+    </div>
+  ));
   return (
     <div className="stack stack--sm">
       <div className="strong small">Score Breakdown</div>
       {event.signals.length === 0 && <div className="muted">No signals fired.</div>}
-      {event.signals.map((sg, i) => (
-        <div key={`${sg.id}-${i}`} className="breakdown">
-          <div className="breakdown__row">
-            <span className="mono strong">{sg.id}</span>
-            <span className="mono strong accent">+{sg.points}</span>
-          </div>
-          <div className="muted-dark small break-word">{sg.description}</div>
-          <div className="muted xsmall">{sg.kind}{sg.category && ` · ${sg.category}`} · origin {sg.origin}</div>
-        </div>
-      ))}
+      {grid ? <div className="breakdown-grid">{items}</div> : items}
     </div>
   );
 }

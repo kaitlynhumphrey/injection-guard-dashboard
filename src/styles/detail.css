@@ -58,6 +58,12 @@
   gap: 8px;
   font-size: 13px;
 }
+/* SignalBreakdown grid: cards side by side, wrapping as space narrows. */
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
