@@ -13,8 +13,7 @@ export function JudgeBanner({ errors, judgedReads, detail }: Props) {
     <Banner icon>
       <strong>
         LLM judge failed on {errors} of {judgedReads} judged call{judgedReads === 1 ? '' : 's'}.
-      </strong>{' '}
-      Each failure added +30 points, so the plugin asked for approval to be safe.
+      </strong>
       {detail && <span className="banner__detail"> Latest: {detail}</span>}
     </Banner>
   );

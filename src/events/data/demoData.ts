@@ -38,7 +38,7 @@ const COMMENT = sig('HC-01', 15, 'flag', 'disguise', 'comment', 'Instructions in
 const B64 = sig('B64-01', 20, 'flag', 'disguise', 'decoded', 'Base64 blob decoded to readable instructions');
 const JUDGE_HI = (c: number) => sig('JUDGE', 60, 'judge', 'llm_judge', 'n/a', `Judge flagged injection (confidence ${c.toFixed(2)})`);
 const JUDGE_MID = (c: number) => sig('JUDGE', 35, 'judge', 'llm_judge', 'n/a', `Judge flagged injection (confidence ${c.toFixed(2)})`);
-const JUDGE_ERR = sig('JUDGE-ERR', 30, 'judge', 'llm_judge', 'n/a', 'Judge failed (model returned no text), asked to be safe');
+const JUDGE_ERR = sig('JUDGE-ERR', 30, 'judge', 'llm_judge', 'n/a', 'Judge failed (model returned no text)');
 
 // ---------------------------------------------------------------- scenarios
 
