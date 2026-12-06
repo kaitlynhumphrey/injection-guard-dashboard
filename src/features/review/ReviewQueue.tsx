@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react';
 import { fmtAgo, fmtDateTime } from '../../events/format';
 import { topRule } from '../../events/status';
 import type { ScanEvent } from '../../events/types';
 import { ReviewDecision } from '../../events/ReviewDecision';
-import { EventColumns, EventFacts, ScoreGauge, SignalBreakdown, SourceUrl } from '../../events/EventParts';
+import { ScoreGauge, SignalBreakdown, SourceUrl } from '../../events/EventParts';
 import { ChevronDown } from '../../shared/ui/Icons';
 import { ScoreBadge, TierPill } from '../../events/EventBadges';
 
@@ -15,6 +16,9 @@ interface Props {
   onToggle: (id: string) => void;
 }
 
+/** Column names, matching the Events table where the field is the same. */
+const COLUMNS = ['Score', 'Source', 'Tool', 'Agent', 'Top Rule', 'Time', 'Tier'];
+
 export function ReviewQueue({ queue, loading, error, expandedId, onToggle }: Props) {
   return (
     <section aria-labelledby="queue-title" className="card queue">
@@ -22,15 +26,19 @@ export function ReviewQueue({ queue, loading, error, expandedId, onToggle }: Pro
         <h2 id="queue-title">
           Review Queue <span className="count">{queue.length}</span>
         </h2>
-        <span className="muted">
-          Flagged calls nobody answered in chat within 10 minutes. They wait here with no time limit.
-        </span>
       </div>
 
       {error && <div role="alert" className="notice notice--error">Couldn't load the queue: {error.message}</div>}
       {loading && <div className="empty empty--sm">Loading queue…</div>}
       {!loading && !error && queue.length === 0 && (
         <div className="empty empty--sm">Nothing waiting for review.</div>
+      )}
+
+      {queue.length > 0 && (
+        // Visual only: each row also carries its labels as text for screen readers and narrow screens.
+        <div className="qgrid queue__columns" aria-hidden>
+          {COLUMNS.map((c) => <span key={c}>{c}</span>)}
+        </div>
       )}
 
       <div className="queue__list">
@@ -41,29 +49,28 @@ export function ReviewQueue({ queue, loading, error, expandedId, onToggle }: Pro
             <article key={e.id} className={open ? 'qitem qitem--on' : 'qitem'}>
               <button
                 type="button"
-                className="qitem__head"
+                className="qgrid qitem__head"
                 onClick={() => onToggle(e.id)}
                 aria-expanded={open}
                 aria-controls={bodyId}
-                aria-label={`${open ? 'Hide' : 'Review'} ${e.sourceLabel}`}
               >
-                <ScoreBadge score={e.score} />
-                <span className="stack stack--tight qitem__title">
-                  <span className="mono medium break">{e.sourceLabel}</span>
-                  <span className="muted">
-                    <span className="mono">{e.tool}</span>
-                    {e.agent && <> · agent <span className="mono">{e.agent}</span></>} · <span className="mono">{topRule(e)}</span>
-                    {' · '}
-                    <time dateTime={e.at.toISOString()} title={fmtDateTime(e.at)}>waiting since {fmtAgo(e.at)}</time>
-                  </span>
+                <span><span className="sr-only">Score </span><ScoreBadge score={e.score} /></span>
+                <span className="mono medium break"><span className="sr-only">Source </span>{e.sourceLabel}</span>
+                <span className="qitem__meta">
+                  <Cell label="Tool"><span className="mono">{e.tool}</span></Cell>
+                  <Cell label="Agent"><span className="mono">{e.agent ?? '—'}</span></Cell>
+                  <Cell label="Top Rule"><span className="mono">{topRule(e)}</span></Cell>
+                  <Cell label="Time">
+                    <time dateTime={e.at.toISOString()} title={fmtDateTime(e.at)}>{fmtAgo(e.at)}</time>
+                  </Cell>
                 </span>
-                <TierPill score={e.score} />
+                <span><span className="sr-only">Tier </span><TierPill score={e.score} /></span>
                 <span className={open ? 'qitem__cue qitem__cue--open' : 'qitem__cue'} aria-hidden>
                   {!open && 'Review'}
                   <span className="qitem__chevron"><ChevronDown /></span>
                 </span>
               </button>
-              {e.ruleDescription && <p className="small muted-dark">{e.ruleDescription}</p>}
+              {e.ruleDescription && <p className="small muted-dark qitem__desc">{e.ruleDescription}</p>}
               {open && (
                 <div id={bodyId} className="qitem__body">
                   <SourceUrl event={e} />
@@ -71,10 +78,7 @@ export function ReviewQueue({ queue, loading, error, expandedId, onToggle }: Pro
                   {/* Content first, then the decision, then the details. Buttons only appear
                       once the item is open, so nothing is decided unread. */}
                   <ReviewDecision event={e} />
-                  <EventColumns>
-                    <SignalBreakdown event={e} />
-                    <EventFacts event={e} />
-                  </EventColumns>
+                  <SignalBreakdown event={e} grid />
                 </div>
               )}
             </article>
@@ -82,5 +86,15 @@ export function ReviewQueue({ queue, loading, error, expandedId, onToggle }: Pro
         })}
       </div>
     </section>
+  );
+}
+
+/** One labelled value. The label is shown only on narrow screens, where the header row is hidden. */
+function Cell({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <span className="qitem__cell">
+      <span className="qitem__label">{label} </span>
+      {children}
+    </span>
   );
 }

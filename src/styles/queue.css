@@ -1,4 +1,5 @@
-/* Review queue: count badge and expandable queue items, as divided rows inside one card. */
+/* Review queue: a header row of column names (like the Events table), then expandable entries
+   lined up under it, as divided rows inside one card. */
 
 .queue {
   display: flex;
@@ -14,6 +15,22 @@
 .queue > .notice,
 .queue > .empty {
   margin: 16px 24px;
+}
+
+/* Shared columns for the header row and each entry's row:
+   Score, Source, Tool, Agent, Top Rule, Time, Tier, cue. */
+.qgrid {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 96px 72px 96px 96px 84px 76px;
+  align-items: center;
+  gap: 16px;
+}
+.queue__columns {
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
 }
 .queue__list {
   display: flex;
@@ -33,9 +50,7 @@
   background: color-mix(in srgb, var(--subtle) 50%, transparent);
 }
 .qitem__head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  width: 100%;
   padding: 0;
   border: none;
   background: none;
@@ -44,9 +59,31 @@
   font: inherit;
   cursor: pointer;
 }
-.qitem__title {
-  flex: 1 1 auto;
+/* Tool, Agent, Top Rule and Time: one grid column each on wide screens. */
+.qitem__meta {
+  display: contents;
+}
+.qitem__cell {
   min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.qitem__cell .mono {
+  font-size: 12.5px;
+}
+/* The label is read by screen readers everywhere, but shown only on narrow screens. */
+.qitem__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* Rule description, lined up with Source (56px score column + 16px gap). */
+.qitem__desc {
+  margin-left: 72px;
 }
 .qitem__chevron {
   display: inline-flex;
@@ -64,6 +101,7 @@
 .qitem__cue {
   display: inline-flex;
   align-items: center;
+  justify-self: end;
   gap: 6px;
   color: var(--accent);
   font-size: 13px;
@@ -77,6 +115,48 @@
 }
 .qitem__cue--open .qitem__chevron {
   transform: rotate(180deg);
+}
+
+/* Narrow: no header row. Score, source, tier and cue on one line; the other fields wrap below
+   the source with their labels shown. */
+@media (max-width: 900px) {
+  .queue__columns {
+    display: none;
+  }
+  .qitem__head.qgrid {
+    grid-template-columns: 44px minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'score source tier cue'
+      'score meta meta meta';
+    gap: 4px 16px;
+  }
+  .qitem__head > :nth-child(1) { grid-area: score; }
+  .qitem__head > :nth-child(2) { grid-area: source; }
+  .qitem__head > :nth-child(3) { grid-area: meta; }
+  .qitem__head > :nth-child(4) { grid-area: tier; }
+  .qitem__head > :nth-child(5) { grid-area: cue; }
+  .qitem__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+  }
+  .qitem__label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .qitem__desc {
+    margin-left: 60px;
+  }
+}
+@media (max-width: 520px) {
+  .qitem__cue { font-size: 0; gap: 0; }
+  .qitem__desc { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .qitem__chevron { transition: none; }
