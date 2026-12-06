@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useParams } from 'react-router';
-import { useNavigateKeepingSearch } from '../../shared/useSearchState';
+import { useNavigateKeepingSearch, useSearchParam } from '../../shared/useSearchState';
 import { eventPath } from '../../shared/paths';
 import { useWindowEvents } from '../../events/data/useScanEvents';
 import { useTimeRange } from '../../timeRange/useTimeRange';
@@ -19,8 +19,13 @@ export function EventsPage() {
   const [range, setRange] = useTimeRange();
   const { eventId } = useParams();
   const navigate = useNavigateKeepingSearch();
-  const [query, setQuery] = useState('');
-  const [flaggedOnly, setFlaggedOnly] = useState(false);
+  // In the URL so the Overview can link to a filtered table (?q=<source>&flagged=1).
+  const [queryParam, setQueryParam] = useSearchParam('q');
+  const [flaggedParam, setFlaggedParam] = useSearchParam('flagged');
+  const query = queryParam ?? '';
+  const flaggedOnly = flaggedParam === '1';
+  const setQuery = (q: string) => setQueryParam(q || null);
+  const setFlaggedOnly = (on: boolean) => setFlaggedParam(on ? '1' : null);
 
   const windowEvents = useWindowEvents(range);
   const { events, total } = windowEvents;
