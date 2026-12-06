@@ -9,7 +9,8 @@ import { JudgeBanner } from './JudgeBanner';
 import { KpiTiles } from './KpiTiles';
 import { OverviewChart } from './chart/OverviewChart';
 import { DetectionsCard } from './DetectionsCard';
-import { TiersCard } from './TiersCard';
+import { OutcomesCard } from './OutcomesCard';
+import { TopSourcesCard } from './TopSourcesCard';
 import { WindowEventsState } from '../../events/WindowEventsState';
 
 export function OverviewPage() {
@@ -37,13 +38,15 @@ export function OverviewPage() {
       <WindowEventsState state={windowEvents}>
         <JudgeBanner errors={summary.judgeErrors} judgedReads={summary.judgedReads} detail={summary.latestJudgeError} />
         <KpiTiles s={summary} queue={queue} />
-        <section className="row row--top">
-          <div className="row__main">
+        {/* Two independent columns, so a card only moves when the one above it grows. */}
+        <section className="columns">
+          <div className="columns__col">
             <OverviewChart range={range} result={data} fetchedAt={dataUpdatedAt} multiDay={multiDay} />
+            <TopSourcesCard events={events} />
           </div>
-          <div className="row__side">
+          <div className="columns__col">
+            <OutcomesCard events={events} />
             <DetectionsCard s={summary} />
-            <TiersCard s={summary} />
           </div>
         </section>
       </WindowEventsState>

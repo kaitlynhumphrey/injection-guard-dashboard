@@ -162,6 +162,22 @@
 .row__side--wide {
   flex-basis: 380px;
 }
+/* Overview cards in two independent columns (no shared rows), one column when narrow. */
+.columns {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+.columns__col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+@media (max-width: 1100px) {
+  .columns { flex-direction: column; align-items: stretch; }
+}
 /* Header row of an inline panel: title on the left, links and close button on the right. */
 .panel-head {
   display: flex;

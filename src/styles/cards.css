@@ -1,4 +1,4 @@
-/* Cards, KPI tiles, meters, and the signal and tier side cards. */
+/* Cards, KPI tiles, meters, and the Overview side cards (Detections, Top Sources, Outcomes). */
 
 .card {
   background: var(--surface);
@@ -101,30 +101,6 @@
   gap: 8px;
   font-variant-numeric: tabular-nums;
 }
-.tiers {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.tier {
-  padding: 12px 14px;
-  border: 1px solid;
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-}
-.tier__n {
-  font-family: var(--display);
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-.tier__l {
-  font-size: 12.5px;
-  font-weight: 500;
-}
-
 /* Detections card: title with its info tip, and the colour key. */
 .detections__title {
   display: flex;
@@ -148,20 +124,59 @@
   height: 8px;
   border-radius: 50%;
 }
-/* Label/value rows, e.g. Reviewer Decisions. */
-.stat-list {
+
+/* Ranked bar rows (Top Sources, Outcomes): label, bar from the left, count. */
+.bar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  font-size: 13px;
+  gap: 2px;
 }
-.stat-list > div {
-  display: flex;
-  justify-content: space-between;
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) 2.5rem;
+  align-items: center;
   gap: 12px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text);
 }
-.stat-list dd {
-  margin: 0;
+.bar-row--link {
+  text-decoration: none;
+}
+.bar-row--link:hover {
+  background: var(--subtle);
+  color: var(--text);
+}
+.bar-row--parent {
+  font-weight: 600;
+}
+.bar-row__track {
+  display: block;
+  min-width: 0;
+}
+.bar-row__stack {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+}
+.bar-row__stack i {
+  flex: 1 1 0;
+  min-width: 2px;
+}
+.bar-row__stack i:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.bar-row__n {
+  text-align: right;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .bar-row { grid-template-columns: minmax(0, 1fr) 2.5rem; row-gap: 6px; }
+  .bar-row__track { grid-column: 1 / -1; grid-row: 2; }
 }

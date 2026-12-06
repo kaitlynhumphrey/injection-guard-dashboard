@@ -22,3 +22,15 @@ export function sourceLabel(sourceUrl: string | null, tool: string): string {
   }
   return sourceUrl.split('/').pop() || sourceUrl;
 }
+
+/** Coarser than `sourceLabel`, for grouping: the host for URLs, else the same label. */
+export function sourceGroup(sourceUrl: string | null, tool: string): string {
+  if (sourceUrl && /^https?:\/\//i.test(sourceUrl)) {
+    try {
+      return new URL(sourceUrl).host;
+    } catch {
+      // Not a parseable URL: fall back to the label.
+    }
+  }
+  return sourceLabel(sourceUrl, tool);
+}
