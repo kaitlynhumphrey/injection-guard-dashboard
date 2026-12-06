@@ -6,7 +6,6 @@ import { CHART_H, CHART_MARGIN, type YTick } from './chartTheme';
 const RULE_CLASS: Record<YTick['kind'], string> = {
   grid: 'chart-grid',
   baseline: 'chart-baseline',
-  threshold: 'chart-threshold',
 };
 
 interface Props {
@@ -37,7 +36,7 @@ export function ChartFrame({ size, label, yTicks, xTicks, svgProps, background, 
           <g transform={`translate(${CHART_MARGIN.left},${CHART_MARGIN.top})`}>
             {yTicks.map((t) => (
               <g key={t.label}>
-                <line x1={0} x2={plotW} y1={t.pos} y2={t.pos} className={RULE_CLASS[t.kind]} style={t.color ? { stroke: t.color } : undefined} />
+                <line x1={0} x2={plotW} y1={t.pos} y2={t.pos} className={RULE_CLASS[t.kind]} />
                 <text x={-8} y={t.pos} className="chart-label" textAnchor="end" dominantBaseline="middle">{t.label}</text>
               </g>
             ))}

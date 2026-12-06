@@ -5,7 +5,6 @@ import { ChartEventPanel } from './ChartEventPanel';
 import { BucketList } from './BucketList';
 import { ChartCard } from './ChartCard';
 import { CountsChart } from './CountsChart';
-import { DotPlot } from './DotPlot';
 
 interface Props {
   range: TimeRange;
@@ -16,48 +15,34 @@ interface Props {
   multiDay: boolean;
 }
 
-/** The Overview chart card: dot plot or stacked counts, with event details or a bucket's events below. */
+/** The Overview activity card: flagged calls per bucket, with a column's events or one event's details below. */
 export function OverviewChart({ range, result, fetchedAt, multiDay }: Props) {
   const c = useOverviewChart(range, result, fetchedAt);
 
-  const footer =
-    c.events.length === 0 ? null : c.selected ? (
-      <ChartEventPanel
-        event={c.selected}
+  const footer = c.selected ? (
+    <ChartEventPanel
+      event={c.selected}
+      multiDay={multiDay}
+      onClose={c.closeEvent}
+      eventsLink={c.eventLink(c.selected.id)}
+      reviewLink={c.reviewLink(c.selected.id)}
+    />
+  ) : c.bucket ? (
+    <div id="bucket-list">
+      <BucketList
+        bucket={c.bucket}
         multiDay={multiDay}
-        onClose={c.closeEvent}
-        eventsLink={c.eventLink(c.selected.id)}
-        reviewLink={c.reviewLink(c.selected.id)}
+        onSelectEvent={c.openEvent}
+        onClose={c.closeBucket}
+        eventsLink={c.bucketLink(c.bucket)}
       />
-    ) : c.bucket ? (
-      <div id="bucket-list">
-        <BucketList
-          bucket={c.bucket}
-          multiDay={multiDay}
-          onSelectEvent={c.openEvent}
-          onClose={c.closeBucket}
-          eventsLink={c.bucketLink(c.bucket)}
-        />
-      </div>
-    ) : (
-      <p className="muted small chart__hint">
-        {c.chartType === 'dots' ? 'Select an event to view details.' : 'Select a column to list its events.'}
-      </p>
-    );
+    </div>
+  ) : null;
 
   return (
-    <ChartCard type={c.chartType} onType={c.setChartType} footer={footer}>
-      {c.events.length === 0 ? (
-        <div className="empty">No events in this range.</div>
-      ) : c.chartType === 'dots' ? (
-        <DotPlot
-          events={c.events}
-          from={c.from}
-          to={c.to}
-          selectedId={c.selected?.id ?? null}
-          onSelect={c.toggleEvent}
-          loadedFrom={c.loadedFrom}
-        />
+    <ChartCard footer={footer}>
+      {c.flagged.length === 0 ? (
+        <div className="empty empty--sm">No flagged calls in this range.</div>
       ) : (
         <CountsChart
           buckets={c.buckets}

@@ -1,4 +1,4 @@
-/* Overview chart card: legend, chart-type control, SVG marks, tooltips, bucket list, event details. */
+/* Overview activity card: legend, SVG marks, tooltips, bucket list, event details. */
 
 .chart {
   display: flex;
@@ -23,16 +23,13 @@
   border-radius: 2px;
 }
 .chart__title { margin: 0; }
-.legend__dot { border-radius: 50% !important; }
+.legend__range { font-variant-numeric: tabular-nums; opacity: 0.8; }
 .chart-plot { position: relative; width: 100%; min-width: 0; }
 .chart-svg { display: block; overflow: visible; }
 .chart-svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .chart-label { font-size: 11px; fill: var(--muted); font-family: inherit; }
 .chart-grid { stroke: var(--grid); stroke-width: 1; }
 .chart-baseline { stroke: var(--axis); stroke-width: 1; }
-.chart-threshold { stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.7; }
-.chart-dot { stroke: var(--surface); stroke-width: 1.5; }
-.chart-dot-ring { fill: none; stroke: var(--accent); stroke-width: 2; pointer-events: none; }
 .chart-notloaded__fill { fill: var(--subtle); }
 .chart-notloaded__hatch { stroke: var(--border); stroke-width: 2; }
 .chart-notloaded__label { font-size: 12px; font-weight: 600; fill: var(--muted); paint-order: stroke; stroke: var(--subtle); stroke-width: 6px; }
@@ -83,10 +80,6 @@
 }
 .bucket-list__row:hover { background: var(--subtle); }
 .bucket-list__score { font-weight: 600; font-variant-numeric: tabular-nums; }
-.chart__hint {
-  margin: 0;
-  text-align: center;
-}
 .chart__footer {
   padding-top: 20px;
   border-top: 1px solid var(--border);

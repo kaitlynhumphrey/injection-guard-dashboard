@@ -28,7 +28,7 @@ interface Props {
   loadedFrom?: Date | null;
 }
 
-/** Events per time bucket, stacked by tier. For spotting surges in big windows. */
+/** Flagged calls per time bucket, stacked by tier. */
 export function CountsChart({ buckets, stepMin, from, to, selectedStart, onSelect, loadedFrom }: Props) {
   const size = useChartSize();
   const { width, plotW, plotH } = size;
@@ -53,7 +53,7 @@ export function CountsChart({ buckets, stepMin, from, to, selectedStart, onSelec
   return (
     <ChartFrame
       size={size}
-      label={`Events over time, stacked by tier, ${buckets.length} columns. Use the arrow keys to move between columns and Enter to list a column's events.`}
+      label={`Flagged calls over time, stacked by tier, ${buckets.length} columns. Use the arrow keys to move between columns and Enter to list a column's events.`}
       yTicks={yTicks}
       xTicks={timeAxis(start, end, plotW, multiDay, stepMin)}
       svgProps={{ ...nav.keyProps, onPointerLeave: () => nav.setActive(null) }}
@@ -61,7 +61,7 @@ export function CountsChart({ buckets, stepMin, from, to, selectedStart, onSelec
       overlay={
         hot && (
           <ChartTooltip x={CHART_MARGIN.left + (nav.active! + 0.5) * band} y={CHART_MARGIN.top + yOf(hot.total)} width={width}>
-            <div className="chart-tip__value">{hot.total.toLocaleString()} events</div>
+            <div className="chart-tip__value">{hot.total.toLocaleString()} flagged</div>
             <div className="chart-tip__meta">{fmtBucket(hot, multiDay)}</div>
             {loadedFrom && hot.start < loadedFrom && (
               <div className="chart-tip__meta">{hot.end <= loadedFrom ? 'Not loaded (row limit)' : 'Partly loaded (row limit)'}</div>
@@ -78,7 +78,7 @@ export function CountsChart({ buckets, stepMin, from, to, selectedStart, onSelec
       }
       announce={
         hot
-          ? `${fmtBucket(hot, multiDay)}: ${hot.total} events` +
+          ? `${fmtBucket(hot, multiDay)}: ${hot.total} flagged` +
             TIER_ORDER.filter((k) => hot.counts[k]).map((k) => `, ${hot.counts[k]} ${TIERS[k].label}`).join('')
           : ''
       }

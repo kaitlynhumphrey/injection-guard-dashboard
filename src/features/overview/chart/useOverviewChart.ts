@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import type { ChartType } from './chartTheme';
 import { eventPath } from '../../../shared/paths';
 import { toUtcParam, windowOf } from '../../../timeRange/timeRange';
 import { revealElement } from '../../../shared/scroll';
@@ -11,11 +10,12 @@ import { useTimeRangeSearch, useSearchParam } from '../../../shared/useSearchSta
 const MAX_BUCKETS = 48;
 
 /**
- * State for the Overview chart card: the time window as of the last fetch, the chart type (?chart=),
- * the picked event (?event=), the picked bucket, and links to the Events tab.
+ * State for the Overview activity card: the time window as of the last fetch, the flagged calls
+ * bucketed over it, the picked bucket, the picked event (?event=), and links to other tabs.
  */
 export function useOverviewChart(range: TimeRange, result: EventsResult | undefined, fetchedAt: number) {
   const events = useMemo(() => result?.events ?? [], [result]);
+  const flagged = useMemo(() => events.filter((e) => e.score > 0), [events]);
 
   // Rounded up to the minute so the x axis stays steady between polls.
   const now = new Date(Math.ceil(fetchedAt / 60_000) * 60_000);
@@ -25,16 +25,13 @@ export function useOverviewChart(range: TimeRange, result: EventsResult | undefi
   const from = useMemo(() => new Date(fromMs), [fromMs]);
   const to = useMemo(() => new Date(toMs), [toMs]);
 
-  // When the row limit cut the window, the charts shade everything before the oldest loaded event.
+  // When the row limit cut the window, the chart shades everything before the oldest loaded event.
   const loadedFrom = result && result.events.length < result.total ? (events[0]?.at ?? null) : null;
 
-  const [chartParam, setChartParam] = useSearchParam('chart');
-  const chartType: ChartType = chartParam === 'counts' ? 'counts' : 'dots';
-
   const stepMin = chooseStep(from, to, MAX_BUCKETS);
-  const buckets = useMemo(() => bucketize(events, from, to, stepMin), [events, from, to, stepMin]);
+  const buckets = useMemo(() => bucketize(flagged, from, to, stepMin), [flagged, from, to, stepMin]);
   const [bucketStart, setBucketStart] = useState<number | null>(null);
-  const bucket = chartType === 'counts' ? (buckets.find((b) => b.start.getTime() === bucketStart) ?? null) : null;
+  const bucket = buckets.find((b) => b.start.getTime() === bucketStart) ?? null;
 
   // The picked event closes by itself if it leaves the range.
   const [eventParam, setEventParam] = useSearchParam('event');
@@ -43,26 +40,15 @@ export function useOverviewChart(range: TimeRange, result: EventsResult | undefi
   const rangeSearch = useTimeRangeSearch();
 
   return {
-    events,
+    flagged,
     from,
     to,
     loadedFrom,
-    chartType,
-    setChartType: (t: ChartType) => {
-      setBucketStart(null);
-      setChartParam(t === 'counts' ? 'counts' : null);
-    },
     stepMin,
     buckets,
     bucket,
     selected,
-    /** Click on a dot: open it, or close it if it's already open. */
-    toggleEvent: (id: string) => {
-      const opening = id !== selected?.id;
-      setEventParam(opening ? id : null);
-      if (opening) revealElement('chart-detail');
-    },
-    /** Pick from the bucket list: always open. */
+    /** Pick from the bucket list. */
     openEvent: (id: string) => {
       setEventParam(id);
       revealElement('chart-detail');
@@ -81,7 +67,7 @@ export function useOverviewChart(range: TimeRange, result: EventsResult | undefi
     /** The Events tab narrowed to exactly one bucket. A To with seconds is inclusive of that second, so end − 1 s. */
     bucketLink: (b: Bucket) => ({
       pathname: eventPath('events'),
-      search: `?${new URLSearchParams({ range: 'custom', from: toUtcParam(b.start), to: toUtcParam(new Date(b.end.getTime() - 1000)) })}`,
+      search: `?${new URLSearchParams({ range: 'custom', from: toUtcParam(b.start), to: toUtcParam(new Date(b.end.getTime() - 1000)), flagged: '1' })}`,
     }),
   };
 }
