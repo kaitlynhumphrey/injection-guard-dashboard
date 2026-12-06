@@ -38,7 +38,7 @@ export function DecisionButtons({ event }: { event: ScanEvent }) {
     <div className="decide">
       <div className="decide__buttons">
         <button type="button" className="btn btn--primary btn--sm" disabled={busy} onClick={() => run(true)}>
-          <Check /> Approve Once
+          <Check /> Approve
         </button>
         <button type="button" className="btn btn--danger btn--sm" disabled={busy} onClick={() => run(false)}>
           <X /> Deny
