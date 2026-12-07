@@ -54,6 +54,48 @@
   border-radius: 2px;
   background: var(--accent);
 }
+/* The row's select button (in the Source cell) looks like plain text. Its focus ring is drawn on
+   the whole row, inset so the neighbouring rows don't cover it. */
+.table__source {
+  min-width: 0;
+}
+.table__select {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+/* Zero specificity, so .medium / .muted-dark on the button still set its colour. */
+:where(.table__select) {
+  color: inherit;
+}
+.table__select:focus-visible {
+  outline: none;
+}
+.table__row:has(.table__select:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.table-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--border);
+}
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 .table__row--head {
   min-height: 40px;
   border-top: none;
