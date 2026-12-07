@@ -5,6 +5,11 @@
   flex-direction: column;
   gap: 20px;
 }
+/* When the panel's height is capped (sticky on Events), scroll instead of squashing children:
+   the empty gauge track would otherwise shrink to 0. */
+.detail > * {
+  flex-shrink: 0;
+}
 .detail__file {
   font-size: 14px;
   font-weight: 500;

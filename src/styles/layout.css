@@ -144,6 +144,20 @@
 .row__side--wide {
   flex-basis: 380px;
 }
+/* Keeps the side column in view while the main column scrolls. Only when the columns sit side by
+   side (main 560 + side 380 + gap 24, plus page padding and a scrollbar); when stacked it would just
+   add an inner scroll. A panel taller than the viewport scrolls on its own. */
+@media (min-width: 1100px) {
+  .row__side--sticky {
+    position: sticky;
+    top: 24px;
+  }
+  .row__side--sticky > .card {
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
 /* Overview cards in two independent columns (no shared rows), one column when narrow. */
 .columns {
   display: flex;

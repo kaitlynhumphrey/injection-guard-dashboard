@@ -4,7 +4,7 @@ import { useNavigateKeepingSearch, useSearchParam } from '../../shared/useSearch
 import { eventPath } from '../../shared/paths';
 import { useWindowEvents } from '../../events/data/useScanEvents';
 import { useTimeRange } from '../../timeRange/useTimeRange';
-import { isMultiDay, peakEvent } from '../../events/summary';
+import { isMultiDay } from '../../events/summary';
 import { filterEvents, type EventFilters } from './filters';
 import { useCsvExport } from './useCsvExport';
 import { revealElement } from '../../shared/scroll';
@@ -37,7 +37,9 @@ export function EventsPage() {
 
   const { exporting, exportCsv } = useCsvExport(range, filters);
 
-  const selected = events.find((e) => e.id === eventId) ?? peakEvent(events) ?? events[events.length - 1] ?? null;
+  // Only ever show a row the table is showing: the chosen one if it survives the
+  // search and "Flagged only", otherwise the top (newest) visible row.
+  const selected = filtered.find((e) => e.id === eventId) ?? filtered[0] ?? null;
 
   const select = (id: string) => {
     navigate(eventPath('events', id));
@@ -79,7 +81,7 @@ export function EventsPage() {
               multiDay={multiDay}
             />
           </div>
-          <div className="row__side row__side--wide" id="detail">
+          <div className="row__side row__side--wide row__side--sticky" id="detail">
             <EventDetail event={selected} multiDay={multiDay} />
           </div>
         </section>
