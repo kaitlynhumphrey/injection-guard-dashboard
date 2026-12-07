@@ -29,8 +29,8 @@ export function DecisionButtons({ event }: { event: ScanEvent }) {
           ? {
               tone: 'ok',
               text: approve
-                ? `Approved ${event.sourceLabel}. The agent will be told within about 20 seconds and can repeat the call once.`
-                : `Denied ${event.sourceLabel}. The agent will be told within about 20 seconds not to retry.`,
+                ? `Approved ${event.sourceLabel}. The agent can repeat the call once.`
+                : `Denied ${event.sourceLabel}.`,
             }
           : { tone: 'warn', text: `${event.sourceLabel} was already decided by someone else. Nothing changed.` },
       );

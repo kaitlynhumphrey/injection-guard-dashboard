@@ -73,7 +73,6 @@ export function EventFacts({ event }: { event: ScanEvent }) {
     <div className="facts">
       <div><span className="muted">Tool</span><span className="mono">{event.tool}</span></div>
       <div><span className="muted">Agent</span><span className="mono">{event.agent ?? '—'}</span></div>
-      <div><span className="muted">Hook</span><span className="mono">{event.hook}</span></div>
       <div><span className="muted">Outcome</span><span className="mono">{event.outcome}</span></div>
       {event.resolution && (
         <div><span className="muted">Resolution</span><span>{RESOLUTION_LABEL[event.resolution] ?? event.resolution}</span></div>
@@ -85,7 +84,6 @@ export function EventFacts({ event }: { event: ScanEvent }) {
       {event.reviewedAt && <div><span className="muted">Reviewed</span><span>{fmtDateTime(event.reviewedAt)}</span></div>}
       {event.wokenAt && <div><span className="muted">Agent Told</span><span>{fmtDateTime(event.wokenAt)}</span></div>}
       {event.consumedAt && <div><span className="muted">Approval Used</span><span>{fmtDateTime(event.consumedAt)}</span></div>}
-      {event.toolCallId && <div><span className="muted">Tool Call ID</span><span className="mono break">{event.toolCallId}</span></div>}
     </div>
   );
 }
@@ -95,15 +93,15 @@ export function StatusNote({ event }: { event: ScanEvent }) {
   const text = (() => {
     switch (event.queueState) {
       case 'prompting':
-        return 'A chat prompt is open in OpenClaw right now, so it can’t be decided here. It moves to the review queue if nobody answers in chat within 10 minutes.';
+        return 'A chat prompt is open in OpenClaw right now, so it can’t be decided here.';
       case 'approved':
         return event.wokenAt
           ? 'Reviewer approved. The agent has been told and can repeat the call once.'
-          : 'Reviewer approved. The plugin will tell the agent within about 20 seconds.';
+          : 'Reviewer approved.';
       case 'denied':
         return event.wokenAt
           ? 'Reviewer denied. The agent has been told not to retry.'
-          : 'Reviewer denied. The plugin will tell the agent within about 20 seconds.';
+          : 'Reviewer denied.';
       case 'consumed':
         return 'Approved by a reviewer, and the call ran.';
       case 'answered':
