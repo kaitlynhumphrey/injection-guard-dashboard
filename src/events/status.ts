@@ -37,7 +37,7 @@ export function statusOf(e: ScanEvent): Status {
         ? { label: 'Denied in chat', color: RED, icon: 'x' }
         : e.resolution === 'allow-once' || e.resolution === 'allow-always'
           ? { label: 'Allowed in chat', color: GREEN, icon: 'check' }
-          : { label: 'Answered in chat', color: AMBER, icon: 'chat' };
+          : { label: 'Answered in chat', color: INFO, icon: 'chat' };
   }
   // queue_state null: never asked, or a chat prompt that expired/cancelled before queueing.
   if (e.resolution === 'timeout') return { label: 'Prompt expired', color: RED, icon: 'clock' };

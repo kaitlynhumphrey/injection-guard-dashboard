@@ -52,7 +52,7 @@ export function SignalBreakdown({ event, grid = false }: { event: ScanEvent; gri
     <div key={`${sg.id}-${i}`} className="breakdown">
       <div className="breakdown__row">
         <span className="mono strong">{sg.id}</span>
-        <span className="mono strong accent">+{sg.points}</span>
+        <span className="mono strong text-2">+{sg.points}</span>
       </div>
       <div className="muted-dark small break-word">{sg.description}</div>
       <div className="muted xsmall">{sg.kind}{sg.category && ` · ${sg.category}`} · origin {sg.origin}</div>

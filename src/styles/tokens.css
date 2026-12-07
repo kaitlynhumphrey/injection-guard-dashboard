@@ -55,22 +55,26 @@
   --tier-ask-bg: #fefce8;
   --tier-ask-bd: #fde68a;
   --tier-ask-bar: #f59e0b;
-  --tier-clean-fg: #15803d;
-  --tier-clean-bg: #f0fdf4;
-  --tier-clean-bd: #bbf7d0;
-  --tier-clean-bar: #15803d;
+  /* Clean is neutral grey everywhere (pill, meters, charts), so it never competes with the risk
+     tiers. Green is kept for outcomes ("Allowed", "Approved"), not for scores. */
+  --tier-clean-fg: #475467;
+  --tier-clean-bg: #f2f4f7;
+  --tier-clean-bd: #d0d5dd;
+  --tier-clean-bar: var(--chart-clean);
   --chart-clean: #98a2b3; /* recessive grey for clean events */
 
-  /* Row status (statusOf) */
+  /* Row status (statusOf). -info is its own indigo, not the teal accent, so a status never reads
+     as a link or a selection. */
   --status-ok: #15803d;
   --status-bad: #b91c1c;
   --status-wait: #b45309;
-  --status-info: var(--accent);
+  --status-info: #4338ca;
 
-  /* Signal kinds (DetectionsCard): blue rule, magenta flag, orange judge. Every signal is bad news, so no
-     green-leaning hue, and none matches a tier colour. Validated as a set for colour-vision
-     separation in both themes; re-run the check if you change one. */
-  --signal-judge: #ea580c;
+  /* Signal kinds (DetectionsCard): blue rule, magenta flag, slate judge. Every signal is bad news,
+     so no green-leaning hue, and none matches a tier colour or the teal accent. Validated as a set
+     for colour-vision separation (Machado protan/deutan/tritan, OKLab distance) against each other,
+     the tier bars and the accent, in both themes; re-run the check if you change one. */
+  --signal-judge: #475569;
   --signal-flag: #a21caf;
   --signal-rule: #2563eb;
 
@@ -148,17 +152,17 @@
   --tier-ask-bg: rgb(245 158 11 / 0.12);
   --tier-ask-bd: rgb(245 158 11 / 0.3);
   --tier-ask-bar: #fcd34d;
-  --tier-clean-fg: #86efac;
-  --tier-clean-bg: rgb(34 197 94 / 0.1);
-  --tier-clean-bd: rgb(34 197 94 / 0.26);
-  --tier-clean-bar: #4ade80;
+  --tier-clean-fg: #c6cedb;
+  --tier-clean-bg: rgb(148 163 184 / 0.12);
+  --tier-clean-bd: rgb(148 163 184 / 0.28);
   --chart-clean: #66728a; /* ≥ 3:1 on --surface; tier bars validated for CVD separation */
 
   --status-ok: #4ade80;
   --status-bad: #f87171;
   --status-wait: #fbbf24;
+  --status-info: #a5b4fc;
 
-  --signal-judge: #e06a22;
+  --signal-judge: #94a3b8;
   --signal-flag: #c24bb8;
   --signal-rule: #3d8bf2;
 

@@ -64,8 +64,8 @@ button {
 .medium {
   font-weight: 500;
 }
-.accent {
-  color: var(--accent);
+.text-2 {
+  color: var(--text-2);
 }
 .small {
   font-size: 13px;
