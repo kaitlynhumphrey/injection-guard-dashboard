@@ -81,12 +81,6 @@ export function DecisionButtons({ event }: { event: ScanEvent }) {
           </button>
         </div>
       )}
-      {!confirming && (
-        <p className="decide__help">
-          <strong>Approve</strong> lets the agent repeat this exact call <strong>once</strong>. If the file or page has
-          changed since, the plugin scans it again and may queue it again.
-        </p>
-      )}
     </div>
   );
 }

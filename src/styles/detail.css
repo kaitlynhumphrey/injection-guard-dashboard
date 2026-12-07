@@ -182,10 +182,6 @@
 .btn--confirm-critical:hover:not(:disabled) {
   background: color-mix(in srgb, var(--tier-critical-fg) 85%, var(--text));
 }
-.decide__help {
-  font-size: 13.5px;
-  color: var(--muted);
-}
 .detail__status {
   font-size: 15px;
 }
