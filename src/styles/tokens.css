@@ -112,10 +112,11 @@
   --radius-sm: 8px;
 }
 
-/* Dark theme: redefines tokens only. The four chart bars keep the hues and saturation of the
-   Tailwind-400 family (yellow, orange, red; the green leans teal) but are toned down and spread
-   in OKLCH lightness (yellow 0.84, orange 0.71, green 0.65, red 0.59), so stacked neighbours stay apart
-   for colour-blind viewers. Block stays ≥ 3:1 on --surface. */
+/* Dark theme: redefines tokens only. The four chart bars (teal-green, gold, orange, crimson) sit
+   in the dark-surface fill band (OKLCH L 0.48-0.70) with moderate chroma, except Warning's gold
+   at L 0.80: yellow turns olive any darker. Validated as a stack (adjacent pairs): normal-vision
+   ΔE ≥ 16, colour-blind ΔE ≥ 11 (OKLab ×100, Machado), all ≥ 3:1 on --surface. Re-run the check
+   if you change one. */
 :root[data-theme='dark'] {
   color-scheme: dark;
 
@@ -152,20 +153,20 @@
   --tier-blocked-fg: #fca5a5;
   --tier-blocked-bg: rgb(239 68 68 / 0.12);
   --tier-blocked-bd: rgb(239 68 68 / 0.3);
-  --tier-blocked-bar: #d73d44;
+  --tier-blocked-bar: #c4334f;
   --tier-critical-fg: #fdba74;
   --tier-critical-bg: rgb(249 115 22 / 0.12);
   --tier-critical-bd: rgb(249 115 22 / 0.3);
-  --tier-critical-bar: #eb822a;
+  --tier-critical-bar: #e8743a;
   --tier-ask-fg: #fcd34d;
   --tier-ask-bg: rgb(245 158 11 / 0.12);
   --tier-ask-bd: rgb(245 158 11 / 0.3);
-  --tier-ask-bar: #efc643;
+  --tier-ask-bar: #d9bc4a;
   --tier-clean-fg: #c6cedb;
   --tier-clean-bg: rgb(148 163 184 / 0.12);
   --tier-clean-bd: rgb(148 163 184 / 0.28);
   --chart-clean: #66728a; /* neutral Outcomes rows, ≥ 3:1 on --surface */
-  --chart-ok: #0baa6b; /* teal-leaning green beside the aqua accent; --status-ok stays bright for text */
+  --chart-ok: #2b9c71; /* teal-leaning green beside the aqua accent; --status-ok stays bright for text */
 
   --status-ok: #4ade80;
   --status-bad: #f87171;
