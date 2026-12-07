@@ -7,7 +7,24 @@ export function topRule(ev: ScanEvent): string {
 
 type StatusIcon = 'x' | 'check' | 'clock' | 'shield' | 'chat';
 
+export type StatusKey =
+  | 'needs-review'
+  | 'asking'
+  | 'approved'
+  | 'ran'
+  | 'denied-review'
+  | 'allowed-chat'
+  | 'denied-chat'
+  | 'answered-chat'
+  | 'expired'
+  | 'cancelled'
+  | 'blocked'
+  | 'pending'
+  | 'allowed';
+
 export interface Status {
+  /** Stable id, e.g. for the Events Status filter and its URL param. */
+  key: StatusKey;
   label: string;
   color: string;
   icon: StatusIcon;
@@ -19,30 +36,49 @@ const RED = 'var(--status-bad)';
 const AMBER = 'var(--status-wait)';
 const INFO = 'var(--status-info)';
 
+const s = (key: StatusKey, label: string, color: string, icon: StatusIcon): Status => ({ key, label, color, icon });
+
+/** Every row status, in the order the Status filter lists them. */
+export const STATUSES: Record<StatusKey, Status> = {
+  'needs-review': s('needs-review', 'Needs review', AMBER, 'clock'),
+  asking: s('asking', 'Asking in chat', INFO, 'chat'),
+  approved: s('approved', 'Approved', GREEN, 'check'),
+  ran: s('ran', 'Approved, ran', GREEN, 'check'),
+  'denied-review': s('denied-review', 'Denied (review)', RED, 'x'),
+  'allowed-chat': s('allowed-chat', 'Allowed in chat', GREEN, 'check'),
+  'denied-chat': s('denied-chat', 'Denied in chat', RED, 'x'),
+  'answered-chat': s('answered-chat', 'Answered in chat', INFO, 'chat'),
+  expired: s('expired', 'Prompt expired', RED, 'clock'),
+  cancelled: s('cancelled', 'Cancelled', RED, 'x'),
+  blocked: s('blocked', 'Blocked', RED, 'shield'),
+  pending: s('pending', 'Pending', AMBER, 'clock'),
+  allowed: s('allowed', 'Allowed', GREEN, 'check'),
+};
+
 /** One human-readable status per row, from queue_state / outcome / resolution (DASHBOARD.md §5). */
 export function statusOf(e: ScanEvent): Status {
   switch (e.queueState) {
     case 'pending':
-      return { label: 'Needs review', color: AMBER, icon: 'clock' };
+      return STATUSES['needs-review'];
     case 'prompting':
-      return { label: 'Asking in chat', color: INFO, icon: 'chat' };
+      return STATUSES.asking;
     case 'approved':
-      return { label: 'Approved', color: GREEN, icon: 'check' };
+      return STATUSES.approved;
     case 'denied':
-      return { label: 'Denied (review)', color: RED, icon: 'x' };
+      return STATUSES['denied-review'];
     case 'consumed':
-      return { label: 'Approved, ran', color: GREEN, icon: 'check' };
+      return STATUSES.ran;
     case 'answered':
       return e.resolution === 'deny'
-        ? { label: 'Denied in chat', color: RED, icon: 'x' }
+        ? STATUSES['denied-chat']
         : e.resolution === 'allow-once' || e.resolution === 'allow-always'
-          ? { label: 'Allowed in chat', color: GREEN, icon: 'check' }
-          : { label: 'Answered in chat', color: INFO, icon: 'chat' };
+          ? STATUSES['allowed-chat']
+          : STATUSES['answered-chat'];
   }
   // queue_state null: never asked, or a chat prompt that expired/cancelled before queueing.
-  if (e.resolution === 'timeout') return { label: 'Prompt expired', color: RED, icon: 'clock' };
-  if (e.resolution === 'cancelled') return { label: 'Cancelled', color: RED, icon: 'x' };
-  if (e.outcome === 'blocked') return { label: 'Blocked', color: RED, icon: 'shield' };
-  if (e.outcome === 'pending') return { label: 'Pending', color: AMBER, icon: 'clock' };
-  return { label: 'Allowed', color: GREEN, icon: 'check' };
+  if (e.resolution === 'timeout') return STATUSES.expired;
+  if (e.resolution === 'cancelled') return STATUSES.cancelled;
+  if (e.outcome === 'blocked') return STATUSES.blocked;
+  if (e.outcome === 'pending') return STATUSES.pending;
+  return STATUSES.allowed;
 }
