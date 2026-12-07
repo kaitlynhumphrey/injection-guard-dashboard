@@ -46,8 +46,20 @@
 .qitem:first-child {
   border-top: none;
 }
+/* The open entry gets a neutral grey fill as one region, so it reads as a unit, set apart from
+   the entries below it. Its inner boxes switch from grey to white cards so they don't blur into
+   the fill. */
 .qitem--on {
-  background: color-mix(in srgb, var(--subtle) 50%, transparent);
+  background: var(--open-fill);
+}
+.qitem--on .payload,
+.qitem--on .payload-empty,
+.qitem--on .breakdown {
+  background: var(--surface);
+}
+.qitem--on .decide {
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 .qitem__head {
   width: 100%;

@@ -14,6 +14,7 @@
   --surface: #ffffff; /* cards, popovers, inputs */
   --inset: #f7f9fc; /* boxes inside a card: payloads, decision area */
   --subtle: #eef1f6; /* hover fill, segmented-control track */
+  --open-fill: #f2f4f8; /* expanded Review Queue entry: between --subtle and the surface */
   --track: #e6eaf1; /* meter and gauge tracks */
   --border: #e0e5ee;
   --border-strong: #cdd4e0; /* hovered card, input borders */
@@ -110,6 +111,7 @@
   --surface: #161f33;
   --inset: #0d1424;
   --subtle: #1b253a;
+  --open-fill: var(--subtle);
   --track: #232e45;
   --border: #232e45;
   --border-strong: #2f3b56;
