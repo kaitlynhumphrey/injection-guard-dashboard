@@ -66,11 +66,6 @@
   --status-wait: #b45309;
   --status-info: var(--accent);
 
-  /* Connection dot (Header) */
-  --conn-demo: #98a2b3;
-  --conn-error: #dc2626;
-  --conn-ok: #16a34a;
-
   /* Signal kinds (DetectionsCard): blue rule, magenta flag, orange judge. Every signal is bad news, so no
      green-leaning hue, and none matches a tier colour. Validated as a set for colour-vision
      separation in both themes; re-run the check if you change one. */
@@ -160,10 +155,6 @@
   --status-ok: #4ade80;
   --status-bad: #f87171;
   --status-wait: #fbbf24;
-
-  --conn-demo: #66728a;
-  --conn-error: #f87171;
-  --conn-ok: #4ade80;
 
   --signal-judge: #e06a22;
   --signal-flag: #c24bb8;

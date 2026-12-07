@@ -78,9 +78,3 @@ export function isMultiDay(events: ScanEvent[]): boolean {
   if (events.length < 2) return false;
   return events[0].at.toDateString() !== events[events.length - 1].at.toDateString();
 }
-
-/** The agent on the newest event. */
-export function latestAgent(events: ScanEvent[]): string | null {
-  const latest = events.reduce<ScanEvent | null>((a, b) => (!a || b.at > a.at ? b : a), null);
-  return latest?.agent ?? null;
-}

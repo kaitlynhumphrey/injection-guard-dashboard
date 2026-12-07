@@ -67,24 +67,6 @@
   font-size: 13px;
   color: var(--muted);
 }
-.topbar__agent .mono {
-  color: var(--text);
-}
-.topbar__sep {
-  width: 1px;
-  height: 20px;
-  background: var(--border);
-}
-.conn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
 
 /* Account menu (AccountMenu.tsx) */
 .account {

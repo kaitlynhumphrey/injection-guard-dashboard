@@ -4,20 +4,11 @@ import { ShieldCheck } from '../shared/ui/Icons';
 import { AccountMenu } from './AccountMenu';
 
 interface Props {
-  live: boolean;
-  error: boolean;
-  agent: string | null;
   email: string | null;
   pending: number;
 }
 
-export function Header({ live, error, agent, email, pending }: Props) {
-  const status = !live
-    ? { color: 'var(--conn-demo)', text: 'Demo data (no Supabase keys)' }
-    : error
-      ? { color: 'var(--conn-error)', text: 'Supabase error' }
-      : { color: 'var(--conn-ok)', text: 'Connected' };
-
+export function Header({ email, pending }: Props) {
   // Carry the time window (e.g. ?range=7d) across tabs.
   const search = useTimeRangeSearch();
   const nav = [
@@ -54,16 +45,6 @@ export function Header({ live, error, agent, email, pending }: Props) {
           ))}
         </nav>
         <div className="topbar__meta">
-          <span className="conn">
-            <span className="dot" style={{ background: status.color }} />
-            {status.text}
-          </span>
-          {agent && (
-            <span className="topbar__agent">
-              Agent <span className="mono">{agent}</span>
-            </span>
-          )}
-          <span className="topbar__sep" aria-hidden />
           <AccountMenu email={email} />
         </div>
       </div>

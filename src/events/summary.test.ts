@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isMultiDay, latestAgent, summarize } from './summary';
+import { isMultiDay, summarize } from './summary';
 import { makeEvent, makeSignal } from '../test/makeEvent';
 
 const judgeErr = (description: string) => makeSignal({ id: 'JUDGE-ERR', kind: 'judge', category: 'llm_judge', points: 30, description });
@@ -64,12 +64,9 @@ describe('summarize', () => {
   });
 });
 
-describe('isMultiDay and latestAgent', () => {
+describe('isMultiDay', () => {
   it('detects windows that span several days', () => {
     expect(isMultiDay(events.slice(0, 2))).toBe(false);
     expect(isMultiDay([events[0], makeEvent({ at: new Date('2026-11-15T09:00:00') })])).toBe(true);
-  });
-  it('takes the agent from the newest event', () => {
-    expect(latestAgent(events)).toBe('main');
   });
 });
