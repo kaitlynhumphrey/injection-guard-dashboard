@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { fetchAllEvents } from './exportEvents';
 import { filterEvents, type EventFilters } from './filters';
 import { downloadText, toCsv } from './csv';
-import { useReviewerEmails } from '../../events/data/useReviewers';
+import { reviewerLabel, useReviewerEmails } from '../../events/data/useReviewers';
 import { timeRangeSlug, type TimeRange } from '../../timeRange/timeRange';
 import { useNotice } from '../../shared/notice';
 
@@ -19,7 +19,7 @@ export function useCsvExport(range: TimeRange, filters: EventFilters) {
     setExporting(true);
     try {
       const { events: all, expected } = await fetchAllEvents(range);
-      const rows = filterEvents(all, filters).reverse(); // newest first, like the table
+      const rows = filterEvents(all, filters, (id) => reviewerLabel(id, reviewers)).reverse(); // newest first, like the table
       downloadText(`injection-guard_${timeRangeSlug(range)}.csv`, toCsv(rows, reviewers));
       if (all.length < expected) {
         onNotice({

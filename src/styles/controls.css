@@ -1,4 +1,4 @@
-/* Form controls and buttons: buttons, popovers and menus, the time range picker, segmented control, search, checkboxes. */
+/* Form controls and buttons: buttons, popovers and menus, the time range picker, segmented control, search, checkboxes, toggle and link buttons. */
 
 /* ---- Buttons. Primary is neutral (near-black, or near-white in dark); colour is kept for status. */
 .btn {
@@ -234,7 +234,7 @@
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
 }
 
-/* ---- Search and checkbox (EventsTable) */
+/* ---- Search (EventsTable) */
 .search {
   display: flex;
   align-items: center;
@@ -263,20 +263,58 @@
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
-.check {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-2);
-  cursor: pointer;
-}
-.check input {
+/* Checkbox drawn from tokens, so it sits dark on dark surfaces instead of the browser's light box. */
+.checkbox {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: var(--primary);
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  background: var(--inset);
+  cursor: pointer;
+}
+.checkbox:checked {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.checkbox:checked::before {
+  content: '';
+  width: 9px;
+  height: 5px;
+  border: solid var(--primary-fg);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.checkbox:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* An on/off button, e.g. Flagged. */
+.toggle-btn[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.toggle-btn[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+/* A button that looks like a link. */
+.link-btn {
+  padding: 4px 6px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.link-btn:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
 /* ---- Info tip (shared/ui/InfoTip.tsx): ⓘ button with a tooltip */

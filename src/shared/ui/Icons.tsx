@@ -45,6 +45,12 @@ export const X = ({ size = 14, color = 'currentColor' }: P) => (
   </svg>
 );
 
+export const Plus = ({ size = 15, color = 'currentColor' }: P) => (
+  <svg {...base(size)} stroke={color}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
 export const Check = ({ size = 14, color = 'currentColor' }: P) => (
   <svg {...base(size)} stroke={color} strokeWidth={2.5}>
     <path d="M5 12l5 5L20 7" />

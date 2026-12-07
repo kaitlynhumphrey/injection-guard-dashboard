@@ -145,3 +145,184 @@
   font-size: 12px;
   color: var(--muted);
 }
+
+/* ---- Filters (EventsTable, FilterPanel) */
+/* The filter panel hangs below the card's edge when the table is short, so don't clip it. */
+.table-card--filters {
+  position: relative;
+  overflow: visible;
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text);
+  overflow: hidden;
+}
+.chip__label,
+.chip__edit {
+  padding: 4px 4px 4px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip__edit,
+.chip__remove {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.chip__key {
+  color: var(--accent);
+  font-weight: 500;
+}
+.chip__remove {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  padding: 0 10px 0 6px;
+  color: var(--muted);
+}
+.chip__edit:hover,
+.chip__remove:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+}
+/* Column header that opens its filter: changes colour on hover and when its filter is on. */
+.th-btn {
+  margin-left: -8px;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.th-btn:hover,
+.th-btn[aria-expanded='true'] {
+  background: var(--subtle);
+  color: var(--text);
+}
+.th-btn--on,
+.th-btn--on:hover {
+  color: var(--accent);
+  font-weight: 600;
+}
+.filter-pop {
+  max-width: calc(100vw - 32px);
+}
+.filter-pop .menu {
+  flex: 1;
+  min-width: 0;
+}
+.filter-pop__summary {
+  max-width: 55%;
+  font-size: 12px;
+  color: var(--accent);
+}
+.filter-pop__list {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.filter-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.filter-opt:hover {
+  background: var(--subtle);
+}
+.filter-opt__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+.filter-opt__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.filter-opt__sub,
+.filter-opt__count {
+  font-size: 12px;
+  color: var(--muted);
+}
+.filter-opt__count {
+  font-variant-numeric: tabular-nums;
+}
+.filter-pop__field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 4px 6px;
+}
+.filter-pop__field .menu__label {
+  padding: 6px 6px 4px;
+}
+.filter-pop .input {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  background: var(--inset);
+  color: var(--text);
+  font-size: 13px;
+}
+.filter-pop .input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.filter-pop__range {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+.filter-pop__dash {
+  padding-bottom: 14px;
+  color: var(--muted);
+}
+.filter-pop__hint {
+  padding: 0 10px 6px;
+  font-size: 12px;
+  color: var(--danger);
+}
+.filter-pop__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 10px 6px;
+}
+.filter-pop__foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
