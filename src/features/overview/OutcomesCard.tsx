@@ -1,12 +1,14 @@
 import { useMemo } from 'react';
+import { TIERS } from '../../events/tiers';
 import type { ScanEvent } from '../../events/types';
 import { outcomeTree, type OutcomeNode, type Tone } from './outcomes';
 
 const TONE_FILL: Record<Tone, string> = {
-  ok: 'var(--status-ok)',
+  ok: 'var(--chart-ok)',
   bad: 'var(--status-bad)',
   wait: 'var(--status-wait)',
   neutral: 'var(--chart-clean)',
+  blocked: TIERS.blocked.bar,
 };
 const INDENT_PX = 16;
 

@@ -18,9 +18,6 @@
   flex: 1 1 360px;
   color: var(--warn-fg);
 }
-.banner__detail {
-  color: var(--warn-fg-2);
-}
 .banner--error {
   background: var(--error-bg);
   border-color: var(--error-bd);

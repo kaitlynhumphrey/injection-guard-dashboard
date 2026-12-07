@@ -16,8 +16,6 @@ export interface Summary {
   peak: ScanEvent | null;
   judgeErrors: number;
   judgeErrorPoints: number | null;
-  judgedReads: number;
-  latestJudgeError: string | null;
   signals: SignalCount[];
   tiers: Record<TierKey, number>;
   reviews: { approved: number; consumed: number; denied: number };
@@ -30,15 +28,12 @@ export function summarize(events: ScanEvent[]): Summary {
   const sig = new Map<string, SignalCount>();
   let judgeErrors = 0;
   let judgeErrorPoints: number | null = null;
-  let judgedReads = 0;
-  let latestJudgeError: { at: number; desc: string } | null = null;
 
   for (const e of events) {
     tiers[tierOf(e.score).key]++;
     if (e.queueState === 'approved' || e.queueState === 'consumed' || e.queueState === 'denied') {
       reviews[e.queueState]++;
     }
-    if (e.signals.some((s) => s.kind === 'judge')) judgedReads++;
     for (const s of e.signals) {
       const c = sig.get(s.id) ?? { id: s.id, category: s.category, kind: s.kind, count: 0 };
       c.count++;
@@ -46,8 +41,6 @@ export function summarize(events: ScanEvent[]): Summary {
       if (s.id === 'JUDGE-ERR') {
         judgeErrors++;
         judgeErrorPoints ??= s.points;
-        const at = e.at.getTime();
-        if (!latestJudgeError || at > latestJudgeError.at) latestJudgeError = { at, desc: s.description };
       }
     }
   }
@@ -60,8 +53,6 @@ export function summarize(events: ScanEvent[]): Summary {
     peak: peakEvent(events),
     judgeErrors,
     judgeErrorPoints,
-    judgedReads,
-    latestJudgeError: latestJudgeError?.desc ?? null,
     signals: [...sig.values()].sort((a, b) => b.count - a.count),
     tiers,
     reviews,

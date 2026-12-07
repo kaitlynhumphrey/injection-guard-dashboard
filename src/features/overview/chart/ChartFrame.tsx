@@ -1,7 +1,7 @@
 import type { ReactNode, SVGProps } from 'react';
 import type { ChartSize } from './useChartSize';
 import type { XTick } from './timeScale';
-import { CHART_H, CHART_MARGIN, type YTick } from './chartTheme';
+import { CHART_MARGIN, type YTick } from './chartTheme';
 
 const RULE_CLASS: Record<YTick['kind'], string> = {
   grid: 'chart-grid',
@@ -28,11 +28,11 @@ interface Props {
 
 /** The shared chart scaffold: focusable SVG, gridlines with y labels, time labels, tooltip layer. */
 export function ChartFrame({ size, label, yTicks, xTicks, svgProps, background, overlay, announce, children }: Props) {
-  const { ref, width, plotW, plotH } = size;
+  const { ref, width, height, plotW, plotH } = size;
   return (
     <div ref={ref} className="chart-plot">
       {width > 0 && (
-        <svg width={width} height={CHART_H} className="chart-svg" role="group" tabIndex={0} aria-label={label} {...svgProps}>
+        <svg width={width} height={height} className="chart-svg" role="group" tabIndex={0} aria-label={label} {...svgProps}>
           <g transform={`translate(${CHART_MARGIN.left},${CHART_MARGIN.top})`}>
             {yTicks.map((t) => (
               <g key={t.label}>

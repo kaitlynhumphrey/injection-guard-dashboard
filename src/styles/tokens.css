@@ -17,7 +17,8 @@
   --open-fill: #f2f4f8; /* expanded Review Queue entry: between --subtle and the surface */
   --track: #e6eaf1; /* meter and gauge tracks */
   --border: #e0e5ee;
-  --border-strong: #cdd4e0; /* hovered card, input borders */
+  --border-strong: #cdd4e0; /* hovered card and avatar */
+  --input-border: #7d8799; /* text fields and search: ≥ 3:1 on --surface and --bg (WCAG 1.4.11) */
   --axis: #cdd4e0; /* chart baseline */
   --grid: #e9edf3; /* chart gridlines */
   --text: #101828;
@@ -42,26 +43,31 @@
   --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.05);
   --shadow-pop: 0 12px 32px -10px rgb(16 24 40 / 0.22), 0 2px 6px rgb(16 24 40 / 0.06);
 
-  /* Risk tiers (src/events/tiers.ts). -bar is also the chart colour. */
+  /* Risk tiers (src/events/tiers.ts). -bar is also the chart colour. Bars step in lightness
+     (Warning lightest, Block darkest) so that stacked neighbours differ in luminance (at least
+     about 1.7:1), not only in hue, and stay apart under protan, deutan and tritan simulation
+     (Machado, OKLab distance) in both themes. Warning is below 3:1 on white by design; its count is always given
+     in text too (tooltip, bucket list, screen-reader text). Re-run the check if you change any. */
   --tier-blocked-fg: #b91c1c;
   --tier-blocked-bg: #fef2f2;
   --tier-blocked-bd: #fecaca;
-  --tier-blocked-bar: #991b1b;
+  --tier-blocked-bar: #741b1b;
   --tier-critical-fg: #c2410c;
   --tier-critical-bg: #fff7ed;
   --tier-critical-bd: #fed7aa;
-  --tier-critical-bar: #ea580c;
+  --tier-critical-bar: #e2590f;
   --tier-ask-fg: #a16207;
   --tier-ask-bg: #fefce8;
   --tier-ask-bd: #fde68a;
   --tier-ask-bar: #f59e0b;
-  /* Clean is neutral grey everywhere (pill, meters, charts), so it never competes with the risk
-     tiers. Green is kept for outcomes ("Allowed", "Approved"), not for scores. */
+  /* Clean bars (meters, charts) use the Allowed green, so the Activity chart and the Outcomes card
+     agree; the Clean pill stays neutral grey. */
   --tier-clean-fg: #475467;
   --tier-clean-bg: #f2f4f7;
   --tier-clean-bd: #d0d5dd;
-  --tier-clean-bar: var(--chart-clean);
-  --chart-clean: #98a2b3; /* recessive grey for clean events */
+  --tier-clean-bar: var(--chart-ok);
+  --chart-clean: #8a94a6; /* recessive grey: neutral Outcomes rows, ≥ 3:1 on --surface */
+  --chart-ok: var(--status-ok); /* green bars: Clean tier and the Outcomes "Allowed" rows */
 
   /* Row status (statusOf). -info is its own indigo, not the teal accent, so a status never reads
      as a link or a selection. */
@@ -106,8 +112,10 @@
   --radius-sm: 8px;
 }
 
-/* Dark theme: redefines tokens only. Tier bars step in lightness (blocked darkest, warning
-   lightest) so adjacent tiers stay distinct for colour-blind viewers, as in the light theme. */
+/* Dark theme: redefines tokens only. The four chart bars keep the hues and saturation of the
+   Tailwind-400 family (yellow, orange, red; the green leans teal) but are toned down and spread
+   in OKLCH lightness (yellow 0.84, orange 0.71, green 0.65, red 0.59), so stacked neighbours stay apart
+   for colour-blind viewers. Block stays ≥ 3:1 on --surface. */
 :root[data-theme='dark'] {
   color-scheme: dark;
 
@@ -119,6 +127,7 @@
   --track: #232e45;
   --border: #232e45;
   --border-strong: #2f3b56;
+  --input-border: #5f6c88;
   --axis: #34415c;
   --grid: #1c2639;
   --text: #e9edf4;
@@ -143,19 +152,20 @@
   --tier-blocked-fg: #fca5a5;
   --tier-blocked-bg: rgb(239 68 68 / 0.12);
   --tier-blocked-bd: rgb(239 68 68 / 0.3);
-  --tier-blocked-bar: #e5484d;
+  --tier-blocked-bar: #d73d44;
   --tier-critical-fg: #fdba74;
   --tier-critical-bg: rgb(249 115 22 / 0.12);
   --tier-critical-bd: rgb(249 115 22 / 0.3);
-  --tier-critical-bar: #fb923c;
+  --tier-critical-bar: #eb822a;
   --tier-ask-fg: #fcd34d;
   --tier-ask-bg: rgb(245 158 11 / 0.12);
   --tier-ask-bd: rgb(245 158 11 / 0.3);
-  --tier-ask-bar: #fcd34d;
+  --tier-ask-bar: #efc643;
   --tier-clean-fg: #c6cedb;
   --tier-clean-bg: rgb(148 163 184 / 0.12);
   --tier-clean-bd: rgb(148 163 184 / 0.28);
-  --chart-clean: #66728a; /* ≥ 3:1 on --surface; tier bars validated for CVD separation */
+  --chart-clean: #66728a; /* neutral Outcomes rows, ≥ 3:1 on --surface */
+  --chart-ok: #0baa6b; /* teal-leaning green beside the aqua accent; --status-ok stays bright for text */
 
   --status-ok: #4ade80;
   --status-bad: #f87171;

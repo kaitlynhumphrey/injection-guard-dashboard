@@ -67,7 +67,7 @@ export function EventsPage() {
         }
       />
 
-      <WindowEventsState state={windowEvents} exportHint>
+      <WindowEventsState state={windowEvents}>
         <section className="row row--top">
           <div className="row__main">
             <EventsTable

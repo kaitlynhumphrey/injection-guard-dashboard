@@ -9,7 +9,7 @@ interface Props {
   children: ReactNode;
 }
 
-/** A page-level message above the content: row limit, judge failures, load errors. */
+/** A page-level message above the content. Only the load error uses it now. */
 export function Banner({ tone = 'warn', icon = false, children }: Props) {
   return (
     <div role={tone === 'error' ? 'alert' : 'status'} className={tone === 'error' ? 'banner banner--error' : 'banner'}>

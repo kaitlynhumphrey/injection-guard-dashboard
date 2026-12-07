@@ -1,8 +1,8 @@
 import { statusOf } from '../../events/status';
-import { tierOf, type TierKey } from '../../events/tiers';
 import type { QueueState, ScanEvent } from '../../events/types';
 
-export type Tone = 'ok' | 'bad' | 'wait' | 'neutral';
+/** 'blocked' is the Block tier's colour, so the Blocked row matches the Activity chart. */
+export type Tone = 'ok' | 'bad' | 'wait' | 'neutral' | 'blocked';
 
 export interface OutcomeNode {
   key: string;
@@ -17,9 +17,9 @@ const TONE_OF_STATUS: Record<string, Tone> = {
   'var(--status-bad)': 'bad',
   'var(--status-wait)': 'wait',
 };
-const TONE_ORDER: Tone[] = ['ok', 'bad', 'wait', 'neutral'];
+const TONE_ORDER: Tone[] = ['ok', 'bad', 'blocked', 'wait', 'neutral'];
 
-/** Where an asked call was settled (DASHBOARD.md §5). Null queue_state: expired or cancelled before queueing. */
+/** Where an asked call was settled (DASHBOARD.md §5). Null queue_state: expired, cancelled or still open before queueing. */
 const CHANNELS: { key: string; label: string; states: (QueueState | null)[] }[] = [
   { key: 'chat', label: 'Chat', states: ['prompting', 'answered'] },
   { key: 'review', label: 'Review queue', states: ['pending', 'approved', 'denied', 'consumed'] },
@@ -45,20 +45,30 @@ function byStatus(parent: string, events: ScanEvent[]): OutcomeNode[] {
 }
 
 /**
- * What happened to the flagged calls (score > 0): allowed without asking (below 30), asked, or
- * blocked outright (90+). Asked calls split by where they were settled, then by row status.
+ * Whether the plugin asked about the call: it has a queue_state, its chat prompt expired or was
+ * cancelled, or it is still waiting. Judged from the row, not the score, so the tree stays right
+ * whatever thresholds the plugin is configured with.
+ */
+function wasAsked(e: ScanEvent): boolean {
+  return e.queueState !== null || e.resolution === 'timeout' || e.resolution === 'cancelled' || e.outcome === 'pending';
+}
+
+/**
+ * What happened to the flagged calls (score > 0): allowed or blocked without asking, or asked.
+ * Asked calls split by where they were settled, then by row status. Every flagged call lands in
+ * exactly one top-level row.
  */
 export function outcomeTree(events: ScanEvent[]): OutcomeNode[] {
   const flagged = events.filter((e) => e.score > 0);
-  const inTiers = (...keys: TierKey[]) => flagged.filter((e) => keys.includes(tierOf(e.score).key));
-  const asked = inTiers('ask', 'critical');
+  const asked = flagged.filter(wasAsked);
+  const notAsked = flagged.filter((e) => !wasAsked(e));
   const channels = CHANNELS.map((c) => {
     const evs = asked.filter((e) => c.states.includes(e.queueState));
     return node(c.key, c.label, 'neutral', evs, byStatus(c.key, evs));
   });
   return [
-    node('allowed', 'Allowed', 'ok', inTiers('clean')),
+    node('allowed', 'Allowed', 'ok', notAsked.filter((e) => e.outcome === 'allowed')),
     node('asked', 'Asked', 'neutral', asked, channels),
-    node('blocked', 'Blocked', 'bad', inTiers('blocked')),
+    node('blocked', 'Blocked', 'blocked', notAsked.filter((e) => e.outcome === 'blocked')),
   ].filter((n) => n.count > 0);
 }

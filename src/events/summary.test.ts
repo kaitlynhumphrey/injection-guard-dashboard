@@ -39,11 +39,9 @@ describe('summarize', () => {
     expect(s.reviews).toEqual({ approved: 1, consumed: 1, denied: 1 });
   });
 
-  it('counts judge errors and keeps the latest description', () => {
+  it('counts judge errors', () => {
     expect(s.judgeErrors).toBe(2);
     expect(s.judgeErrorPoints).toBe(30);
-    expect(s.judgedReads).toBe(2);
-    expect(s.latestJudgeError).toBe('latest failure');
   });
 
   it('ranks signals by how often they fired', () => {

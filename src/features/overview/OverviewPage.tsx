@@ -5,7 +5,6 @@ import { isMultiDay, summarize } from '../../events/summary';
 import { isLive } from '../../timeRange/timeRange';
 import { PageHead } from '../../shared/ui/PageHead';
 import { TimeRangePicker } from '../../timeRange/TimeRangePicker';
-import { JudgeBanner } from './JudgeBanner';
 import { KpiTiles } from './KpiTiles';
 import { OverviewChart } from './chart/OverviewChart';
 import { DetectionsCard } from './DetectionsCard';
@@ -36,17 +35,16 @@ export function OverviewPage() {
       />
 
       <WindowEventsState state={windowEvents}>
-        <JudgeBanner errors={summary.judgeErrors} judgedReads={summary.judgedReads} detail={summary.latestJudgeError} />
         <KpiTiles s={summary} queue={queue} />
         {/* Two independent columns, so a card only moves when the one above it grows. */}
         <section className="columns">
           <div className="columns__col">
             <OverviewChart range={range} result={data} fetchedAt={dataUpdatedAt} multiDay={multiDay} />
-            <TopSourcesCard events={events} />
           </div>
           <div className="columns__col">
             <OutcomesCard events={events} />
             <DetectionsCard s={summary} />
+            <TopSourcesCard events={events} />
           </div>
         </section>
       </WindowEventsState>

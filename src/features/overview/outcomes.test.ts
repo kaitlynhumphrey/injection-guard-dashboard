@@ -17,9 +17,10 @@ describe('outcomeTree', () => {
     makeEvent({ score: 40, queueState: 'consumed' }),
     makeEvent({ score: 80, queueState: 'pending' }),
     makeEvent({ score: 35, resolution: 'cancelled', outcome: 'blocked' }),
+    makeEvent({ score: 50, outcome: 'blocked' }), // blocked without asking, below the default block threshold
   ];
 
-  it('splits flagged calls by tier, then channel, then status', () => {
+  it('splits flagged calls by whether they were asked, then channel, then status', () => {
     expect(shape(outcomeTree(events))).toEqual([
       ['Allowed', 1, 'ok'],
       [
@@ -31,15 +32,30 @@ describe('outcomeTree', () => {
           ['No answer', 1, [['Cancelled', 1, 'bad']]],
         ],
       ],
-      ['Blocked', 1, 'bad'],
+      ['Blocked', 2, 'blocked'],
     ]);
   });
 
   it('drops empty branches', () => {
-    const tree = outcomeTree([makeEvent({ score: 95 }), makeEvent({ score: 45, queueState: 'denied' })]);
+    const tree = outcomeTree([makeEvent({ score: 95, outcome: 'blocked' }), makeEvent({ score: 45, queueState: 'denied' })]);
     expect(shape(tree)).toEqual([
       ['Asked', 1, [['Review queue', 1, [['Denied (review)', 1, 'bad']]]]],
-      ['Blocked', 1, 'bad'],
+      ['Blocked', 1, 'blocked'],
+    ]);
+  });
+
+  it('counts every flagged call exactly once, whatever its score', () => {
+    const tree = outcomeTree([
+      makeEvent({ score: 95, outcome: 'blocked' }),
+      makeEvent({ score: 60, outcome: 'blocked' }),
+      makeEvent({ score: 40, outcome: 'allowed' }),
+      makeEvent({ score: 60, resolution: 'timeout', outcome: 'blocked' }),
+      makeEvent({ score: 70, outcome: 'pending' }),
+    ]);
+    expect(shape(tree)).toEqual([
+      ['Allowed', 1, 'ok'],
+      ['Asked', 2, [['No answer', 2, [['Prompt expired', 1, 'bad'], ['Pending', 1, 'wait']]]]],
+      ['Blocked', 2, 'blocked'],
     ]);
   });
 });
