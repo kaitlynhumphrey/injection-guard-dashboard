@@ -38,6 +38,16 @@
   font-size: 13px;
   border: 1px solid;
 }
+/* The app's result message (NoticeBar), pinned to the viewport so it shows wherever the reviewer is on the page. */
+.notice--toast {
+  position: fixed;
+  z-index: 30;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(440px, calc(100vw - 32px));
+  align-items: center;
+  box-shadow: var(--shadow-pop);
+}
 .notice--ok {
   background: var(--ok-bg);
   border-color: var(--ok-bd);
