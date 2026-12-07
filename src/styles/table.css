@@ -127,11 +127,15 @@
   font-size: 13px;
   font-weight: 500;
 }
+/* Takes the rest of the head row, so its width isn't sized from the search box's content
+   (which is narrower than the box) and the buttons don't wrap needlessly. */
 .table-card__tools {
+  flex: 1 1 auto;
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 /* Status, with "by <reviewer>" underneath for reviewer decisions. */
 .status-cell {
@@ -147,10 +151,13 @@
 }
 
 /* ---- Filters (EventsTable, FilterPanel) */
-/* The filter panel hangs below the card's edge when the table is short, so don't clip it. */
+/* The filter panel hangs below the card's edge when the table is short, so don't clip it.
+   min-width: 0 keeps the card shrinkable (overflow: hidden did that before), so the wide
+   table scrolls inside .table-scroll instead of widening the page. */
 .table-card--filters {
   position: relative;
   overflow: visible;
+  min-width: 0;
 }
 .filter-chips {
   display: flex;
