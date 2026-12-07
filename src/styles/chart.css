@@ -9,7 +9,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 16px;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 .legend span {
@@ -27,12 +27,12 @@
 .chart-plot { position: relative; width: 100%; min-width: 0; }
 .chart-svg { display: block; overflow: visible; }
 .chart-svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-.chart-label { font-size: 11px; fill: var(--muted); font-family: inherit; }
+.chart-label { font-size: 12px; fill: var(--muted); font-family: inherit; }
 .chart-grid { stroke: var(--grid); stroke-width: 1; }
 .chart-baseline { stroke: var(--axis); stroke-width: 1; }
 .chart-notloaded__fill { fill: var(--subtle); }
 .chart-notloaded__hatch { stroke: var(--border); stroke-width: 2; }
-.chart-notloaded__label { font-size: 12px; font-weight: 600; fill: var(--muted); paint-order: stroke; stroke: var(--subtle); stroke-width: 6px; }
+.chart-notloaded__label { font-size: 13px; font-weight: 600; fill: var(--muted); paint-order: stroke; stroke: var(--subtle); stroke-width: 6px; }
 .chart-band { fill: var(--subtle); }
 .chart-band--on { fill: var(--accent-soft); }
 .chart-tip {
@@ -45,7 +45,7 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   box-shadow: var(--shadow-pop);
-  font-size: 12px;
+  font-size: 13px;
   pointer-events: none;
   transform: translate(-50%, calc(-100% - 12px));
 }
@@ -54,7 +54,7 @@
 .chart-tip--below { transform: translate(-50%, 12px); }
 .chart-tip--left.chart-tip--below { transform: translate(-12px, 12px); }
 .chart-tip--right.chart-tip--below { transform: translate(calc(-100% + 12px), 12px); }
-.chart-tip__value { font-size: 16px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.chart-tip__value { font-size: 17px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
 .chart-tip__name { color: var(--text); overflow-wrap: anywhere; }
 .chart-tip__meta { color: var(--muted); }
 .chart-tip__row { display: flex; align-items: center; gap: 6px; color: var(--text-2); }

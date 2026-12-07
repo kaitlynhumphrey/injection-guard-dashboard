@@ -55,7 +55,7 @@
 .btn--sm {
   min-height: 32px;
   padding: 0 12px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .btn:disabled {
   opacity: 0.5;
@@ -70,7 +70,7 @@
 .icon-btn {
   border: none;
   background: none;
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1;
   cursor: pointer;
   color: inherit;
@@ -109,12 +109,12 @@
 }
 .menu__label {
   padding: 6px 10px 4px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--muted);
 }
 .menu__label--strong {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text);
 }
 .menu__sep {
@@ -179,7 +179,7 @@
   padding: 16px;
   min-width: 280px;
 }
-.time-range-pop__field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; }
+.time-range-pop__field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
 .time-range-pop__field input {
   min-height: 36px;
   padding: 0 10px;
@@ -189,7 +189,7 @@
   color: var(--text);
   font: inherit;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 14px;
 }
 .time-range-pop__field input:focus {
   outline: none;
@@ -211,7 +211,7 @@
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   padding: 4px 12px;
   border-radius: 6px;
@@ -355,7 +355,7 @@
   border-radius: 10px;
   box-shadow: var(--shadow-pop);
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 400;
   letter-spacing: 0;
   color: var(--muted);
@@ -395,7 +395,7 @@
   padding: 0 8px;
   border: 1px solid;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -410,7 +410,7 @@
   border: 1px solid;
   border-radius: 10px;
   font-family: var(--display);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -427,7 +427,7 @@
   border-radius: 999px;
   background: var(--queue-bg);
   color: var(--queue-fg);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   vertical-align: 1px;

@@ -15,14 +15,14 @@
   gap: 18px;
 }
 .auth__title {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
 }
 .field {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-2);
   font-weight: 500;
 }
@@ -41,7 +41,7 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .form-msg {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--status-ok);
 }
 .form-msg--error {
@@ -55,7 +55,7 @@
   border: 1px solid var(--border);
   color: var(--code-text);
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
