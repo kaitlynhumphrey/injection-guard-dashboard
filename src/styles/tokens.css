@@ -56,6 +56,7 @@
   --tier-critical-bg: #fff7ed;
   --tier-critical-bd: #fed7aa;
   --tier-critical-bar: #e2590f;
+  --tier-critical-on: #ffffff; /* text on a --tier-critical-fg fill (Approve anyway) */
   --tier-ask-fg: #a16207;
   --tier-ask-bg: #fefce8;
   --tier-ask-bd: #fde68a;
@@ -158,6 +159,7 @@
   --tier-critical-bg: rgb(249 115 22 / 0.12);
   --tier-critical-bd: rgb(249 115 22 / 0.3);
   --tier-critical-bar: #e8743a;
+  --tier-critical-on: #431407;
   --tier-ask-fg: #fcd34d;
   --tier-ask-bg: rgb(245 158 11 / 0.12);
   --tier-ask-bd: rgb(245 158 11 / 0.3);

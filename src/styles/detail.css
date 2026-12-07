@@ -108,7 +108,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 /* Approve (green) and Deny (red) get equal weight, both outlines, and a comfortable target.
    Full-strength borders on a white fill so they stand clear of the tinted box. */
@@ -133,9 +133,54 @@
 .decide__buttons .btn--outline {
   border-color: var(--muted);
 }
+/* Confirm step for a Critical approve: the box turns into a Critical-tier warning. */
+.decide--confirm {
+  padding: 16px 18px;
+  background: var(--tier-critical-bg);
+  border: 1px solid var(--tier-critical-bd);
+}
 .decide__confirm {
-  flex-basis: 100%;
-  font-size: 13.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.decide__confirm-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.decide__confirm-head > svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--warn-icon);
+}
+.decide__confirm-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--warn-fg);
+}
+.decide__confirm-text {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--warn-fg-2);
+}
+/* Buttons line up under the title, past the icon (20px + 12px gap). */
+.decide__buttons--indent {
+  padding-left: 32px;
+}
+.decide__buttons .btn--outline {
+  background: var(--surface);
+}
+/* Filled so the final click looks final, in the Critical colour rather than "go" green. */
+.btn--confirm-critical {
+  background: var(--tier-critical-fg);
+  border-color: var(--tier-critical-fg);
+  color: var(--tier-critical-on);
+  font-weight: 600;
+}
+.btn--confirm-critical:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tier-critical-fg) 85%, var(--text));
 }
 .decide__help {
   font-size: 13.5px;
