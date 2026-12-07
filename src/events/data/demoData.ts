@@ -172,16 +172,19 @@ function build(): ScanEvent[] {
       drafts.push({ at: new Date(t), kind, scenario: pick(pool) });
     }
   }
+  // A Critical call (curl | sh, score 85) that's always in the review queue, so the confirm step
+  // on Approve can be tried in demo mode. 12 minutes old: just past the 10-minute chat window.
+  drafts.push({ at: new Date(now - 12 * MIN), kind: 'ask', scenario: ASK[7] });
   drafts.push({ at: new Date(now - 3 * MIN), kind: 'ask', scenario: ASK[4] });
 
   // 2. Which ask-tier rows end up in the review queue right now: the newest is still prompting in
-  //    chat, the next four wait for a reviewer, and the one after that was just approved but the
-  //    plugin hasn't woken the agent yet.
+  //    chat, the next five wait for a reviewer (the first being the Critical one above), and the
+  //    one after that was just approved but the plugin hasn't woken the agent yet.
   const askIdx = drafts.map((x, i) => (x.kind === 'ask' ? i : -1)).filter((i) => i >= 0).reverse();
   const forced = new Map<number, QueueState>();
   forced.set(askIdx[0], 'prompting');
-  askIdx.slice(1, 5).forEach((i) => forced.set(i, 'pending'));
-  if (askIdx[5] !== undefined) forced.set(askIdx[5], 'approved');
+  askIdx.slice(1, 6).forEach((i) => forced.set(i, 'pending'));
+  if (askIdx[6] !== undefined) forced.set(askIdx[6], 'approved');
 
   // 3. Fill in state and timestamps.
   return drafts.map(({ at, kind, scenario }, i) => {

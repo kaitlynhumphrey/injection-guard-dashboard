@@ -107,7 +107,35 @@
 .decide__buttons {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+}
+/* Approve (green) and Deny (red) get equal weight, both outlines, and a comfortable target.
+   Full-strength borders on a white fill so they stand clear of the tinted box. */
+.decide__buttons .btn {
+  min-height: 40px;
+  min-width: 112px;
+}
+.decide__buttons .btn--approve,
+.decide__buttons .btn--danger {
+  border-color: currentColor;
+  background: var(--surface);
+  font-weight: 600;
+}
+.decide__buttons .btn--approve:hover:not(:disabled) {
+  background: var(--ok-bg);
+}
+.decide__buttons .btn--danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+/* Neutral buttons here (Cancel on the confirm step) need a darker edge than the default --border,
+   which is only ~1.3:1 on the tinted box; --muted is ≥ 5:1 in both themes. */
+.decide__buttons .btn--outline {
+  border-color: var(--muted);
+}
+.decide__confirm {
+  flex-basis: 100%;
+  font-size: 13.5px;
 }
 .decide__help {
   font-size: 12.5px;

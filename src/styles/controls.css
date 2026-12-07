@@ -43,6 +43,15 @@
 .btn--danger:hover:not(:disabled) {
   background: var(--danger-soft);
 }
+/* Approve: the green counterpart of .btn--danger. */
+.btn--approve {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--status-ok) 45%, transparent);
+  color: var(--status-ok);
+}
+.btn--approve:hover:not(:disabled) {
+  background: var(--ok-bg);
+}
 .btn--sm {
   min-height: 32px;
   padding: 0 12px;
