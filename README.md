@@ -57,6 +57,32 @@ Only the **publishable** key goes in the dashboard. The app refuses to start if 
 - **Theme**: Light, Dark or System, chosen in the account menu in the header.
 - **Untrusted text**: `payload`, `rule_description` and signal descriptions are rendered only as React text, never as HTML. CSV export also neutralises spreadsheet formulas.
 
+## Email alerts
+
+`supabase/functions/injection-alert` is a Supabase Edge Function that emails reviewers, through [Resend](https://resend.com), when scans are waiting in the review queue. It runs in Supabase, separately from the dashboard.
+
+- **What it sends:** scans with `queue_state = 'pending'` that haven't been emailed yet, oldest first. One scan gets a single-scan email. Several get one batch email with a summary (top risk score, critical and warning counts) and up to 25 scans. If more are waiting, the email says how many. Each scan links to `/review/<id>` on the dashboard, and the batch email links to the queue.
+- **When it runs:** statement-level triggers on `scan_events` (`scan_events_alert_on_pending_insert` and `scan_events_alert_on_pending_update`) fire after rows are inserted or updated. Their trigger functions live in the live project, not in this repo.
+- **No duplicates:** before sending, it claims the rows by setting `alerted_at`, so overlapping runs never email the same scan twice. It skips rows a reviewer decided in the meantime. If Resend fails, it clears the claim so the next run retries.
+- **Calling it:** a `POST` with an `x-alert-secret` header that matches `ALERT_SECRET`. Any other request gets `401`.
+- **Test mode:** `?test=single` or `?test=batch` sends sample scans, marked `[TEST]`, to `ALERT_TO_EMAIL` without touching the table.
+- **Untrusted text:** payloads, descriptions and source URLs are HTML-escaped before they go into the email, and payloads are cut to 500 characters.
+- **Times** are shown in Pacific Time as a fixed UTC−7 all year (`TIMEZONE` and `TZ_LABEL` in the file).
+- **Database:** it uses the `alerted_at` column on `scan_events` and the partial index `scan_events_pending_alert_idx` to find rows still to email (see `supabase/schema.sql`).
+
+Set its secrets in Supabase (Edge Functions, Secrets, or `supabase secrets set`), never in this repo:
+
+| Secret | Required | What it is |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Yes | Resend API key |
+| `ALERT_TO_EMAIL` | Yes | Where alerts go |
+| `ALERT_SECRET` | Yes | Shared secret callers send in `x-alert-secret` |
+| `ALERT_FROM` | No | Sender; defaults to `Injection Guard <onboarding@resend.dev>` |
+| `DASHBOARD_URL` | No | Dashboard base URL for the links; without it the emails have no buttons |
+| `LOGO_URL` | No | Hosted PNG for the brand mark (Gmail strips SVG) |
+
+Supabase provides `SUPABASE_URL` and the secret key (`SUPABASE_SECRET_KEYS`, or the legacy `SUPABASE_SERVICE_ROLE_KEY`) to the function automatically.
+
 ## Where things live
 
 | File | What it does |
@@ -80,3 +106,5 @@ Only the **publishable** key goes in the dashboard. The app refuses to start if 
 | `src/shared/` | Feature-free helpers: URL state, notices, theme, viewer, UI pieces |
 | `src/styles/` | CSS, imported in cascade order by `index.css`; colours come from the tokens in `tokens.css` |
 | `supabase/schema.sql` | Reference copy of the schema (don't run it; the plugin owns the real one) |
+| `supabase/reviewers-read-policy.sql` | Lets reviewers see each other's emails |
+| `supabase/functions/injection-alert/index.ts` | Email alerts for the review queue (see above) |
